@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About — Feshi is here</title>
+  <meta name="description" content="Step into Feshi's little world: her desk, her favourite things, and the small stories behind them.">
+  <meta name="theme-color" content="#050406">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff4fa8' d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" href="assets/chair-final-back.avif">
+  <link rel="preload" as="image" type="image/avif" href="assets/shelf-noir.avif?v=4">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="futuristic-desk.css">
+  <link rel="stylesheet" href="studio-variants.css">
+  <link rel="stylesheet" href="about-theme.css">
+</head>
+<!-- Feshi's studio: the approved 2.5D scene from the handoff (character, chair, desk, shelf, collectibles; see CREDITS.md
+     and docs/IMAGE_PROVENANCE.txt), restyled for the Sparkle Tunnel and given a story player (about.js). -->
+<body data-room="futuristic" data-lighting="pink" data-character="final">
+  <canvas class="sparkles" id="sparkles" aria-hidden="true"></canvas>
+  <div class="future-room" aria-hidden="true">
+    <div class="future-room__ceiling"></div>
+    <div class="future-room__panels"></div>
+    <div class="future-room__floor"></div>
+  </div>
+  <div class="haze" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="aboutTitle">
+      <p class="hero__kicker">About</p>
+      <h1 class="hero__title" id="aboutTitle" aria-label="Hi, I'm Feshi"><span class="split">Hi, I'm</span> <span class="accent split">Feshi</span></h1>
+      <p class="hero__sub">A little of my world.</p>
+
+      <div class="scene" id="scene">
+        <div class="tag" id="tag" aria-hidden="true"></div>
+        <div class="stage stage--shelf">
+          <img src="assets/shelf-noir.avif?v=4" width="1900" height="828" alt="A dark graphite shelf with six compartments: LEGO bamboo and bricks, photography, games, series, a clay moon with clouds and coffee, and music with a steering wheel">
+          <button type="button" class="hot spot" data-topic="lego" data-label="LEGO builds &amp; bamboo" aria-label="Play the story: LEGO builds and bamboo" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="4,8,28,37" style="--x:4%; --y:8%; --w:28%; --h:37%"></button>
+          <button type="button" class="hot hot--camera spot" data-topic="photography" data-label="Photography" aria-label="Play the story: photography" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="36,8,28,37" style="--x:36%; --y:8%; --w:28%; --h:37%"></button>
+          <button type="button" class="hot hot--games spot" data-topic="games" data-label="Favorite games" aria-label="Play the story: favorite games" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="68,8,28,37" style="--x:68%; --y:8%; --w:28%; --h:37%"></button>
+          <button type="button" class="hot spot" data-topic="series" data-label="Favorite series" aria-label="Play the story: favorite series" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="4,52,28,44" style="--x:4%; --y:53%; --w:28%; --h:38%"></button>
+          <button type="button" class="hot spot" data-topic="skycoffee" data-label="Moon, clouds &amp; coffee" aria-label="Play the story: moon, clouds and coffee" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="36,53,28,38" style="--x:36%; --y:53%; --w:28%; --h:38%"></button>
+          <button type="button" class="hot hot--music spot" data-topic="music" data-label="Music &amp; driving" aria-label="Play the story: music and driving" aria-haspopup="dialog" aria-controls="interestDialog" data-crop="68,53,28,38" style="--x:68%; --y:53%; --w:28%; --h:38%"></button>
+          <!-- every object on the shelf opens its own little card (about.js ITEMS) -->
+          <button type="button" class="hot item" data-item="bamboo" data-of="lego" data-label="LEGO bamboo" aria-label="Open: LEGO bamboo" data-crop="11,8,11,30" style="--x:11%; --y:8%; --w:11%; --h:30%"></button>
+          <button type="button" class="hot item" data-item="bricks" data-of="lego" data-label="LEGO bricks" aria-label="Open: LEGO bricks" data-crop="8.5,37,14,9" style="--x:8.5%; --y:37%; --w:14%; --h:9%"></button>
+          <button type="button" class="hot item" data-item="bricks2" data-of="lego" data-label="LEGO bricks" aria-label="Open: LEGO bricks" data-crop="22,31,8,13" style="--x:22%; --y:31%; --w:8%; --h:13%"></button>
+          <button type="button" class="hot item" data-item="camera" data-of="photography" data-label="The camera" aria-label="Open: The camera" data-crop="41.5,9,19,24" style="--x:41.5%; --y:9%; --w:19%; --h:24%"></button>
+          <button type="button" class="hot item" data-item="prints" data-of="photography" data-label="Little prints" aria-label="Open: Little prints" data-crop="38,32,15,15" style="--x:38%; --y:32%; --w:15%; --h:15%"></button>
+          <button type="button" class="hot item" data-item="controller" data-of="games" data-label="The controller" aria-label="Open: The controller" data-crop="67.5,21,12,23" style="--x:67.5%; --y:21%; --w:12%; --h:23%"></button>
+          <button type="button" class="hot item" data-item="cases" data-of="games" data-label="Game cases" aria-label="Open: Game cases" data-crop="80,9.5,13,34" style="--x:80%; --y:9.5%; --w:13%; --h:34%"></button>
+          <button type="button" class="hot item" data-item="mushroom" data-of="games" data-label="Mario’s mushroom" aria-label="Open: Mario’s mushroom" data-crop="78.3,31,7,15" style="--x:78.3%; --y:31%; --w:7%; --h:15%"></button>
+          <button type="button" class="hot item" data-item="tv" data-of="series" data-label="The TV" aria-label="Open: The TV" data-crop="4.5,53,15,31" style="--x:4.5%; --y:53%; --w:15%; --h:31%"></button>
+          <button type="button" class="hot item" data-item="box" data-of="series" data-label="The mystery box" aria-label="Open: The mystery box" data-crop="16.5,73,16,22" style="--x:16.5%; --y:73%; --w:16%; --h:22%"></button>
+          <button type="button" class="hot item" data-item="moon" data-of="skycoffee" data-label="The moon" aria-label="Open: The moon" data-crop="43.5,52,10.5,24" style="--x:43.5%; --y:52%; --w:10.5%; --h:24%"></button>
+          <button type="button" class="hot item" data-item="clouds" data-of="skycoffee" data-label="Clouds" aria-label="Open: Clouds" data-crop="36,66,9,11" style="--x:36%; --y:66%; --w:9%; --h:11%"></button>
+          <button type="button" class="hot item" data-item="clouds2" data-of="skycoffee" data-label="Clouds" aria-label="Open: Clouds" data-crop="54,54,10,11" style="--x:54%; --y:54%; --w:10%; --h:11%"></button>
+          <button type="button" class="hot item" data-item="clouds3" data-of="skycoffee" data-label="Clouds" aria-label="Open: Clouds" data-crop="38,76,13,13" style="--x:38%; --y:76%; --w:13%; --h:13%"></button>
+          <button type="button" class="hot item" data-item="coffee" data-of="skycoffee" data-label="Coffee" aria-label="Open: Coffee" data-crop="53,65,9.5,25" style="--x:53%; --y:65%; --w:9.5%; --h:25%"></button>
+          <button type="button" class="hot item" data-item="headphones" data-of="music" data-label="Headphones" aria-label="Open: Headphones" data-crop="67.5,52,10,37" style="--x:67.5%; --y:52%; --w:10%; --h:37%"></button>
+          <button type="button" class="hot item" data-item="wheel" data-of="music" data-label="The steering wheel" aria-label="Open: The steering wheel" data-crop="83.6,56,10.6,31" style="--x:83.6%; --y:56%; --w:10.6%; --h:31%"></button>
+        </div>
+        <div class="stage stage--desk">
+          <img class="desk-layer" src="assets/desk-silver-pink.avif" width="1536" height="1024" alt="A straight black desk with a moon wallpaper laptop, white keyboard, iPad, sketch and planning notebook, amber lamp and striped mug">
+          <img class="desk-toy desk-toy--mario" src="assets/mario.avif" width="438" height="694" alt="LEGO Mario collectible">
+          <img class="desk-toy desk-toy--wednesday" src="assets/wednesday-minifigure.avif" width="512" height="768" alt="Wednesday Addams LEGO minifigure with straight bangs, two braids and a white pointed collar">
+          <button type="button" class="chair-turn" id="chairTurn" data-facing="back" data-gaze="left" data-blink="open" aria-pressed="false" aria-label="Turn the chair to meet Feshi">
+            <span class="chair-turn__rotor" aria-hidden="true">
+              <img class="chair-turn__view chair-turn__view--back" src="assets/chair-final-back.avif" width="1024" height="1536" alt="">
+              <img class="chair-turn__view chair-turn__view--front" src="assets/chair-final-front.avif" width="1024" height="1536" alt="">
+              <img class="chair-turn__view chair-turn__view--front chair-eye-state chair-eye-state--right" src="assets/chair-final-eyes-right.avif" width="1024" height="1536" alt="">
+              <img class="chair-turn__view chair-turn__view--front chair-eye-state chair-eye-state--closed" src="assets/chair-final-eyes-closed.avif" width="1024" height="1536" alt="">
+            </span>
+          </button>
+          <p class="say-hi" id="sayHi" aria-live="polite"></p>
+        </div>
+        <div class="scene__actions">
+          <button type="button" class="play-story" id="playStory"><span class="play-story__icon" aria-hidden="true"></span>Play my story</button>
+          <button type="button" class="play-story roadmap-pill" id="watchRoad" aria-haspopup="dialog" aria-controls="roadmapDialog"><span class="play-story__icon" aria-hidden="true"></span>Watch my roadmap</button>
+          <p class="scene__hint">Tap anything on the shelf · tap Feshi to meet her</p>
+        </div>
+        <div class="scene__motion-controls">
+          <button type="button" class="eye-motion-toggle" id="eyeMotionToggle" aria-pressed="false" hidden>Pause eye motion</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="who" id="who" aria-labelledby="whoTitle">
+      <p class="who__kicker">Who is Feshi</p>
+      <h2 class="who__title" id="whoTitle">Feshi Shahrabi</h2>
+      <p class="who__role" id="whoRole">Product Designer from the <em>FUTURE</em></p>
+      <p class="who__text" id="whoText"></p>
+      <ul class="who__caps" id="whoCaps" aria-label="Capabilities"></ul>
+      <div class="who__links" id="whoLinks"></div>
+    </section>
+  </main>
+
+  <!-- Feshi's pixel roadmap (v6, Feshi's own animation): opens from "Watch my roadmap", never plays by itself -->
+  <dialog class="roadmap" id="roadmapDialog" aria-label="Feshi’s roadmap animation">
+    <div class="roadmap__box">
+      <video id="roadmapVideo" controls playsinline preload="none" poster="roadmap/poster.jpg" width="1080" height="1080" data-src="roadmap/feshi_roadmap_v6.mp4"></video>
+      <iframe id="roadmapFrame" title="Feshi roadmap animation" data-src="roadmap/index.html" allow="autoplay" hidden></iframe>
+    </div>
+    <button type="button" class="roadmap__close" id="roadmapClose" aria-label="Close the roadmap"><span aria-hidden="true">×</span></button>
+  </dialog>
+
+  <!-- One object, up close (opens from any item on the shelf) -->
+  <div class="peek" id="peek" role="dialog" aria-modal="false" aria-labelledby="peekTitle" hidden>
+    <div class="peek__art" id="peekArt" aria-hidden="true"></div>
+    <div class="peek__copy">
+      <p class="peek__eyebrow" id="peekEyebrow"></p>
+      <h2 class="peek__title" id="peekTitle"></h2>
+      <p class="peek__text" id="peekText"></p>
+      <div class="peek__actions"><button type="button" class="peek__play" id="peekPlay"><span class="play-story__icon" aria-hidden="true"></span>Hear the whole shelf</button><a class="peek__link" id="peekLink" target="_blank" rel="noopener noreferrer" hidden></a></div>
+    </div>
+    <button type="button" class="peek__close" id="peekClose" aria-label="Close"><span aria-hidden="true">×</span></button>
+  </div>
+
+  <!-- Story player: one short, self-playing story per shelf (and "Play my story" runs all six). -->
+  <dialog class="story" id="interestDialog" aria-labelledby="storyTitle">
+    <div class="story__stage">
+      <div class="story__fx" id="storyFx" aria-hidden="true"></div>
+      <div class="story__art" id="storyArt" aria-hidden="true"></div>
+    </div>
+    <div class="story__copy">
+      <div class="story__narrator" aria-hidden="true">
+        <span class="narrator__face"><img src="assets/chair-final-front.avif" alt=""><img class="narrator__blink" src="assets/chair-final-eyes-closed.avif" alt=""></span>
+        <span class="narrator__name">Feshi<small>is telling you</small></span>
+      </div>
+      <p class="story__eyebrow" id="storyEyebrow"></p>
+      <h2 class="story__title" id="storyTitle"></h2>
+      <div class="story__text" id="storyText" aria-live="polite"></div>
+      <ul class="story__items" id="storyItems"></ul>
+      <a class="story__link" id="storyLink" target="_blank" rel="noopener noreferrer" hidden></a>
+    </div>
+    <div class="story__finale" id="storyFinale" hidden>
+      <p class="story__eyebrow">That was a little of my world</p>
+      <h2 class="finale__title">Feshi Shahrabi</h2>
+      <p class="finale__role">Product Designer from the <em>FUTURE</em></p>
+      <div class="finale__links">
+        <a class="finale__btn finale__btn--main" id="finaleWork" href="#" target="_top">See my work</a>
+        <a class="finale__btn" id="finaleTalk" href="#" target="_top">Let’s talk</a>
+        <button type="button" class="finale__btn" id="finaleReplay">Replay</button>
+      </div>
+    </div>
+    <div class="story__bar">
+      <div class="story__progress" id="storyProgress" aria-hidden="true"></div>
+      <div class="story__controls">
+        <button type="button" class="story__btn" id="storyPrev" aria-label="Previous story"><span aria-hidden="true">←</span></button>
+        <button type="button" class="story__btn" id="storyPause" aria-label="Pause the story" aria-pressed="false"><span aria-hidden="true" class="pause-glyph"></span></button>
+        <button type="button" class="story__btn" id="storyNext" aria-label="Next story"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <button type="button" class="story__close" id="storyClose" aria-label="Close the story"><span aria-hidden="true">×</span></button>
+  </dialog>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><i class="cursor-ring"><span class="cursor-label" id="cursorLabel"></span></i><i class="cursor-dot"></i></div>
+
+  <noscript><p class="noscript">Feshi Shahrabi — Product Designer. The interactive studio needs JavaScript; the shelves above describe LEGO builds, photography, games, series, the moon with clouds and coffee, and music with driving.</p></noscript>
+  <script defer src="chair.js"></script>
+  <script defer src="script.js"></script>
+  <script type="module" src="about.js"></script>
+</body>
+</html>

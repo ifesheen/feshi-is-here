@@ -1,0 +1,51 @@
+.stage--desk > .desk-layer { filter: none; }
+.stage .chair-turn__view { filter: none; }
+.stage .desk-toy { filter: none; }
+
+body[data-lighting="pink"] {
+  --bg: #17151b;
+  --ink: #f0eaf0;
+  --text: #d9cfd9;
+  --muted: #b7a8b4;
+  --line: #655460;
+  --ice: #e2d8e2;
+}
+body[data-lighting="pink"] .future-room {
+  background: radial-gradient(ellipse at 76% 68%, #8f5c7518, transparent 45%),
+    radial-gradient(ellipse at 38% 25%, #69616e25, transparent 60%),
+    linear-gradient(#1b1920, #15131a 65%, #221b25);
+}
+body[data-lighting="pink"] .future-room__ceiling { background: linear-gradient(#b3a7b416, transparent 92%); }
+body[data-lighting="pink"] .future-room__ceiling::after {
+  background: linear-gradient(90deg, transparent, #e2dbe599, transparent);
+  box-shadow: 0 8px 32px #e3d5e31a;
+}
+body[data-lighting="pink"] .future-room__floor {
+  background-image: linear-gradient(#c2b4c51a 1px, transparent 1px), linear-gradient(90deg, #c2b4c51a 1px, transparent 1px);
+}
+body[data-lighting="pink"] .stage--desk::after {
+  background: radial-gradient(ellipse at 24% 55%, #dedbe32c, transparent 58%), radial-gradient(ellipse at 78% 55%, #d39cb12e, transparent 58%);
+}
+
+body[data-lighting="silver"] {
+  --bg: #161b20;
+  --ink: #eef1f4;
+  --text: #d1d8df;
+  --muted: #a7b3bd;
+  --line: #5c6872;
+  --ice: #d9e1e8;
+}
+body[data-lighting="silver"] .future-room {
+  background: radial-gradient(ellipse at 50% 29%, #7c8a962a, transparent 62%), linear-gradient(#1b2229, #141a20 64%, #202932);
+}
+body[data-lighting="silver"] .future-room__ceiling { background: linear-gradient(#c0cbd51c, transparent 92%); }
+body[data-lighting="silver"] .future-room__ceiling::after {
+  background: linear-gradient(90deg, transparent, #edf2f69c, transparent);
+  box-shadow: 0 8px 32px #d5e0e81f;
+}
+body[data-lighting="silver"] .future-room__floor {
+  background-image: linear-gradient(#c3cdd71c 1px, transparent 1px), linear-gradient(90deg, #c3cdd71c 1px, transparent 1px);
+}
+body[data-lighting="silver"] .stage--desk::after { background: radial-gradient(ellipse at 50% 55%, #d7e0e83b, transparent 68%); }
+
+.hero__title .accent { margin-left: .16em; }

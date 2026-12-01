@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feshi is here</title>
+  <meta name="description" content="Feshi Shahrabi — product designer. An immersive, futuristic portfolio.">
+  <meta name="theme-color" content="#050406">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Feshi Shahrabi">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Feshi is here">
+  <meta property="og:title" content="Feshi is here — Feshi Shahrabi, product designer">
+  <meta property="og:description" content="An immersive portfolio: push the wall, fly the sparkle tunnel, open the work.">
+  <meta property="og:image" content="img/og.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FESHI IS HERE in white and pink on a black tunnel of light">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff4fa8' d='M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-loading">
+  <noscript><div class="noscript"><h1>Feshi is Here</h1><p>Feshi Shahrabi — Product Designer from the FUTURE.</p><p>This portfolio is an interactive journey and needs JavaScript. <a href="mailto:ifesheen@gmail.com">ifesheen@gmail.com</a> · <a href="https://www.linkedin.com/in/iamfatemeshahrabi/">LinkedIn</a></p></div><style>.noscript{position:fixed;inset:0;z-index:100;display:grid;place-content:center;gap:12px;padding:24px;background:#050406;color:#f6f4f6;text-align:center;font-family:Unbounded,system-ui,sans-serif}.noscript a{color:#ff4fa8}#loader{display:none}</style></noscript>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Loader + sound gate -->
+  <div id="loader" role="status" aria-live="polite">
+    <!-- Opening: Feshi pushes the black wall aside to reveal the name -->
+    <div class="push" id="push">
+      <p class="push-name" aria-hidden="true">Feshi is Here</p>
+      <div class="push-wall" aria-hidden="true"></div>
+      <div class="push-char" aria-hidden="true"></div>
+    </div>
+    <div class="loader-grid" aria-hidden="true"></div>
+    <div class="loader-core">
+      <p class="mono loader-label"><span class="blink">●</span> Initialising portal</p>
+      <p class="loader-count" aria-hidden="true"><span id="loader-num">000</span><sup>%</sup></p>
+      <div class="loader-bar"><i id="loader-bar"></i></div>
+      <div class="gate" id="gate" hidden>
+        <button class="gate-btn" id="gate-sound" type="button">
+          <span class="gate-ring" aria-hidden="true"></span>
+          <span class="mono">Click to enable sound</span>
+        </button>
+        <button class="gate-quiet mono" id="gate-quiet" type="button">Enter in silence</button>
+      </div>
+    </div>
+    <p class="mono loader-foot">Feshi is here · Product designer · <span id="loader-time"></span></p>
+  </div>
+
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="haze" aria-hidden="true"></div>
+  <canvas id="moon" aria-hidden="true"></canvas>
+  <div class="rift" aria-hidden="true"></div>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a class="brand" href="#/" data-sfx>
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa8"/><stop offset="1" stop-color="#d4d6de"/></linearGradient></defs><path fill="url(#bm-g)" d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z"/></svg>
+      <span>Feshi is here</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <span class="nav-hl" aria-hidden="true"></span>
+      <a href="#/" data-sfx>Tunnel</a>
+      <a href="#/works" data-sfx>Works</a>
+      <a href="#/about" data-sfx>About</a>
+      <a href="#/contact" data-sfx>Contact</a>
+    </nav>
+    <div class="head-right">
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Sound off" title="Sound">
+        <svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path class="spk-body" d="M3.5 9.2h3.4L12 5v14l-5.1-4.2H3.5z"/><path class="spk-w1" d="M15.2 9.2a4 4 0 0 1 0 5.6"/><path class="spk-w2" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="spk-x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg><span class="sound-txt" id="sound-label" aria-hidden="true">Sound off</span>
+      </button>
+      <a class="head-cta" href="#/contact" data-sfx>Let’s talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <!-- HUD -->
+  <div class="hud" aria-hidden="true">
+    <div class="hud-ruler"><i id="hud-fill"></i><span class="tick" style="--p:0"></span><span class="tick" style="--p:.12"></span><span class="tick" style="--p:.74"></span><span class="tick" style="--p:.88"></span></div>
+  </div>
+
+  <!-- Home: scroll-driven chapters over the tunnel -->
+  <main id="main">
+    <section id="home" aria-label="Home">
+      <div id="scroller"></div>
+      <div class="chapters">
+        <div class="chapter ch-hero" data-from="0" data-to=".1">
+          <p class="kicker hero-kicker">Portfolio</p>
+          <h1 class="hero-title" aria-label="Feshi is Here"><span class="split">Feshi</span><span class="split">is Here</span></h1>
+          <p class="hero-sub">Product Designer from the <em>FUTURE</em></p>
+          <div class="scroll-cue">
+            <button type="button" class="cue-btn" id="cue-btn"><span class="cue-arrow" aria-hidden="true">↓</span><span class="cue-text">Scroll or click to enter the tunnel</span></button>
+            <span class="cue-sub mono">Hold anywhere to warp</span>
+          </div>
+        </div>
+        <div class="chapter ch-works" data-from=".12" data-to=".74">
+          <p class="mono kicker works-kicker">01 — Selected works <span class="mono dim">/ placeholders</span></p>
+        </div>
+        <div class="chapter ch-services" data-from=".74" data-to=".88">
+          <p class="mono kicker">02 — Capabilities</p>
+          <ul class="services" id="services"></ul>
+          <a class="link-arrow mono" href="#/about" data-sfx>About Feshi →</a>
+        </div>
+        <div class="chapter ch-contact" data-from=".88" data-to="1.01">
+          <p class="mono kicker">03 — Exit portal</p>
+          <h2 class="contact-title">Let's build<br>the future</h2>
+          <a class="pill" id="home-email" href="#/contact" data-sfx>Start a conversation</a>
+        </div>
+      </div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <!-- Accessible list of works for keyboard / screen readers on the home view -->
+      <nav class="sr-only" aria-label="Works" id="sr-works"></nav>
+    </section>
+
+    <!-- Calm (no WebGL / reduced motion) home -->
+    <section id="calm" hidden aria-label="Home"></section>
+  </main>
+
+  <!-- Route pages -->
+  <div id="page" class="page" role="dialog" aria-modal="false" aria-label="Page" hidden>
+    <div class="page-inner" id="page-inner"></div>
+  </div>
+  <div class="wipe" id="wipe" aria-hidden="true"><span class="mono" id="wipe-label">Loading</span></div>
+
+  <!-- Works index preview -->
+  <div class="preview" id="preview" aria-hidden="true"><img alt=""></div>
+
+  <!-- HUD cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <i class="cursor-ring"><svg viewBox="0 0 40 40"><circle class="charge" cx="20" cy="20" r="19" pathLength="100"/></svg><span class="cursor-label" id="cursor-label"></span></i>
+    <i class="cursor-dot"></i>
+    <span class="cursor-xy" id="cursor-xy" hidden></span>
+  </div>
+
+  <footer class="site-foot mono">
+    <span class="foot-role">Product designer</span>
+    <span class="foot-right"><button type="button" id="motion-toggle" class="foot-btn">Motion: on</button><span>© 2026 Feshi Shahrabi</span></span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

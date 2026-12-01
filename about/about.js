@@ -18,7 +18,7 @@ function siteUrls() {
   // (when the site is shown inside another page — e.g. claude.ai — reading window.top.location throws: that used to stop this whole script)
   let topPath = location.pathname; try { topPath = window.top.location.pathname; } catch (e) { /* not same-origin: use our own location */ }
   const oneAddress = topPath.startsWith('/tunnel/') || location.pathname.startsWith('/tunnel/');
-  const works = oneAddress ? '/feshi-is-here/' : /80$/.test(location.port) ? `http://${location.hostname}:${+location.port - 3}/feshi-is-here/` : '../';
+  const works = oneAddress ? '/feshi-is-here/' : /80$/.test(location.port) ? `http://${location.hostname}:${+location.port - 3}/feshi-is-here/` : '../works/';
   const site = oneAddress ? '/tunnel/' : '../';
   return { works, contact: site + '#/contact', home: site };
 }
@@ -345,11 +345,11 @@ if (iCh) {
 $('#whoText').textContent = SITE.about;
 $('#whoCaps').innerHTML = SERVICES.map((s) => `<li>${s}</li>`).join('');
 $('#whoLinks').innerHTML = `
-  <a class="who__btn who__btn--main" href="#" data-nav="#/works">See my work <span aria-hidden="true">↗</span></a>
+  <a class="who__btn who__btn--main" href="${URLS.works}" target="_top">See my work <span aria-hidden="true">↗</span></a>
   <a class="who__btn" href="${URLS.contact}" target="_top" data-nav="#/contact">Let’s talk</a>
   <a class="who__btn" href="mailto:${SITE.email}">${SITE.email}</a>
   ${SITE.links.filter((l) => l.url).map((l) => `<a class="who__btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗</span></a>`).join('')}`;
-$('#finaleWork').href = '#'; $('#finaleWork').dataset.nav = '#/works';
+$('#finaleWork').href = URLS.works;
 $('#finaleTalk').href = URLS.contact; $('#finaleTalk').dataset.nav = '#/contact';
 document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[data-nav]');

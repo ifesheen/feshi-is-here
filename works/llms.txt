@@ -1,0 +1,6 @@
+# Local portfolio reference study
+
+This is a private local study of https://jesperlandberg.com/.
+The original identity, projects and public rendering code belong to their authors.
+The local editable project content is at /content.json.
+No newsletter backend or production CMS is connected.

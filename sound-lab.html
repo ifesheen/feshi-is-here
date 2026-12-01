@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>صداهای سایت</title>
+<style>
+ body{margin:0;background:#0b0a0e;color:#f6f4f6;font:15px/1.8 Vazirmatn,Tahoma,sans-serif;padding:24px;max-width:640px;margin-inline:auto}
+ h1{font-size:20px} p{color:#b9b4bd}
+ button{display:block;width:100%;text-align:right;font:inherit;color:inherit;background:#17141c;border:1px solid #2c2733;border-radius:16px;padding:14px 18px;margin:10px 0;cursor:pointer}
+ button b{display:block} button small{color:#b9b4bd} button[aria-pressed=true]{border-color:#ff4fa8;box-shadow:0 0 20px rgba(255,79,168,.3)}
+ #stop{text-align:center;background:#f6f4f6;color:#0b0a0e}
+</style>
+</head>
+<body>
+<h1>صداهای سایت، از قدیم تا الان</h1>
+<p>روی هر کدوم بزن و گوش بده، بعد شماره‌ی اون رو که دوست داری بگو.</p>
+<div id="list"></div>
+<button id="stop" type="button">توقف</button>
+<script type="module">
+const V = [
+ ['1','اولین موزیک سایت','۲۶ نوامبر، قبل از دنیای Upside Down','./lab/v1.js',null],
+ ['2','شروع سایت: زمزمه‌ی آروم جاده','۳۰ نوامبر، بخش اول','./lab/v2.js','path'],
+ ['3','تونل: ضربان آروم','۳۰ نوامبر','./lab/v2.js','works'],
+ ['4','تونل: آکورد گرم با ملودی تکراری','۱ دسامبر','./lab/v3.js','works'],
+ ['6','موزیک چرخش Upside Down','حدود ۱۰ ثانیه','./audio.js','theme'],
+ ['7','تونل','الان روی سایت','./audio.js','works'],
+ ['8','About','الان روی سایت','./audio.js','about'],
+ ['9','اینترو (قبل از Upside Down)','الان روی سایت','./audio.js','path'],
+];
+let cur = null;
+const stop = () => { if (cur) { const s = cur; cur = null; if (s.beds) Object.values(s.beds).forEach((b) => (b.timers || []).forEach(clearInterval)); if (s.timers) s.timers.forEach(clearInterval); s.on = false; if (s.ctx) s.ctx.close(); } document.querySelectorAll('[aria-pressed]').forEach((b) => b.setAttribute('aria-pressed', 'false')); };
+for (const [n, name, note, src, zone] of V) {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.innerHTML = `<b>${n} — ${name}</b><small>${note}</small>`;
+  const mod = import(src);
+  b.addEventListener('click', async () => {
+    stop(); b.setAttribute('aria-pressed', 'true');
+    const { Sound } = await mod; const s = cur = new Sound(); s.userOff = false;
+    await s.enable(); if (cur !== s) return;
+    if (zone === 'theme') s.upsideTheme(); else if (zone) s.setZone(zone);
+  });
+  document.getElementById('list').append(b);
+}
+document.getElementById('stop').addEventListener('click', stop);
+</script>
+</body>
+</html>

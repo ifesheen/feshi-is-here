@@ -1,26 +1,18 @@
-# آپلود روی GitHub Pages
+# سایت Feshi is here روی GitHub Pages
 
-این پوشه همان سایت «Feshi is here» است (تونل، About با ویدیوی نقشه‌راه، Contact و فهرست Works نمونه). همه‌ی مسیرها نسبی‌اند، پس زیر هر آدرسی کار می‌کند.
+کل سایت (تونل، About با ویدیوی نقشه‌راه، Contact، صفحه‌ی نسخه‌های صدا و گالری Works با هر چهار حالت) در این پوشه است.
+بخش Works در پوشه‌ی `works/` است و از صفحه‌ی اول با منوی Works باز می‌شود.
 
-## راه ساده (از مرورگر)
-1. در github.com وارد حساب خودت شو و **New repository** را بزن (مثلاً نام: `feshi-is-here`، حالت **Public**).
-2. در صفحه‌ی repo روی **uploading an existing file** بزن و **همه‌ی محتوای این پوشه** را (نه خود پوشه را) بکش داخلش. فایل `.nojekyll` را هم اضافه کن (اگر نشان داده نشد، در Finder با Cmd+Shift+. فایل‌های مخفی را نشان بده).
-3. **Commit changes** را بزن.
-4. **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main / (root) → Save.**
-5. بعد از ۱ تا ۲ دقیقه لینک می‌آید: `https://USERNAME.github.io/feshi-is-here/`
-
-## راه ترمینال
+## آپلود
+1. در github.com یک repo خالی بساز (Public؛ برای Pages رایگان لازم است).
+2. در ترمینال، داخل همین پوشه:
 ```sh
-cd github-pages
-git init -b main
-git add -A && git commit -m "Feshi is here"
-git remote add origin https://github.com/USERNAME/feshi-is-here.git
+git remote add origin https://github.com/USERNAME/REPO.git
 git push -u origin main
 ```
-(ورود به حساب GitHub با خودت است.)
+3. Settings ← Pages ← Source: Deploy from a branch ← main / (root) ← Save.
+4. بعد از یکی دو دقیقه: `https://USERNAME.github.io/REPO/`
 
-## قبل از عمومی کردن
-- ایمیل (`ifesheen@gmail.com`) و لینک LinkedIn در سایت دیده می‌شود.
-- عکس‌های قفسه (LEGO، Netflix، Mario) و ویدیوی نقشه‌راه (الهام‌گرفته از ماریو) مال برندهای دیگرند؛ برای مسابقه قوانینش را چک کن.
-- پروژه‌های تونل و فهرست Works نمونه‌اند، نه کار واقعی تو.
-- گالری سه‌بعدی Works (Orb/Stretch/Dust/Calm) در این بسته نیست، چون محتوایش کار طراح دیگری است.
+## نکته‌ها
+- محتوای گالری Works (عکس‌ها و پروژه‌ها) کار طراح دیگری است و عمومی شدنش با خود تو.
+- ایمیل و لینک‌ها عمومی می‌شوند. لینک Telegram و Behance را در `data.js` (SITE.links) پر کن.

@@ -1,0 +1,74 @@
+Selected final assets — image provenance
+Mode: built-in image_gen editing, transparent_background=true.
+Generated assets copied into assets.
+
+ASSET: assets/chair-final-front.png
+PROMPT:
+Use case: identity-preserve character replacement.
+Image 1 is the EDIT TARGET: the existing seated figure and her ergonomic black mesh chair on a transparent portrait canvas.
+Image 2 is the user's FINAL CHARACTER IDENTITY REFERENCE.
+Replace the person's appearance in image 1 with exactly the character from image 2, while retaining the seated pose, full chair, armrests, hands resting on armrests, leg positions, boots resting at bottom, framing and exact 1024x1536 transparent canvas. Keep all chair geometry and placement unchanged.
+Faithfully transfer the final reference face: symmetrical straight black bob with sharply straight full bangs, large warm brown almond eyes and long black lashes, small black heart on viewer-left cheek, two silver hoop earrings per ear, natural peach lips, the same nose, skin and facial proportions. Face should be upright, facing the viewer rather than tilted. Her irises should look a little to the viewer's LEFT, for the first frame of a subtle gaze animation.
+Copy the gray geometric-textured hoodie with kangaroo pocket, full waist coverage, gray baggy pants, silver belt buckle and thick hip chain, gray chunky lace-up boots from image 2. No bag, no cargo pockets, no exposed stomach, no extra accessories.
+Keep the seated character's scale and head position matching image 1 as closely as possible; clean studio rendering in the same stylized 3D style. True transparent background, no room or desk, no glow/backdrop, no added text.
+
+ASSET: assets/chair-final-back.png
+PROMPT:
+Image 1 is the edit target: the existing REAR view of a seated character on her black ergonomic mesh chair. Image 2 is the new FINAL FRONT frame to match. Image 3 is the final character identity and gray clothing reference. Update the rear-facing person to match image 2/3: straight black bob with fine realistic strands, geometric-patterned gray hoodie and gray baggy pants, gray chunky boots. Preserve the exact rear chair geometry, mesh and headrest frame, armrests, chrome base/casters, seated pose, subject scale and position, 1024x1536 canvas and true transparent background. No face visible, no room or desk, no glow or new accessories.
+
+ASSET: assets/chair-final-eyes-right.png
+PROMPT:
+Edit ONLY the two eyes in this seated character image. Both irises/pupils should look naturally toward the viewer's RIGHT. Keep the head, face structure, eyelids, hair, gray clothes, hands, chair, boots, lighting, exact subject placement, exact 1024x1536 canvas and true transparency completely unchanged. No other changes. This is a matching frame for a subtle gaze animation, with all non-eye pixels preserved.
+
+ASSET: assets/chair-final-eyes-closed.png
+PROMPT:
+Edit ONLY the eyelids in this seated character image. Make both eyes gently CLOSED for a natural brief blink, with fine closed eyelid curves and the same eyelashes. Keep all other parts exactly unchanged: head and face position, brows, hair, lips, skin, gray clothes, hands, chair, boots, lighting, exact 1024x1536 canvas and true transparency. No head movement, no expression or mouth change. Matching animation frame.
+
+ASSET: assets/desk-silver-pink.png
+PROMPT:
+Edit target: the supplied clean black desk, exact 1536x1024 framing and geometry.
+Change ONLY the lighting. Keep every desk object, black flat tabletop, legs, drawers, laptop with moon wallpaper, white keyboard, tablet, sketch/planner notebook, striped mug and amber lamp in exactly their original positions. Create elegant SILVER-WHITE and SOFT PINK illumination along the desk edges and subtly across its surfaces: silver-white rim light on the left, restrained rose-pink rim light on the right and under the front edge. No cyan, turquoise, blue, violet or rainbow LEDs. Realistic low-intensity reflections on matte black materials, not thick glowing neon tubes. Preserve the warm amber lamp. No person, chair or toys. Perfect undistorted perspective. True transparent background, clean cutout.
+
+ASSET: assets/desk-silver-light.png
+PROMPT:
+Edit target: the supplied clean black desk, exact 1536x1024 framing and geometry.
+Change ONLY the lighting. Keep every object and desk part in the exact original position. Black flat tabletop, legs, drawers, laptop with moon wallpaper, white external keyboard, black tablet, open sketch/planner notebook, striped mug and amber lamp.
+Use elegant futuristic SILVER-WHITE illumination only along both desk edges and subtly beneath the front edge. Neutral platinum reflections, clean cool-white studio light, no pink, magenta, cyan, blue, purple or RGB lights. The original amber lamp remains softly warm. Balanced exposure, visible black materials, not a bright glowing outline. No person, chair or toys. Perfect undistorted perspective. True transparent background, clean cutout.
+
+ASSET: assets/shelf-black-silver-pink.png
+PROMPT:
+Edit target: the supplied organic silver shelf. Preserve the EXACT irregular flowing silhouette, all six asymmetrical cavities and every contained object in its exact position. Keep the exact canvas and aspect ratio. Change ONLY the shelf frame material and lighting: make the flowing sculptural frame polished BLACK CHROME / obsidian metal with realistic glossy black reflections, not bright silver. Add restrained SILVER-WHITE and very SOFT ROSE-PINK edge lighting that follows selected flowing contours and subtly lights the recesses. No cyan, blue, purple or rainbow glow. Match a black desk with silver-and-pink edge light. Keep the original content colors natural, all objects clear and undistorted, no added items or written labels. True transparent background outside the shelf, clean cutout.
+
+ASSET: assets/shelf-organic-chrome.png
+PROMPT:
+Use case: compositing / stylized-concept shelf redesign.
+Images 1 and 2 are STRUCTURAL DESIGN REFERENCES: sculptural futuristic wall shelves made of smoothly flowing, reflective liquid silver metal, with stretched asymmetrical openings and sweeping diagonal ribbons. Image 3 is a CONTENT REFERENCE only: preserve its six groups of personal objects.
+
+Create a new premium 3D wall-mounted shelf illustration, approximately 1904x1056 landscape, frontal camera with slight visible depth, fully isolated on a TRUE TRANSPARENT BACKGROUND.
+The overall shelf must follow the organic, irregular, interwoven silhouette of images 1 and especially 2: one flowing silver/chrome structure with broad smooth bands, elongated kidney-shaped and teardrop-shaped openings, elegant sweeping diagonal dividers and fluid rounded ends. Bright polished silver with soft broad reflections, like sculpted molten metal frozen in motion. No rectangular outer box and no regular 3-by-2 rectangular grid. Make it clearly sculptural and asymmetrical, not simply a conventional grid with wavy trim. Restrained cool-white and faint blue/lavender reflections, no glowing RGB strips.
+
+Provide SIX DISTINCT functional display areas woven into that continuous fluid structure. Keep their approximate thematic positions so a website can make each area clickable:
+upper left: the existing LEGO bamboo in its brown/gold pot plus colorful LEGO bricks;
+upper middle: the existing black camera and two small photos;
+upper right: the existing black game controller, mushroom and three game cases;
+lower left: the existing TV with red N, clapperboard, wooden forensic slide box and tiny original red drips;
+lower middle: the existing moon, clouds and striped coffee cup;
+lower right: the existing headphones, vinyl record, steering wheel and key.
+Objects stay upright and undistorted, with level supporting surfaces or subtle thin glass ledges inside the flowing openings. Preserve recognizable details and original scale relationships. Do not add extra objects, flowers, books, labels, people or a desk.
+Keep openings spacious enough to display the six collections clearly; their interior wall can be dark graphite, harmonizing with a dark futuristic studio. The OUTER silhouette should be organic, horizontal and wall-mounted like image 2. All outer edges and small fluid tips must fit comfortably in the canvas with safe transparent margins. Fine clean alpha edges; no backdrop, floor or cast wall shadow.
+
+Preserved approved asset: assets/wednesday-minifigure.png, generated in an earlier iteration.
+Mario: authentic LEGO product photograph, not generated. Original transparent product image retained; inline SVG clips the Mario figure for display without raster alteration.
+Image: https://www.lego.com/cdn/cs/set/assets/blt4169e37ff68896d8/71439.png
+Product/source: https://www.lego.com/en-us/product/adventures-with-interactive-lego-mario-71439
+LEGO / Nintendo product imagery. Used as the user's personal portfolio preview reference.
+
+ADDITIONAL SELECTED ASSET: assets/wednesday-minifigure.png
+PROMPT:
+A single high quality 3D brick toy minifigure of Wednesday Addams, front view with a slight view of the top, full body from head to feet. Recognizable black hair with short straight blunt bangs and two long black braids over shoulders. Pale cylindrical LEGO-style toy head with a simple deadpan stern printed face, black school uniform and skirt, sharp white pointed shirt collar, small C-shaped minifigure hands, blocky black toy feet. Standard collectible brick minifigure proportions and molded plastic, visible hand-assembled details. Soft studio light, crisp silhouette, centered, no stand, no other objects, no text. Transparent background.
+
+ADDITIONAL SELECTED ASSET: assets/shelf-noir.png
+PROMPT:
+Use case: lighting-weather and background-extraction. Preserve the EXACT shape, positions, six compartments and ALL objects of this shelf. Relight it for a refined industrial cyberpunk room at night. Shelf material becomes dark graphite and charcoal with subtle cool gray-blue ambient illumination from a single soft overhead source. Matte machined-looking edges, dark textured recesses, realistic quiet highlights. Keep original objects recognizable in their own naturally subdued colors, including the moon, camera, colorful LEGO bricks, TV, games, music and driving items. NO neon outlines around cubbies or objects, NO pink/magenta glow, NO turquoise glow, NO RGB lights, NO saturated colored lighting. Cinematic restrained cyberpunk noir rather than nightclub. The moon and TV can have a very gentle natural glow. No extra elements or written labels, no distortion, exact same 1902x827 aspect ratio. Truly transparent background outside shelf.
+
+Delivery scope: only assets referenced by the approved organic/classic black variants are included. Any silver-only asset mentioned in historical prompts is not shipped. Neon lettering is live HTML/CSS with the local Orbitron font, not a generated image.

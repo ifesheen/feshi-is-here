@@ -293,7 +293,12 @@ document.addEventListener('pointerdown', (e) => { if (!peek.hidden && !peek.cont
 // ---------------------------------------------------------------- "Hi" bubble when the chair turns round
 const hi = $('#sayHi'); let hiTimer;
 function sayHi(msg) { cue('hi'); hi.textContent = msg; hi.classList.add('is-on'); clearTimeout(hiTimer); hiTimer = setTimeout(() => hi.classList.remove('is-on'), 2800); }
-$('#chairTurn').addEventListener('click', () => { if ($('#chairTurn').dataset.facing === 'front') sayHi('Hi, I’m Feshi!'); });
+// When she turns to face you she introduces herself in a bubble above her head (Feshi's bio); it goes when she turns back.
+{
+  const ch = $('#chairTurn');
+  ch.addEventListener('click', () => { setTimeout(() => { if (ch.dataset.facing === 'front') { cue('hi'); clearTimeout(hiTimer); hi.textContent = SITE.about; hi.classList.add('is-bio', 'is-on'); } }, 350); });
+  new MutationObserver(() => { if (ch.dataset.facing !== 'front') { hi.classList.remove('is-on'); setTimeout(() => hi.classList.remove('is-bio'), 400); } }).observe(ch, { attributes: true, attributeFilter: ['data-facing'] });
+}
 // A hint that she can be met (Feshi, 2026-11-30): while she still faces the desk, she now and then looks back over her
 // shoulder at the visitor, with a little "psst"; the first time anyone turns the chair, the hints stop.
 {

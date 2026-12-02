@@ -340,3 +340,23 @@ html:has(.roadmap[open]) .cursor { opacity: 0; }
 .roadmap-pill .play-story__icon::after { border-left-color: var(--pink, #ff4fa8); }
 .roadmap iframe { width: min(100%, 720px); height: min(100%, 860px); border: 0; border-radius: 18px; background: #0b0a0e; }
 @media (prefers-reduced-motion: reduce) { .chair-turn.is-swivel .chair-turn__rotor { animation: none; } .stage .chair-turn .chair-turn__view { transition: none !important; } }
+
+/* her introduction: the bio in a bubble above her head while she faces you */
+.say-hi.is-bio { left: 50%; right: auto; top: -3%; width: min(94%, 600px); max-width: none; transform: translate(-50%, 0) scale(1); font-size: 12.5px; line-height: 1.6; font-weight: 400; text-align: left; border-radius: 18px; padding: 14px 18px; }
+.say-hi.is-bio:not(.is-on) { transform: translate(-50%, 12px) scale(.92); }
+@media (max-width: 560px) { .say-hi.is-bio { font-size: 11px; padding: 10px 12px; width: 96%; top: -6%; } }
+
+/* glassmorphism (Feshi, 2026-12-02): the bio bubble and the two buttons under the desk are frosted dark glass with white text */
+.say-hi.is-bio { top: auto; bottom: 90%; background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05)); color: #f6f4f6;
+  border: 1px solid rgba(255, 255, 255, .22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 18px 50px rgba(0, 0, 0, .45), 0 0 40px rgba(255, 79, 168, .16);
+  backdrop-filter: blur(22px) saturate(1.5); -webkit-backdrop-filter: blur(22px) saturate(1.5); }
+@media (max-width: 560px) { .say-hi.is-bio { bottom: 92%; top: auto; } }
+.play-story, .roadmap-pill { background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05)); color: #f6f4f6; border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 12px 34px rgba(0, 0, 0, .4); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); }
+.play-story:hover, .roadmap-pill:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 36px rgba(255, 79, 168, .45); border-color: rgba(255, 140, 198, .6); }
+.roadmap-pill .play-story__icon { background: var(--pink, #ff4fa8); box-shadow: none; }
+.roadmap-pill .play-story__icon::after { border-left-color: #fff; }
+
+/* hint line centred; the "Pause eye motion" control is removed (Feshi, 2026-12-02) */
+.scene__hint { flex: 0 0 100%; width: 100%; text-align: center; margin: 0; }
+.scene__motion-controls, .eye-motion-toggle { display: none !important; }

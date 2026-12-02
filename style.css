@@ -710,3 +710,7 @@ body.sound-wait .sound-txt { display: inline !important; }
   transition: border-color .3s, box-shadow .4s, transform .3s var(--ease), color .3s; }
 a.ct-link:hover, a.ct-link:focus-visible { border-color: #ff4fa8; box-shadow: 0 0 28px rgba(255, 79, 168, .35); transform: translateY(-2px); outline: none; }
 .ct-link.is-soon { color: rgba(246, 244, 246, .45); border-style: dashed; cursor: default; }
+
+/* the pink button keeps its dark text on hover (the fill sits behind the text) */
+.pill { isolation: isolate; }
+.pill::before { z-index: -1; }

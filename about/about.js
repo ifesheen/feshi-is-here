@@ -18,7 +18,7 @@ function siteUrls() {
   // (when the site is shown inside another page — e.g. claude.ai — reading window.top.location throws: that used to stop this whole script)
   let topPath = location.pathname; try { topPath = window.top.location.pathname; } catch (e) { /* not same-origin: use our own location */ }
   const oneAddress = topPath.startsWith('/tunnel/') || location.pathname.startsWith('/tunnel/');
-  const works = oneAddress ? '/feshi-is-here/' : /80$/.test(location.port) ? `http://${location.hostname}:${+location.port - 3}/feshi-is-here/` : '../works/';
+  const works = oneAddress ? '/feshi-is-here/' : /80$/.test(location.port) ? `http://${location.hostname}:${+location.port - 3}/feshi-is-here/` : '../gallery/';
   const site = oneAddress ? '/tunnel/' : '../';
   return { works, contact: site + '#/contact', home: site };
 }

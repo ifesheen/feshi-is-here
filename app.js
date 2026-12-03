@@ -1,4 +1,5 @@
 import { SITE, PROJECTS, SERVICES } from './data.js';
+import load from './preload.js';
 import { drawProjectArt } from './art.js';
 import { Sound } from './audio.js';
 
@@ -96,9 +97,9 @@ let sceneReady = false, pushDone = false, entered = false;
     // No gate (Feshi): she starts pushing at once and sound is ON by default. Browsers may still hold audio until the
     // visitor's first click / tap / key — then it comes in by itself (see "Sound on by default" below).
     const start = Promise.resolve();
-    if (!new URLSearchParams(location.search).has('debug')) setTimeout(out, 20000); // safety net
+    if (!new URLSearchParams(location.search).has('debug')) setTimeout(out, 90000); // safety net (long: a slow connection is allowed to take its time)
     // Feshi's own push video first (push-video.js); the puppet rig (push.js) if video or WebGL can't run.
-    import('./push-video.js').then((m) => m.runPushVideo(push, out, { start, sound }))
+    import('./push-video.js').then((m) => m.runPushVideo(push, out, { start, sound, load }))
       .catch((e) => { console.warn('Push video unavailable, using the puppet:', e); return start.then(() => import('./push.js')).then((m) => m.runPush(push, out)); })
       .catch(out);
   }
@@ -302,6 +303,7 @@ function portalClose(fade) {
   const p = portal; portal = null;
   if (fade) { p.classList.add('is-out'); setTimeout(() => p.remove(), 1000); } else p.remove();
 }
+const worksAhead = document.createElement('p'); worksAhead.className = 'works-ahead'; worksAhead.textContent = 'Keep holding · Works ahead'; document.body.appendChild(worksAhead);
 const capEl = document.createElement('p'); capEl.className = 'cross-caption'; capEl.setAttribute('aria-live', 'polite');
 capEl.hidden = true; // (the "Welcome to the upside down" line was removed — Feshi)
 // when the tunnel opens, a line in the middle says to scroll; it leaves as soon as they do
@@ -390,11 +392,14 @@ function frame(now) {
     if (hold.on && !hold.warping) {
       const c = Math.min(1, (now - hold.t) / 420);
       cur.style.setProperty('--charge', c);
-      if (c >= 1) { hold.warping = true; scene.setWarp(1); sound.warpStart(); }
+      if (c >= 1) { hold.warping = true; scene.setWarp(.55); sound.warpStart(); }
     }
     const W = scene.warp;
     body.classList.toggle('is-warping', W > .25);
-    if (hold.warping && !pageOpen && !introWaiting()) window.scrollBy(0, dt * innerHeight * 2.6 * Math.max(.2, W));
+    if (hold.warping && !pageOpen && !introWaiting() && !intoWorks.on) window.scrollBy(0, dt * innerHeight * 1.05 * Math.max(.2, W));
+    // holding all the way to the end of the tunnel opens the Works gallery (Feshi: on purpose, not by accident)
+    worksAhead.classList.toggle('is-on', hold.warping && !pageOpen && prog > .74);
+    if (hold.warping && !pageOpen && prog > .94) intoWorks();
     const h = scene.update(prog, vel, dt, now / 1000);
     let cs = null;
     if (cross.state === 'running') {
@@ -662,4 +667,40 @@ addEventListener('pageshow', (e) => { if (e.persisted && sound.ctx && !sound.use
   // (a press on the sound button itself is left to the button, or the first tap would switch it straight off)
   const first = (e) => { if (e.target && e.target.closest && e.target.closest('#sound-toggle')) return; tryOn(); if (sound.on && sound.ctx && sound.ctx.state === 'running') ['pointerdown', 'keydown', 'touchend'].forEach((ev) => removeEventListener(ev, first, true)); };
   ['pointerdown', 'keydown', 'touchend'].forEach((ev) => addEventListener(ev, first, true));
+}
+
+// ---------------- End of a held warp → into the Works orb (Feshi, 2026-12-03) ----------------
+function intoWorks() {
+  if (intoWorks.on) return; intoWorks.on = true;
+  const link = [...document.querySelectorAll('.nav a')].find((a) => a.textContent.trim() === 'Works');
+  const veil = document.createElement('div'); veil.className = 'into-works';
+  veil.innerHTML = '<i></i><p>Entering Works</p>'; document.body.appendChild(veil);
+  if (sound.on) sound.dive();
+  requestAnimationFrame(() => veil.classList.add('is-on'));
+  setTimeout(() => { if (sound.on) sound.disable(.4); }, 700);
+  setTimeout(() => { location.href = link.href; }, 1300);
+}
+addEventListener('pageshow', (e) => { if (e.persisted) { intoWorks.on = false; document.querySelectorAll('.into-works').forEach((v) => v.remove()); window.scrollTo(0, 0); } });
+
+// ---------------- Scrolling comes to rest on a project, never in between (Feshi, 2026-12-03) ----------------
+{
+  let timer = 0, dir = 1, lastY = scrollY, gliding = false, touching = false, goal = 0;
+  const stops = () => [...PROJECTS.map((p, i) => scene.progressFor(i)), .81, .96].filter((v) => v > .1 && v <= 1).sort((a, b) => a - b);
+  const rest = () => {
+    if (!scene || !scene.progressFor || touching || hold.on || pageOpen || cross.state === 'running' || intoWorks.on) return;
+    const max = scrollMax(), p = scrollY / max, list = stops();
+    if (p < .105 || p > .99) return;
+    const near = list.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+    // a little push goes on to the next one in the direction of travel; very close to one, settle on it
+    const ahead = dir > 0 ? list.find((v) => v > p) : [...list].reverse().find((v) => v < p);
+    const target = Math.abs(near - p) < .025 || ahead == null ? near : ahead;
+    if (Math.abs(target - p) * max < 3) return;
+    gliding = true; goal = target * max; window.scrollTo({ top: target * max, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(rest, 220); };
+  const user = () => { gliding = false; };
+  addEventListener('wheel', user, { passive: true }); addEventListener('keydown', user);
+  addEventListener('touchstart', () => { touching = true; gliding = false; clearTimeout(timer); }, { passive: true });
+  addEventListener('touchend', () => { touching = false; later(); }, { passive: true });
+  addEventListener('scroll', () => { const y = scrollY; if (!gliding && Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1; lastY = y; if (gliding && Math.abs(y - goal) < 3) { gliding = false; return; } if (!gliding) later(); }, { passive: true });
 }

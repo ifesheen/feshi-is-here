@@ -56,7 +56,7 @@ function glProgram(gl) {
 }
 
 
-export async function runPushVideo(push, onDone, { start = Promise.resolve(), sound = null } = {}) {
+export async function runPushVideo(push, onDone, { start = Promise.resolve(), sound = null, load = null } = {}) {
   // ---- DOM: video (hidden source), keyed canvas, spot light behind her
   const video = document.createElement('video');
   Object.assign(video, { muted: true, defaultMuted: true, playsInline: true, preload: 'auto', src: 'img/feshi-push.mp4' });
@@ -98,6 +98,7 @@ export async function runPushVideo(push, onDone, { start = Promise.resolve(), so
   // ---- state
   let raf = 0, done = false, exiting = false, walkT = 0, last = 0, hasFrame = false, lights = 0, lastEdge = 0, shownT = -1, shownAt = 0, playing = false;
   const name = push.querySelector('.push-name');
+  const pct = document.createElement('p'); pct.className = 'push-pct'; push.append(pct);
   const cleanup = () => { cancelAnimationFrame(raf); removeEventListener('resize', layout); video.pause(); if (sound && sound.pushEnd) sound.pushEnd(); };
   const finish = () => { if (done) return; done = true; cleanup(); onDone(); }; // skip (click / Enter / Esc)
   let started = false;
@@ -135,6 +136,15 @@ export async function runPushVideo(push, onDone, { start = Promise.resolve(), so
     if (hasFrame && started) lights = Math.min(1, lights + dt / .5);
     // the frame actually on screen (requestVideoFrameCallback), so the cut along the wall never runs ahead of the picture
     // a smooth clock (last shown frame + time since), not video.currentTime, which moves in steps
+    // real loading: she can only get as far as the site has downloaded; once all of it is here she carries on
+    // (a little quicker when it arrived fast)
+    if (load && started) {
+      const allowed = load.p >= 1 ? Infinity : (.1 + .6 * load.p) * (video.duration || 6.5);
+      if (video.currentTime >= allowed) { if (!video.paused) video.pause(); } else if (video.paused && !done && !video.ended) video.play().catch(() => {});
+      const rate = load.p >= 1 && load.ms < 1500 ? 1.45 : 1;
+      if (video.playbackRate !== rate) video.playbackRate = rate;
+      pct.textContent = load.p < 1 ? `Loading ${Math.round(load.p * 100)}%` : '';
+    }
     const fi = !started ? 0 : shownT >= 0 && playing && !video.paused ? Math.min(LAST, (shownT + Math.min(.1, (performance.now() - shownAt) / 1000)) * FPS) : video.currentTime * FPS;
     const ev = edgeAt(started && shownT >= 0 ? shownT * FPS : fi);            // the picture on screen: drives the cut
     // the clip's own wall motion, mapped so the whole push runs from the left edge to beyond the right edge:

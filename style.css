@@ -723,3 +723,14 @@ a.ct-link:hover, a.ct-link:focus-visible { border-color: #ff4fa8; box-shadow: 0 
 .scroll-hint i { font-style: normal; animation: hint-drop 1.4s ease-in-out infinite; }
 @keyframes hint-drop { 50% { transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .scroll-hint i { animation: none; } }
+
+/* loading amount under her (real download progress) */
+.push-pct { position: absolute; z-index: 9; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); translate: -50% 0; margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #ff4fa8; white-space: nowrap; pointer-events: none; }
+/* held warp: notice near the end, then the veil that carries you into Works */
+.works-ahead { position: fixed; z-index: 7; left: 50%; bottom: 18vh; translate: -50% 0; margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #fff; text-shadow: 0 0 18px rgba(255, 79, 168, .9); white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.works-ahead.is-on { opacity: 1; }
+.into-works { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; background: transparent; pointer-events: none; }
+.into-works i { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #050406 55%, #ff4fa8 68%, #fff 74%, transparent 78%); transform: scale(0); transition: transform 1.2s cubic-bezier(.7, 0, .3, 1); }
+.into-works.is-on i { transform: scale(220); }
+.into-works p { position: relative; margin: 0; font-size: clamp(16px, 3vw, 28px); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #fff; opacity: 0; transition: opacity .4s .5s; }
+.into-works.is-on p { opacity: 1; }

@@ -11,7 +11,7 @@ export const SITE = {
   email: 'ifesheen@gmail.com',
   // Contact options, in this order. Fill in the Telegram and Behance addresses (until then they show as small, inactive options).
   links: [
-    { label: 'Telegram', url: '' },
+    { label: 'Telegram', url: 'https://t.me/ifeshi' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/iamfatemeshahrabi/' },
     { label: 'Behance', url: '' },
   ],

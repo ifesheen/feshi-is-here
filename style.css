@@ -714,3 +714,12 @@ a.ct-link:hover, a.ct-link:focus-visible { border-color: #ff4fa8; box-shadow: 0 
 /* the pink button keeps its dark text on hover (the fill sits behind the text) */
 .pill { isolation: isolate; }
 .pill::before { z-index: -1; }
+
+/* project names in the tunnel open the project too; "scroll" line when the tunnel opens */
+.label { cursor: pointer; }
+.scroll-hint { position: fixed; z-index: 7; left: 50%; top: 50%; translate: -50% -50%; margin: 0; display: grid; justify-items: center; gap: 10px; pointer-events: none; white-space: nowrap;
+  font-size: clamp(14px, 2vw, 22px); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 0 24px rgba(255, 79, 168, .8), 0 2px 10px rgba(0, 0, 0, .8); opacity: 0; transition: opacity .5s; }
+.scroll-hint.is-on { opacity: 1; }
+.scroll-hint i { font-style: normal; animation: hint-drop 1.4s ease-in-out infinite; }
+@keyframes hint-drop { 50% { transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-hint i { animation: none; } }

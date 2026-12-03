@@ -321,7 +321,7 @@ function sayHi(msg) { cue('hi'); hi.textContent = msg; hi.classList.add('is-on')
 
 // ---------------------------------------------------------------- the moon dot over the i in "Feshi"
 const accent = $('.hero__title .accent');
-const iCh = accent && [...accent.querySelectorAll('.ch')].find((c) => c.textContent === 'i');
+const iCh = null; // the i keeps its normal dot (Feshi)
 if (iCh) {
   iCh.textContent = 'ı'; iCh.classList.add('ch-i');
   const dot = document.createElement('span'); dot.className = 'tittle'; dot.setAttribute('aria-hidden', 'true'); iCh.appendChild(dot);
@@ -350,10 +350,7 @@ if (iCh) {
 $('#whoText').textContent = SITE.about;
 $('#whoCaps').innerHTML = SERVICES.map((s) => `<li>${s}</li>`).join('');
 $('#whoLinks').innerHTML = `
-  <a class="who__btn who__btn--main" href="${URLS.works}" target="_top">See my work <span aria-hidden="true">↗</span></a>
-  <a class="who__btn" href="${URLS.contact}" target="_top" data-nav="#/contact">Let’s talk</a>
-  <a class="who__btn" href="mailto:${SITE.email}">${SITE.email}</a>
-  ${SITE.links.filter((l) => l.url).map((l) => `<a class="who__btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label} <span aria-hidden="true">↗</span></a>`).join('')}`;
+  <a class="who__btn who__btn--main" href="${URLS.contact}" target="_top" data-nav="#/contact">Let’s talk</a>`;
 $('#finaleWork').href = URLS.works;
 $('#finaleTalk').href = URLS.contact; $('#finaleTalk').dataset.nav = '#/contact';
 document.addEventListener('click', (e) => {

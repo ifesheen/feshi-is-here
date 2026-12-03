@@ -360,3 +360,30 @@ html:has(.roadmap[open]) .cursor { opacity: 0; }
 /* hint line centred; the "Pause eye motion" control is removed (Feshi, 2026-12-02) */
 .scene__hint { flex: 0 0 100%; width: 100%; text-align: center; margin: 0; }
 .scene__motion-controls, .eye-motion-toggle { display: none !important; }
+
+/* her introduction as a cloud, high above her hair (Feshi, 2026-12-02) */
+.say-hi.is-bio { bottom: 106%; top: auto; width: min(92%, 620px); padding: 26px 38px 28px; border-radius: 80px; border: 0; text-align: center; line-height: 1.6;
+  background: rgba(244, 238, 248, .9); color: #17121c; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; isolation: isolate;
+  filter: drop-shadow(0 14px 34px rgba(0, 0, 0, .45)) drop-shadow(0 0 22px rgba(255, 79, 168, .28)); }
+/* the puffs of the cloud: circles around the edge, behind the text, in the same colour */
+.say-hi.is-bio::before { content: ''; position: absolute; z-index: -1; inset: -22px -14px; pointer-events: none;
+  background:
+    radial-gradient(circle 30px at 14% 30px, #f1ebf6 98%, transparent), radial-gradient(circle 42px at 31% 42px, #f1ebf6 98%, transparent),
+    radial-gradient(circle 36px at 50% 36px, #f1ebf6 98%, transparent), radial-gradient(circle 44px at 69% 44px, #f1ebf6 98%, transparent),
+    radial-gradient(circle 30px at 86% 30px, #f1ebf6 98%, transparent),
+    radial-gradient(circle 30px at 18% calc(100% - 30px), #f1ebf6 98%, transparent), radial-gradient(circle 36px at 40% calc(100% - 36px), #f1ebf6 98%, transparent),
+    radial-gradient(circle 31px at 62% calc(100% - 31px), #f1ebf6 98%, transparent), radial-gradient(circle 34px at 82% calc(100% - 34px), #f1ebf6 98%, transparent),
+    radial-gradient(circle 38px at 38px 50%, #f1ebf6 98%, transparent), radial-gradient(circle 38px at calc(100% - 38px) 50%, #f1ebf6 98%, transparent); }
+/* two little puffs leading down to her */
+.say-hi.is-bio::after { content: ''; position: absolute; left: 62%; bottom: -46px; width: 22px; height: 22px; border-radius: 50%; background: #f1ebf6; box-shadow: -18px 24px 0 -5px #f1ebf6; }
+.say-hi.is-bio { background: #f1ebf6; }
+@media (max-width: 560px) { .say-hi.is-bio { bottom: 110%; width: 90%; padding: 16px 18px 18px; border-radius: 48px; font-size: 10.5px; } .say-hi.is-bio::before { inset: -14px -8px; } }
+.scene__hint { justify-content: center; }
+
+/* glass cloud (Feshi, 2026-12-03): frosted, translucent, cut to a cloud shape with a mask */
+.say-hi.is-bio::before, .say-hi.is-bio::after { content: none; }
+.say-hi.is-bio { filter: none; isolation: auto; border: 0; border-radius: 0; color: #fff; padding: 48px 64px 76px; width: min(98%, 700px); bottom: 100%;
+  background: radial-gradient(80% 70% at 30% 18%, rgba(255, 255, 255, .34), transparent 70%), linear-gradient(160deg, rgba(255, 255, 255, .24), rgba(255, 190, 224, .14) 55%, rgba(255, 255, 255, .12));
+  backdrop-filter: blur(18px) saturate(1.6) brightness(.8); -webkit-backdrop-filter: blur(18px) saturate(1.6) brightness(.8); text-shadow: 0 1px 8px rgba(0, 0, 0, .55);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20260%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20x%3D%2724%27%20y%3D%2734%27%20width%3D%27552%27%20height%3D%27168%27%20rx%3D%2784%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2760%27%20r%3D%2744%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%2754%27%20r%3D%2754%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%2746%27%20r%3D%2746%27/%3E%3Ccircle%20cx%3D%27410%27%20cy%3D%2754%27%20r%3D%2754%27/%3E%3Ccircle%20cx%3D%27508%27%20cy%3D%2762%27%20r%3D%2746%27/%3E%3Ccircle%20cx%3D%27548%27%20cy%3D%27118%27%20r%3D%2752%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27118%27%20r%3D%2752%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27178%27%20r%3D%2740%27/%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27184%27%20r%3D%2742%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27188%27%20r%3D%2738%27/%3E%3Ccircle%20cx%3D%27440%27%20cy%3D%27182%27%20r%3D%2744%27/%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27168%27%20r%3D%2738%27/%3E%3Ccircle%20cx%3D%27368%27%20cy%3D%27238%27%20r%3D%2713%27/%3E%3Ccircle%20cx%3D%27342%27%20cy%3D%27254%27%20r%3D%276%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%20260%27%20preserveAspectRatio%3D%27none%27%3E%3Crect%20x%3D%2724%27%20y%3D%2734%27%20width%3D%27552%27%20height%3D%27168%27%20rx%3D%2784%27/%3E%3Ccircle%20cx%3D%2792%27%20cy%3D%2760%27%20r%3D%2744%27/%3E%3Ccircle%20cx%3D%27190%27%20cy%3D%2754%27%20r%3D%2754%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%2746%27%20r%3D%2746%27/%3E%3Ccircle%20cx%3D%27410%27%20cy%3D%2754%27%20r%3D%2754%27/%3E%3Ccircle%20cx%3D%27508%27%20cy%3D%2762%27%20r%3D%2746%27/%3E%3Ccircle%20cx%3D%27548%27%20cy%3D%27118%27%20r%3D%2752%27/%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%27118%27%20r%3D%2752%27/%3E%3Ccircle%20cx%3D%27100%27%20cy%3D%27178%27%20r%3D%2740%27/%3E%3Ccircle%20cx%3D%27210%27%20cy%3D%27184%27%20r%3D%2742%27/%3E%3Ccircle%20cx%3D%27330%27%20cy%3D%27188%27%20r%3D%2738%27/%3E%3Ccircle%20cx%3D%27440%27%20cy%3D%27182%27%20r%3D%2744%27/%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27168%27%20r%3D%2738%27/%3E%3Ccircle%20cx%3D%27368%27%20cy%3D%27238%27%20r%3D%2713%27/%3E%3Ccircle%20cx%3D%27342%27%20cy%3D%27254%27%20r%3D%276%27/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+@media (max-width: 560px) { .say-hi.is-bio { width: 100%; padding: 34px 30px 52px; font-size: 10px; bottom: 102%; } }

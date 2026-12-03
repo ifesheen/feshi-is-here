@@ -303,7 +303,11 @@ function portalClose(fade) {
   if (fade) { p.classList.add('is-out'); setTimeout(() => p.remove(), 1000); } else p.remove();
 }
 const capEl = document.createElement('p'); capEl.className = 'cross-caption'; capEl.setAttribute('aria-live', 'polite');
-capEl.textContent = 'Welcome to the upside down'; document.body.appendChild(capEl);
+capEl.hidden = true; // (the "Welcome to the upside down" line was removed — Feshi)
+// when the tunnel opens, a line in the middle says to scroll; it leaves as soon as they do
+const scrollHint = document.createElement('p'); scrollHint.className = 'scroll-hint'; scrollHint.setAttribute('aria-hidden', 'true');
+scrollHint.innerHTML = `<span>${matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Scroll to explore' : 'Swipe up to explore'}</span><i>↓</i>`;
+document.body.appendChild(scrollHint);
 function startCross() {
   Object.assign(cross, { state: 'running', t: 0, speed: 1, impact: false });
   document.documentElement.classList.add('is-crossing');
@@ -370,6 +374,7 @@ const labelsEl = $('#labels');
 const labels = PROJECTS.map((p, i) => {
   const d = document.createElement('div'); d.className = 'label';
   d.innerHTML = `<span class="label-num">${pad2(i + 1)}</span><span class="label-txt"><b>${esc(p.title)}</b><small>${esc(p.kind)}</small></span><span class="label-go" aria-hidden="true">↗</span>`;
+  d.addEventListener('click', () => { location.hash = '#/work/' + p.slug; }); // the name under a picture opens it too (Feshi)
   labelsEl.appendChild(d); return d;
 });
 const scrollMax = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -406,7 +411,7 @@ function frame(now) {
     cs.dc = portal ? { x: parseFloat(portal.style.left) + parseFloat(portal.style.width) / 2, y: parseFloat(portal.style.top) + parseFloat(portal.style.height) / 2 } : tittleCenter();
     if (moonscape) moonscape.update(cs, now / 1000, dt);
     document.documentElement.style.setProperty('--uiflip', cs.ui.toFixed(2) + 'deg');
-    capEl.style.opacity = cs.caption.toFixed(3);
+    scrollHint.classList.toggle('is-on', cross.state === 'done' && !pageOpen && prog > .09 && prog < .125);
     const hi = h ? h.userData.index : null;
     if (hi !== hoveredPanel) { if (hi != null) sound.panel(hi); hoveredPanel = hi; }
     sound.setVelocity(vel);
@@ -437,6 +442,7 @@ function frame(now) {
       const vis = s.visible && s.dz < 1 && s.dz > -win;
       const o = vis ? Math.min(1, s.reveal) * Math.min(1, (s.dz + win) / 5) : 0;
       el.style.opacity = o.toFixed(3);
+      el.style.pointerEvents = o > .35 && !pageOpen ? 'auto' : 'none';
       const lx = Math.max(12, Math.min(innerWidth - el.offsetWidth - 12, s.x - (m.userData.side < 0 ? el.offsetWidth : 0)));
       el.style.transform = `translate3d(${lx}px, ${s.y + 10}px, 0)`;
       if (s.dz < 3 && s.dz > -14) near = i;

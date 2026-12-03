@@ -2,6 +2,7 @@ import { SITE, PROJECTS, SERVICES } from './data.js';
 import load from './preload.js';
 import { drawProjectArt } from './art.js';
 import { Sound } from './audio.js';
+import { caseHTML, bindCase } from './case.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const body = document.body;
@@ -476,28 +477,31 @@ addEventListener('resize', () => scene && scene.resize());
 const page = $('#page'), inner = $('#page-inner'), wipe = $('#wipe');
 let pageOpen = false;
 
+const cleanCache = new Map();
+function cleanArt(i, v) { // project artwork without the baked-in title
+  const k = i + ':' + v;
+  if (!cleanCache.has(k)) cleanCache.set(k, drawProjectArt(PROJECTS[i], i, v, 1600, 1000, true).toDataURL('image/jpeg', .86));
+  return cleanCache.get(k);
+}
 function projectPage(i) {
-  const p = PROJECTS[i], n = (i + 1) % PROJECTS.length, next = PROJECTS[n];
-  return `
-    <p class="mono kicker">Work ${pad2(i + 1)} / ${pad2(PROJECTS.length)} · ${esc(p.kind)}</p>
-    <h1 class="page-title">${esc(p.title)}</h1>
-    <p class="note mono">Placeholder project. Title, images and story will be replaced with Feshi's real case study.</p>
-    <div class="p-hero"><img src="${art(i, 0)}" alt="${esc(p.title)} placeholder key visual"></div>
-    <dl class="p-meta">
-      <div><dt class="mono">Client</dt><dd>Placeholder</dd></div>
-      <div><dt class="mono">Year</dt><dd>${esc(p.year)}</dd></div>
-      <div><dt class="mono">Role</dt><dd>${esc(p.role)}</dd></div>
-      <div><dt class="mono">Type</dt><dd>${esc(p.kind)}</dd></div>
-    </dl>
-    <section class="p-body"><h2>Challenge</h2><div><p>The problem this project solved goes here: who it was for, and what made it hard.</p></div></section>
-    <section class="p-body"><h2>Approach</h2><div><p>Research, key decisions, prototypes and how AI shaped the process.</p></div></section>
-    <div class="p-gallery">
-      <figure><img src="${art(i, 1)}" alt="${esc(p.title)} placeholder screen 1" loading="lazy"></figure>
-      <figure><img src="${art(i, 2)}" alt="${esc(p.title)} placeholder screen 2" loading="lazy"></figure>
-      <figure><img src="${art(i, 3)}" alt="${esc(p.title)} placeholder screen 3" loading="lazy"></figure>
-    </div>
-    <section class="p-body"><h2>Outcome</h2><div><p>What changed for users and the business. Only real, verified results will appear here.</p></div></section>
-    <a class="p-next" href="#/work/${next.slug}" data-sfx><span class="mono">Next project — ${pad2(n + 1)}</span><b>${esc(next.title)}</b></a>`;
+  const ni = (i + 1) % PROJECTS.length;
+  return caseHTML({ p: PROJECTS[i], i, total: PROJECTS.length, next: PROJECTS[ni], ni, art: cleanArt, esc, pad2 });
+}
+// ✕ on a project: back to exactly where the visitor was (the same spot in the tunnel, or the Works index) — Feshi
+const closeBtn = document.createElement('button');
+closeBtn.type = 'button'; closeBtn.className = 'cs-close'; closeBtn.hidden = true; closeBtn.textContent = '✕';
+closeBtn.setAttribute('aria-label', 'Close project and go back'); closeBtn.setAttribute('data-sfx', '');
+page.appendChild(closeBtn);
+let back = null, lastRoute = '/', press = null;
+addEventListener('pointerdown', (e) => { press = { x: e.clientX, y: e.clientY }; }, true);
+const closeCase = () => { location.hash = back && back.from === '/works' ? '#/works' : '#/'; };
+closeBtn.addEventListener('click', closeCase);
+inner.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeCase(); });
+function returnToSpot() {
+  if (!back) return;
+  const y = back.y; back = null;
+  const go = () => { window.scrollTo({ top: y, behavior: 'instant' }); prog = Math.min(1, y / scrollMax()); };
+  go(); requestAnimationFrame(go);
 }
 function worksPage() {
   return `
@@ -544,7 +548,9 @@ function openPage(html, label) {
     inner.innerHTML = html; page.scrollTop = 0; bindPage();
     const h1 = inner.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   };
-  wipe.classList.remove('is-run'); void wipe.offsetWidth; $('#wipe-label').textContent = label; wipe.classList.add('is-run');
+  const isCase = html.includes('class="cs"'); // a project opens as an iris from the click, without the wipe
+  wipe.classList.remove('is-run'); void wipe.offsetWidth; $('#wipe-label').textContent = label; if (!isCase) wipe.classList.add('is-run');
+  if (isCase && press) { page.style.setProperty('--ox', press.x + 'px'); page.style.setProperty('--oy', press.y + 'px'); }
   if (!pageOpen) {
     pageOpen = true; body.classList.add('page-open'); document.documentElement.style.overflow = 'hidden';
     page.hidden = false; swap(); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.add('is-open')));
@@ -558,6 +564,7 @@ function closePage() {
   setTimeout(() => { if (!pageOpen) { page.hidden = true; inner.innerHTML = ''; body.classList.remove('page-open'); document.documentElement.style.overflow = ''; } }, 900);
 }
 function bindPage() {
+  bindCase(page, inner, reduce || body.classList.contains('is-calm'));
   inner.querySelectorAll('.works-list a').forEach((a) => {
     a.addEventListener('pointerenter', () => { preview.querySelector('img').src = art(+a.dataset.i, 0); preview.classList.add('is-on'); previewLabel = 'Open'; sound.hover(); });
     a.addEventListener('pointerleave', () => { preview.classList.remove('is-on'); previewLabel = ''; });
@@ -597,6 +604,10 @@ function route() {
   body.classList.toggle('is-about', h === '/about');
   document.querySelectorAll('.nav a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h));
   const work = h.match(/^\/work\/([\w-]+)/);
+  if (work && !back && (lastRoute === '/' || lastRoute === '/works')) back = { from: lastRoute, y: scrollY };
+  lastRoute = h;
+  page.classList.toggle('is-case', !!work || (h === '/' && page.classList.contains('is-case'))); // keep it while closing
+  closeBtn.hidden = !work;
   if (work) {
     const i = PROJECTS.findIndex((p) => p.slug === work[1]);
     if (i < 0) { location.hash = '#/works'; return; }
@@ -613,11 +624,13 @@ function route() {
     return;
   }
   if (scene) scene.release();
+  if (h !== '/') back = null;
   if (h === '/works') { sound.page('works'); openPage(worksPage(), 'Index'); document.title = `Works — ${SITE.brand}`; return; }
   if (h === '/about') { sound.page('about'); openPage(aboutPage(), 'About'); document.title = `About — ${SITE.brand}`; return; }
   if (h === '/contact') { sound.page('contact'); openPage(contactPage(), 'Contact'); document.title = `Contact — ${SITE.brand}`; return; }
   document.title = SITE.brand;
   closePage();
+  returnToSpot();
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && pageOpen) location.hash = '#/'; });

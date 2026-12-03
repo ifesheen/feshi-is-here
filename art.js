@@ -3,7 +3,7 @@
 function hsl(h, s, l, a = 1) { return `hsla(${(h * 360) % 360}, ${s}%, ${l}%, ${a})`; }
 function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
 
-export function drawProjectArt(project, index, variant = 0, w = 1024, h = 640) {
+export function drawProjectArt(project, index, variant = 0, w = 1024, h = 640, clean = false) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
@@ -50,7 +50,8 @@ export function drawProjectArt(project, index, variant = 0, w = 1024, h = 640) {
   for (let k = 0; k < 6; k++) g.fillRect(fx + 14, fy + 44 + k * 26, fw - 28 - r() * 60, 8);
   g.fillStyle = hsl(hue + 0.1, 100, 60, 0.9); g.fillRect(fx + 14, fy + fh - 44, fw - 28, 28);
 
-  // title + tag
+  // title + tag (left out on the project view, which sets its own type)
+  if (!clean) {
   g.fillStyle = '#e8f4ff';
   g.font = `800 ${Math.round(h * 0.11)}px Unbounded, Arial Black, sans-serif`;
   g.textBaseline = 'alphabetic';
@@ -58,6 +59,7 @@ export function drawProjectArt(project, index, variant = 0, w = 1024, h = 640) {
   g.font = `400 ${Math.round(h * 0.028)}px Unbounded, Arial, sans-serif`;
   g.fillStyle = hsl(hue, 100, 70);
   g.fillText(`PLACEHOLDER · ${String(index + 1).padStart(2, '0')} · ${project.kind.toUpperCase()}`, w * 0.05, h * 0.1);
+  }
 
   // grain
   const img = g.getImageData(0, 0, w, h); const d = img.data;

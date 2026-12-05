@@ -837,3 +837,12 @@ body:has(.page.is-case:not([hidden])) .site-foot { opacity: 0; pointer-events: n
 .services li { padding-left: 18px; padding-right: 14px; border-radius: 18px; }
 @media (max-width: 760px) { .services { row-gap: 6px; } .services li { padding-left: 12px; border-radius: 14px; } }
 .cs-films { align-items: flex-start; }
+
+/* Motion off (calm view): the same rounded glass as the rest (Feshi, 2026-12-05) */
+.calm-grid a, body.is-calm #calm .about-text { border: 1px solid rgba(255, 255, 255, .18); border-radius: 28px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 24px 60px -28px rgba(0, 0, 0, .8);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+.calm-grid a { padding: 10px; overflow: hidden; }
+.calm-grid img { border-radius: 20px; }
+body.is-calm #calm .about-text { padding: clamp(18px, 3vw, 34px); }
+body.is-calm .cs-band { margin-left: 12px; margin-right: 12px; border-radius: 999px; transform: none; }

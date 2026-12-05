@@ -94,7 +94,7 @@ export const PROJECTS = [
  },
  {
   "slug": "pagard",
-  "title": "Pagard · پاگرد",
+  "title": "Pagard",
   "kind": "City guide web app",
   "year": "2026",
   "role": "Product design",
@@ -158,7 +158,7 @@ export const PROJECTS = [
  },
  {
   "slug": "neshan",
-  "title": "Neshan · نشان",
+  "title": "Neshan",
   "kind": "Navigation UX redesign",
   "year": "2026",
   "role": "UX · UI",
@@ -225,7 +225,7 @@ export const PROJECTS = [
  },
  {
   "slug": "royaboard",
-  "title": "RoyaBoard · رویابرد",
+  "title": "RoyaBoard",
   "kind": "Vision board app",
   "year": "2026",
   "role": "Product design",
@@ -417,7 +417,7 @@ export const PROJECTS = [
  },
  {
   "slug": "dooreto",
-  "title": "Dooreto · دورتو",
+  "title": "Dooreto",
   "kind": "Walking planner web app",
   "year": "2026",
   "role": "Product design",

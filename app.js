@@ -16,13 +16,14 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 
 // ---------------- Motion preference ----------------
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let stored = null; try { stored = localStorage.getItem('fih.motion'); } catch (e) { /* storage unavailable */ }
+// Motion is on by default (Feshi, 2026-12-05): "off" lasts only for this visit; an old saved "off" is cleared.
+let stored = null; try { localStorage.removeItem('fih.motion'); stored = sessionStorage.getItem('fih.motion'); } catch (e) { /* storage unavailable */ }
 const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } })();
 const calm = reduce || stored === 'off' || !hasGL || new URLSearchParams(location.search).get('motion') === 'off';
 if (calm) body.classList.add('is-calm');
 $('#motion-toggle').textContent = calm ? 'Motion: off' : 'Motion: on';
 $('#motion-toggle').addEventListener('click', () => {
-  try { localStorage.setItem('fih.motion', calm ? 'on' : 'off'); } catch (e) { /* ignore */ }
+  try { sessionStorage.setItem('fih.motion', calm ? 'on' : 'off'); } catch (e) { /* ignore */ }
   location.reload();
 });
 
@@ -131,7 +132,7 @@ async function boot() {
       const { createScene, progressForZ, panelZ } = await import('./scene.js');
       scene = createScene($('#gl'), PROJECTS, canvases, { onGate: gateFlash });
       // if the GPU drops the WebGL context, fall back to the Calm view instead of a frozen black screen
-      $('#gl').addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); try { localStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ } location.reload(); }, { once: true });
+      $('#gl').addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); try { sessionStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ } location.reload(); }, { once: true });
       scene.progressFor = (i) => progressForZ(panelZ(i));
       if (new URLSearchParams(location.search).has('debug')) window.__fih = { scene, get prog() { return prog; } };
       scene.update(0, 0, .016, 0);
@@ -139,7 +140,7 @@ async function boot() {
       try { const { createMoonscape } = await import('./moonscape.js'); moonscape = createMoonscape($('#moon')); } catch (err) { console.warn('moonscape off', err); }
     } catch (e) {
       console.error(e);
-      try { localStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ }
+      try { sessionStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ }
       location.reload(); return;
     }
   } else { renderCalm(); enter(false); return; }

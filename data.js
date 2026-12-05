@@ -666,4 +666,4 @@ export const PROJECTS = [
  }
 ];
 
-export const SERVICES = ['Experience design', 'Creative product designer', 'Creative content creator', 'UX research', 'Visual analysis', 'Interface design', 'AI-assisted workflows', 'Teamwork', 'Problem solving']; // Feshi, 2026-12-05
+export const SERVICES = ['Experience design', 'Creative product designer', 'Creative content creator', 'UX research', 'Visual analysis', 'Interface design', 'Interaction & motion design', 'AI-assisted workflows', 'Teamwork', 'Problem solving']; // Feshi, 2026-12-05

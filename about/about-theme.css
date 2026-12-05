@@ -424,3 +424,15 @@ html:has(.roadmap[open]) .cursor { opacity: 0; }
   .story:has(.extra:not([hidden])) .story__art { max-height: 24vh; }
   .story__copy .extra { padding-bottom: 8px; }
 }
+
+/* the shelf pictures keep their own proportions: a height limit narrows the frame instead of squashing it (Feshi, 2026-12-05) */
+.story__art { --cap: 560px; --tall: 62vh; width: min(100%, var(--cap), calc(var(--tall) * var(--ar, 1.5))); max-height: none; }
+.story.is-finale .story__art { --cap: 640px; width: min(100%, var(--cap), calc(var(--tall) * var(--ar, 1.5))); }
+.peek__art, .peek:has(.extra:not([hidden])) .peek__art { --tall: 46vh; width: min(100%, calc(var(--tall) * var(--ar, 1.5))); max-height: none; margin: 0 auto; flex: none; }
+.peek:has(.extra:not([hidden])) .peek__art { --tall: 28vh; }
+@media (max-width: 820px) {
+  .story__art { --cap: 420px; --tall: 34vh; }
+  .story:has(.extra:not([hidden])) .story__art { --tall: 24vh; max-height: none; }
+}
+/* inside the site, the card stays below the floating header */
+html.is-embedded .peek { top: calc(50% + 40px); max-height: calc(100vh - 108px); max-height: calc(100dvh - 108px); }

@@ -97,7 +97,7 @@ function setArt(key) {
   art.style.backgroundImage = `url("${shelfSrc}")`;
   art.style.backgroundSize = `${10000 / w}% ${10000 / h}%`;
   art.style.backgroundPosition = `${x / (100 - w) * 100}% ${y / (100 - h) * 100}%`;
-  art.style.aspectRatio = String(shelfAR * w / h);
+  art.style.aspectRatio = String(shelfAR * w / h); art.style.setProperty('--ar', shelfAR * w / h);
 }
 function words(str, cls) {
   const p = document.createElement('p'); p.className = cls;
@@ -132,7 +132,7 @@ function show(i, from) {
 }
 function showFinale() {
   idx = -1; copy.hidden = true; finale.hidden = false; dialog.classList.add('is-finale'); dialog.dataset.topic = 'finale';
-  art.style.backgroundImage = `url("${shelfSrc}")`; art.style.backgroundSize = '100% 100%'; art.style.backgroundPosition = '0 0'; art.style.aspectRatio = String(shelfAR);
+  art.style.backgroundImage = `url("${shelfSrc}")`; art.style.backgroundSize = '100% 100%'; art.style.backgroundPosition = '0 0'; art.style.aspectRatio = String(shelfAR); art.style.setProperty('--ar', shelfAR);
   buildFx('finale'); cue('finale'); segs.forEach((b) => { b.style.transform = 'scaleX(1)'; }); tl = null;
   $('#finaleWork').focus({ preventScroll: true });
 }
@@ -275,7 +275,7 @@ function cropTo(el, crop, pad = 2) {
   el.style.backgroundImage = `url("${shelfSrc}")`;
   el.style.backgroundSize = `${10000 / w}% ${10000 / h}%`;
   el.style.backgroundPosition = `${w >= 100 ? 0 : x / (100 - w) * 100}% ${h >= 100 ? 0 : y / (100 - h) * 100}%`;
-  el.style.aspectRatio = String(shelfAR * w / h);
+  el.style.aspectRatio = String(shelfAR * w / h); el.style.setProperty('--ar', shelfAR * w / h);
 }
 function openItem(b) {
   peekTopic = b.dataset.of; peekFrom = b;

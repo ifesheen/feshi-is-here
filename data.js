@@ -224,6 +224,96 @@ export const PROJECTS = [
   "cover": "media/neshan/cover.jpg"
  },
  {
+  "slug": "torob",
+  "title": "Torob Collections",
+  "kind": "Mobile product design · independent concept",
+  "year": "2026",
+  "role": "Product design",
+  "hue": 0.99,
+  "summary": "Saving was easy, finding it later was not. A concept for frequent Torob shoppers: keep the familiar one-tap save, then give saved products a useful place to return to. Independent concept, not affiliated with Torob.",
+  "steps": [
+   [
+    "The problem",
+    "One regular user kept using the heart as a to-buy list, and as it grew, items became hard to find again. A directional signal, not a representative study."
+   ],
+   [
+    "Save first, organise second",
+    "One tap saves the product. A sheet then offers a collection, new or existing, and a confirmation names where it went."
+   ],
+   [
+    "A way back",
+    "Named collections sit above the full saved grid. Three layouts were compared and the compact overview was chosen."
+   ],
+   [
+    "What is still to test",
+    "Reviewed as an expert walkthrough with AI support. No user testing, A/B test or measured impact is claimed."
+   ]
+  ],
+  "links": [],
+  "videos": [],
+  "media": [
+   {
+    "src": "media/torob/0.jpg",
+    "alt": "Torob Collections cover"
+   }
+  ],
+  "slides": [
+   {
+    "src": "media/torob/case-01.jpg",
+    "alt": "Torob Collections case study, page 1"
+   },
+   {
+    "src": "media/torob/case-02.jpg",
+    "alt": "Torob Collections case study, page 2"
+   },
+   {
+    "src": "media/torob/case-03.jpg",
+    "alt": "Torob Collections case study, page 3"
+   },
+   {
+    "src": "media/torob/case-04.jpg",
+    "alt": "Torob Collections case study, page 4"
+   },
+   {
+    "src": "media/torob/case-05.jpg",
+    "alt": "Torob Collections case study, page 5"
+   },
+   {
+    "src": "media/torob/case-06.jpg",
+    "alt": "Torob Collections case study, page 6"
+   },
+   {
+    "src": "media/torob/case-07.jpg",
+    "alt": "Torob Collections case study, page 7"
+   },
+   {
+    "src": "media/torob/case-08.jpg",
+    "alt": "Torob Collections case study, page 8"
+   },
+   {
+    "src": "media/torob/case-09.jpg",
+    "alt": "Torob Collections case study, page 9"
+   },
+   {
+    "src": "media/torob/case-10.jpg",
+    "alt": "Torob Collections case study, page 10"
+   },
+   {
+    "src": "media/torob/case-11.jpg",
+    "alt": "Torob Collections case study, page 11"
+   },
+   {
+    "src": "media/torob/case-12.jpg",
+    "alt": "Torob Collections case study, page 12"
+   },
+   {
+    "src": "media/torob/case-13.jpg",
+    "alt": "Torob Collections case study, page 13"
+   }
+  ],
+  "cover": "media/torob/cover.jpg"
+ },
+ {
   "slug": "royaboard",
   "title": "RoyaBoard",
   "kind": "Vision board app",

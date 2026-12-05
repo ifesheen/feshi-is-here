@@ -7,7 +7,7 @@ const CAM_END = -L + 14;
 export const GATE_P = [0.12, 0.74, 0.88]; // the Signal chapter was removed (Feshi, 2026-11-30)
 const GATE_NAMES = ['Works', 'Capabilities', 'Exit portal'];
 
-export function panelZ(i) { return -24 - i * 12.6; } // works start right after the crossing
+export function panelZ(i) { return -24 - i * 10.8; } // works start right after the crossing
 export function progressForZ(z) { return (CAM_START - (z + 9)) / (CAM_START - CAM_END); }
 const zForProgress = (p) => CAM_START + (CAM_END - CAM_START) * p;
 

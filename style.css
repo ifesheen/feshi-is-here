@@ -846,3 +846,6 @@ body:has(.page.is-case:not([hidden])) .site-foot { opacity: 0; pointer-events: n
 .calm-grid img { border-radius: 20px; }
 body.is-calm #calm .about-text { padding: clamp(18px, 3vw, 34px); }
 body.is-calm .cs-band { margin-left: 12px; margin-right: 12px; border-radius: 999px; transform: none; }
+/* a project without a film still moves behind its title (Feshi, 2026-12-05) */
+.cs-media img { animation: cs-zoom 2s var(--ease) both, cs-drift 13s ease-in-out 2s infinite alternate; }
+@keyframes cs-drift { to { scale: 1.12; translate: -2.5% -1.5%; } }

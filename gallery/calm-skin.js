@@ -14,7 +14,7 @@ if (old) {
 const grid = document.querySelector('.work-grid');
 if (grid) {
   const intro = document.createElement('div'); intro.className = 'calm-intro';
-  intro.innerHTML = '<p class="calm-kicker">Selected works <span>/ placeholders</span></p><p class="calm-lede">The same work, <em>calm</em>: no motion, no sound.</p>';
+  intro.innerHTML = '<p class="calm-kicker">Selected works</p><p class="calm-lede">The same work, <em>calm</em>: no motion, no sound.</p>';
   grid.before(intro);
 }
 document.documentElement.classList.add('calm-skin');

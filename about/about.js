@@ -31,17 +31,42 @@ function navigateParent(hash) {
 
 // ---------------------------------------------------------------- the stories (Feshi's own words)
 const STORIES = {
-  lego: { title: 'LEGO builds & bamboo', beats: ['A little collection of black and pink LEGO bricks and my bamboo build.', 'I love seeing a build come together brick by brick.'], items: ['Black & white roses', 'LEGO Mario', 'Bamboo builds'] },
-  photography: { title: 'Photography', beats: ['Photography is one of my favorite ways to look at the world.', 'There had to be a little space for it here.'] },
+  lego: { title: 'LEGO builds & bamboo', beats: ['I love building things.', 'Did you know building LEGO can calm you down, and make you more creative too?'], items: ['Black & white roses', 'LEGO Mario', 'Bamboo builds'] },
+  photography: { title: 'Photography', beats: ['Photography is one of my favorite ways to look at the world.', 'If you’d like to see the photos I take, come here:'], link: { label: 'See my photos on Instagram', url: 'https://www.instagram.com/designing_experience/' } },
   games: { title: 'My favorite games', beats: ['A few of the worlds I love spending time in.', 'Mario has a special place on this shelf.'], items: ['Mario', 'Crash Bandicoot', 'Cyberpunk'] },
-  series: { title: 'Series I love', beats: ['A few familiar faces and wonderfully strange stories.', 'These are some of the series I love.'], items: ['Friends', 'Wednesday', 'Gilmore Girls', 'Modern Family'] },
+  series: { title: 'Series I love', beats: ['A few familiar faces and wonderfully strange stories.', 'These are some of the series I love.'] },
   skycoffee: { title: 'Moon, clouds & coffee', beats: ['A little corner for three things I love:', 'the moon, clouds, and a good cup of coffee.'], items: ['The moon', 'Clouds', 'Coffee'] },
-  music: { title: 'Music & driving', beats: ['A place for my love of music and driving.', 'Come over to my Spotify and explore my little corner of it.'], link: { label: 'Listen on Spotify', url: 'https://open.spotify.com/user/31zlpo27rqubal6z7sokv7sfmqs4' } },
+  music: { title: 'Music & driving', beats: ['A place for my love of music and driving.', 'Come over to my Spotify and explore my little corner of it.'], link: { label: 'Listen on Spotify', url: 'https://open.spotify.com/user/31zlpo27rqubal6z7sokv7sfmqs4?si=7f9561efccf74555' } },
 };
+const SERIES = ['Dexter', 'Friends', 'Gilmore Girls', 'Modern Family', 'Wednesday Addams'];
+const GAMES = [['assets/fav-mario.jpg', 'Super Mario'], ['assets/fav-crash.jpg', 'Crash Bandicoot']];
+
+// what a shelf shows besides its words: the series list and recommendation box, or the two game pictures
+function fillExtra(box, key) {
+  box.replaceChildren(); box.hidden = key !== 'series' && key !== 'games';
+  if (key === 'games') box.innerHTML = `<div class="game-pics">${GAMES.map(([src, name]) => `<figure><img src="${src}" alt="${name}"><figcaption>${name}</figcaption></figure>`).join('')}</div>`;
+  if (key !== 'series') return;
+  const id = `${box.id}Rec`;
+  box.innerHTML = `<ul class="series-list">${SERIES.map((n) => `<li><a href="https://www.google.com/search?q=${encodeURIComponent(n + ' TV series')}" target="_blank" rel="noopener noreferrer">${n}<span aria-hidden="true">↗</span></a></li>`).join('')}</ul>
+    <form class="rec"><label for="${id}">Which series would you recommend to me?</label>
+      <textarea id="${id}" name="rec" rows="2" maxlength="600" required placeholder="Type a series…"></textarea>
+      <button type="submit">Email it to Feshi</button>
+      <p class="rec__note" role="status"></p></form>`;
+  const form = box.querySelector('form');
+  form.addEventListener('submit', (e) => { // the site has no server: this opens the visitor's own mail app, ready to send
+    e.preventDefault();
+    const text = form.elements.rec.value.trim(); if (!text) return;
+    location.href = `mailto:${SITE.email}?subject=${encodeURIComponent('A series recommendation for you')}&body=${encodeURIComponent(text)}`;
+    form.querySelector('.rec__note').textContent = `Your email app is opening — press send there. Or write to ${SITE.email}.`;
+  });
+}
 const ORDER = ['lego', 'photography', 'games', 'series', 'skycoffee', 'music'];
 
 const dialog = $('#interestDialog'), art = $('#storyArt'), fx = $('#storyFx');
 const eyebrow = $('#storyEyebrow'), title = $('#storyTitle'), text = $('#storyText'), items = $('#storyItems'), link = $('#storyLink');
+const extra = $('#storyExtra');
+// someone reading or typing there: the story waits
+['pointerdown', 'focusin'].forEach((type) => extra.addEventListener(type, () => { paused = true; syncPause(); }));
 const progress = $('#storyProgress'), finale = $('#storyFinale'), copy = $('.story__copy');
 const btnPrev = $('#storyPrev'), btnNext = $('#storyNext'), btnPause = $('#storyPause');
 const shelfImg = $('.stage--shelf img'), shelfSrc = shelfImg.getAttribute('src');
@@ -86,7 +111,7 @@ function show(i, from) {
   dialog.dataset.topic = key;
   eyebrow.textContent = `${pad(idx + 1)} / ${pad(ORDER.length)} · ${tour ? 'My story' : 'A little more about me'}`;
   title.replaceChildren(...words(s.title, 'story__title-words').childNodes);
-  text.replaceChildren(); items.replaceChildren(); link.hidden = true;
+  text.replaceChildren(); items.replaceChildren(); link.hidden = true; extra.replaceChildren(); extra.hidden = true;
   setArt(key); buildFx(key); cue(key);
   // the camera moves from the shelf into the story
   art.getAnimations().forEach((a) => a.cancel());
@@ -100,6 +125,7 @@ function show(i, from) {
   s.beats.forEach((b) => { ev.push({ at: t, fn: () => text.appendChild(words(b, 'beat')) }); t += Math.max(2.1, b.split(' ').length * .24 + 1); });
   if (s.items) { ev.push({ at: t, fn: () => s.items.forEach((it, k) => { const li = document.createElement('li'); li.textContent = it; li.style.setProperty('--k', k); items.appendChild(li); }) }); t += .9 + s.items.length * .18; }
   if (s.link) { ev.push({ at: t, fn: () => { link.href = s.link.url; link.textContent = s.link.label + ' ↗'; link.setAttribute('aria-label', `${s.link.label} (opens in a new tab)`); link.hidden = false; } }); t += .9; }
+  if (key === 'series' || key === 'games') { ev.push({ at: t, fn: () => fillExtra(extra, key) }); t += key === 'series' ? 5 : 3; }
   run(ev, t + 2.4, () => { if (tour) { if (idx < ORDER.length - 1) show(idx + 1); else showFinale(); } else btnNext.classList.add('is-nudge'); });
   btnNext.classList.remove('is-nudge');
   segs.forEach((b, k) => { b.style.transform = `scaleX(${k < idx ? 1 : 0})`; });
@@ -128,6 +154,7 @@ btnPause.addEventListener('click', () => { paused = !paused; syncPause(); });
 $('#storyClose').addEventListener('click', () => dialog.close());
 $('#finaleReplay').addEventListener('click', () => { tour = true; show(0); });
 dialog.addEventListener('keydown', (e) => {
+  if (e.target.closest('textarea, input')) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); btnNext.click(); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); btnPrev.click(); }
 });
@@ -164,7 +191,7 @@ function buildFx(key) {
     add('hud', {}, 'PLAYER 1 · FESHI');
   } else if (key === 'series') {
     const tv = add('static'); tv.innerHTML = '<canvas width="96" height="54"></canvas>'; noise(tv.firstChild, 1.4);
-    add('now', {}, `<small>Now watching</small><span>${(STORIES.series.items || []).map((t) => `<b>${t}</b>`).join('')}</span>`);
+    add('now', {}, `<small>Now watching</small><span>${SERIES.map((t) => `<b>${t}</b>`).join('')}</span>`);
   } else if (key === 'skycoffee') {
     add('sky-moon');
     for (let k = 0; k < 4; k++) add('cloud', { '--y': `${12 + k * 18}%`, '--d': `${-k * 4.5}s`, '--s': R(.7, 1.3), '--t': `${R(14, 22)}s` });
@@ -222,16 +249,16 @@ addEventListener('pagehide', () => roadVideo.pause());
 // ---------------------------------------------------------------- every object on the shelf opens up (Feshi, 2026-11-30)
 // The lines reuse Feshi's own shelf stories (nothing new is claimed about her); "Hear the whole shelf" plays that story.
 const ITEMS = {
-  bamboo: 'My bamboo build. I love seeing a build come together brick by brick.',
-  bricks: 'A little collection of black and pink LEGO bricks.',
-  bricks2: 'A little collection of black and pink LEGO bricks.',
-  camera: 'Photography is one of my favorite ways to look at the world.',
-  prints: 'Photography is one of my favorite ways to look at the world. There had to be a little space for it here.',
+  bamboo: 'I love building. Did you know building LEGO can calm you down, and make you more creative too?',
+  bricks: 'I love building. Did you know building LEGO can calm you down, and make you more creative too?',
+  bricks2: 'I love building. Did you know building LEGO can calm you down, and make you more creative too?',
+  camera: 'If you’d like to see the photos I take, come here:',
+  prints: 'If you’d like to see the photos I take, come here:',
   controller: 'A few of the worlds I love spending time in.',
   cases: 'Mario, Crash Bandicoot, Cyberpunk: a few of the worlds I love spending time in.',
   mushroom: 'Mario has a special place on this shelf.',
-  tv: 'Friends, Wednesday, Gilmore Girls, Modern Family: the series I love.',
-  box: 'Wonderfully strange stories.',
+  tv: 'These are the series I love.',
+  box: 'Wonderfully strange stories. Here are the series I love.',
   moon: 'The moon. One of three things I love.',
   clouds: 'Clouds. One of three things I love.',
   clouds2: 'Clouds. One of three things I love.',
@@ -256,6 +283,7 @@ function openItem(b) {
   $('#peekEyebrow').textContent = STORIES[peekTopic].title;
   $('#peekTitle').textContent = b.dataset.label;
   $('#peekText').textContent = ITEMS[b.dataset.item] || '';
+  fillExtra($('#peekExtra'), peekTopic);
   const l = STORIES[peekTopic].link;
   if (l) { peekLink.href = l.url; peekLink.textContent = l.label + ' ↗'; peekLink.hidden = false; } else peekLink.hidden = true;
   // the card opens next to the object (and over the middle on phones)

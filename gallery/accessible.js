@@ -5,7 +5,7 @@ const profile = window.PORTFOLIO_PROFILE;
 const site = window.PORTFOLIO_SITE;
 const localLink = route => site.basePath+route.replace(/^\//,'')+'?motion=off';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const link = p => p.link;
+const link = p => localLink('/projects/'+encodeURIComponent(p.slug));
 const route = location.pathname.startsWith(site.basePath)
   ? '/'+location.pathname.slice(site.basePath.length) : location.pathname;
 const current = projects.find(p=>route==='/projects/'+p.slug);
@@ -14,7 +14,7 @@ let content;
 if(current){
   content=`<h1>${esc(current.title)}</h1><p>${esc(current.description)}</p><div class="tags">${current.tags.map(t=>`<span>${esc(t.title)}</span>`).join('')}<a href="${esc(current.link)}" target="_blank" rel="noopener">Visit website ↗</a></div><div class="project-media">${current.images.map((m,i)=>`<img src="${esc(m.src)}" width="${m.width}" height="${m.height}" alt="${esc(current.title)} — project view ${i+1}" loading="${i?'lazy':'eager'}">`).join('')}</div><a href="${link(featured[(featured.findIndex(p=>p.slug===current.slug)+1)%featured.length])}">Next project →</a>`;
 }else if(route==='/full'){
-  content='<h1>Full index</h1><div class="index-links">'+projects.map(p=>`<a href="${p.featured?link(p):esc(p.link)}">${esc(p.title)}</a>`).join('')+'</div>';
+  content='<h1>Full index</h1><div class="index-links">'+projects.map(p=>`<a href="${link(p)}">${esc(p.title)}</a>`).join('')+'</div>';
 }else if(route==='/profile'){
   content=`<h1>${esc(profile.name)}</h1><p>${esc(profile.about)}</p><nav class="tags" aria-label="Contact">${profile.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}<a href="mailto:${esc(profile.email)}">Email</a></nav>`;
 }else if(route==='/newsletter'){

@@ -14,5 +14,5 @@ git push -u origin main
 4. بعد از یکی دو دقیقه: `https://USERNAME.github.io/REPO/`
 
 ## نکته‌ها
-- محتوای گالری Works (عکس‌ها و پروژه‌ها) کار طراح دیگری است و عمومی شدنش با خود تو.
+- محتوای تونل و گالری Works پروژه‌های خود توست (از case-assets/make-content.py ساخته می‌شود).
 - ایمیل و لینک‌ها عمومی می‌شوند. لینک Telegram و Behance را در `data.js` (SITE.links) پر کن.

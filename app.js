@@ -123,6 +123,7 @@ let scene = null, moonscape = null;
 async function boot() {
   await Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1800))]);
   targetPct = 40;
+  await Promise.all(PROJECTS.map((p) => new Promise((done) => { const m = new Image(); m.onload = () => { p.image = m; done(); }; m.onerror = done; m.src = p.cover; })));
   canvases = PROJECTS.map((p, i) => drawProjectArt(p, i, 0));
   targetPct = 70;
   if (!calm) {
@@ -477,15 +478,9 @@ addEventListener('resize', () => scene && scene.resize());
 const page = $('#page'), inner = $('#page-inner'), wipe = $('#wipe');
 let pageOpen = false;
 
-const cleanCache = new Map();
-function cleanArt(i, v) { // project artwork without the baked-in title
-  const k = i + ':' + v;
-  if (!cleanCache.has(k)) cleanCache.set(k, drawProjectArt(PROJECTS[i], i, v, 1600, 1000, true).toDataURL('image/jpeg', .86));
-  return cleanCache.get(k);
-}
 function projectPage(i) {
   const ni = (i + 1) % PROJECTS.length;
-  return caseHTML({ p: PROJECTS[i], i, total: PROJECTS.length, next: PROJECTS[ni], ni, art: cleanArt, esc, pad2 });
+  return caseHTML({ p: PROJECTS[i], i, total: PROJECTS.length, next: PROJECTS[ni], ni, esc, pad2 });
 }
 // ✕ on a project: back to exactly where the visitor was (the same spot in the tunnel, or the Works index) — Feshi
 const closeBtn = document.createElement('button');
@@ -505,7 +500,7 @@ function returnToSpot() {
 }
 function worksPage() {
   return `
-    <p class="mono kicker">Index · ${pad2(PROJECTS.length)} works <span class="dim">/ placeholders</span></p>
+    <p class="mono kicker">Index · ${pad2(PROJECTS.length)} works</p>
     <h1 class="page-title">All <span class="outline">works</span></h1>
     <ul class="works-list">${PROJECTS.map((p, i) => `
       <li><a href="#/work/${p.slug}" data-i="${i}" data-sfx>
@@ -558,6 +553,7 @@ function openPage(html, label) {
 }
 function closePage() {
   if (!pageOpen) return;
+  inner.querySelectorAll('video').forEach((v) => v.pause());
   pageOpen = false; page.classList.remove('is-open'); sound.whoosh(false); cur.classList.remove('is-away');
   if (scene) scene.release();
   body.classList.remove('is-diving');
@@ -565,8 +561,13 @@ function closePage() {
 }
 function bindPage() {
   bindCase(page, inner, reduce || body.classList.contains('is-calm'));
+  let quiet = false; // a film with its own sound hushes the site's music while it plays
+  inner.querySelectorAll('.cs-film video').forEach((v) => {
+    v.addEventListener('play', () => { inner.querySelectorAll('.cs-film video').forEach((o) => { if (o !== v) o.pause(); }); if (sound.on) { quiet = true; sound.disable(.3); } });
+    v.addEventListener('pause', () => { setTimeout(() => { if (quiet && ![...inner.querySelectorAll('.cs-film video')].some((o) => !o.paused)) { quiet = false; sound.enable(); } }, 200); });
+  });
   inner.querySelectorAll('.works-list a').forEach((a) => {
-    a.addEventListener('pointerenter', () => { preview.querySelector('img').src = art(+a.dataset.i, 0); preview.classList.add('is-on'); previewLabel = 'Open'; sound.hover(); });
+    a.addEventListener('pointerenter', () => { preview.querySelector('img').src = PROJECTS[+a.dataset.i].cover; preview.classList.add('is-on'); previewLabel = 'Open'; sound.hover(); });
     a.addEventListener('pointerleave', () => { preview.classList.remove('is-on'); previewLabel = ''; });
   });
   const frame = inner.querySelector('.about-frame');
@@ -659,7 +660,7 @@ function renderCalm() {
     <p class="mono kicker">Portfolio · Calm view</p>
     <h1 class="page-title calm-title">Feshi <span class="outline">is Here</span></h1>
     <p class="hero-sub">${esc(SITE.name)} — Product Designer from the <em>FUTURE</em></p>
-    <div class="calm-grid">${PROJECTS.map((p, i) => `<a href="#/work/${p.slug}"><img src="${art(i, 0)}" alt="${esc(p.title)} placeholder"><span><b>${esc(p.title)}</b><br><span class="mono dim">${esc(p.kind)}</span></span></a>`).join('')}</div>
+    <div class="calm-grid">${PROJECTS.map((p, i) => `<a href="#/work/${p.slug}"><img src="${p.cover}" alt="${esc(p.title)}"><span><b>${esc(p.title)}</b><br><span class="mono dim">${esc(p.kind)}</span></span></a>`).join('')}</div>
     <p class="about-text">${esc(SITE.about)}</p>
     <a class="pill" href="#/contact">Start a conversation</a>`;
 }

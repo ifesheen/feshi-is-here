@@ -635,6 +635,15 @@ function route() {
   returnToSpot();
 }
 addEventListener('hashchange', route);
+// The name at the top left starts the site again from the very beginning: intro and all (Feshi, 2026-12-05)
+$('.brand').addEventListener('click', (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return; // opening it in a new tab stays as it is
+  e.preventDefault();
+  history.scrollRestoration = 'manual';
+  history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  location.reload();
+});
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && pageOpen) location.hash = '#/'; });
 // Clicking About while About is already open starts the studio again from the top (the hash would not change)
 document.addEventListener('click', (e) => {

@@ -14,23 +14,23 @@
 import * as THREE from './vendor/three.module.js';
 
 const R = 10;                     // sphere radius
-const COLS = 18, ROWS = 5;        // aligned grid (5 rows: every row nearly the same width — calm and regular)
+const COLS = 18, ROWS = 15;       // a complete ball, pole to pole: each row holds as many cards as its circle has room for (Feshi, 2026-12-05)
 const LON_STEP = (Math.PI * 2) / COLS;
 const GAP = .052;                 // gap as a fraction of a cell
 const CARD_ASPECT = 1.62;         // width / height at the equator
 const LON_SPAN = LON_STEP * (1 - GAP);
 const LAT_SPAN = (R * LON_SPAN) / CARD_ASPECT / R;
 const LAT_STEP = LAT_SPAN / (1 - GAP * 1.15);
-const PITCH_MAX = LAT_STEP * 1.35;
+const PITCH_MAX = 1.4;            // tilt all the way to either pole
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const easeOut = (u) => 1 - Math.pow(1 - u, 4);
 const easeOutExpo = (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u));
 const easeInOut = (u) => (u < .5 ? 8 * u ** 4 : 1 - Math.pow(-2 * u + 2, 4) / 2);
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
-function cardCanvas(project, img, withText) {
-  const W = 1024, H = 632, c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d');
+function cardCanvas(project, img, withText, size = 1) {
+  const W = 1024, H = 632, c = document.createElement('canvas'); c.width = W * size; c.height = H * size;
+  const g = c.getContext('2d'); g.scale(size, size);
   g.fillStyle = '#121016'; g.fillRect(0, 0, W, H);
   if (img) { const k = Math.max(W / img.width, H / img.height); g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k); }
   if (!withText) return c;
@@ -245,45 +245,66 @@ export function initSphereView({ projects, basePath }) {
   bg.frustumCulled = false; bg.renderOrder = -1; scene.add(bg);
 
   const globe = new THREE.Group(); scene.add(globe);
-  const textures = projects.map((p) => {
-    const T = { text: tex(cardCanvas(p, null, true)), plain: tex(cardCanvas(p, null, false)) };
-    const im = new Image(); im.decoding = 'async'; im.src = p.card || p.src;
-    im.onload = () => {
-      T.text.image = cardCanvas(p, im, true); T.text.needsUpdate = true;
-      T.plain.image = cardCanvas(p, im, false); T.plain.needsUpdate = true;
-    };
+  // Every cover, mockup, screen and film still appears once (projects take turns, so neighbours differ);
+  // the rest of the ball is filled by going round again.
+  const lists = projects.map((p, proj) => {
+    const srcs = [p.card || p.src, ...(Array.isArray(p.images) ? p.images : []).map((m) => m && (m.thumb || m.src))];
+    return [...new Set(srcs.filter(Boolean))].map((src) => ({ proj, src }));
+  });
+  const seen = new Set(), tiles = [];
+  for (let k = 0; k < Math.max(...lists.map((l) => l.length)); k++) for (const l of lists) if (l[k] && !seen.has(l[k].src)) { seen.add(l[k].src); tiles.push(l[k]); }
+  const SIZE = matchMedia('(max-width: 760px)').matches ? .34 : .5; // many cards: smaller textures (the focused one is redrawn sharp)
+  const queue = [];
+  const textures = tiles.map(({ proj, src }) => {
+    const p = projects[proj], T = { text: tex(cardCanvas(p, null, true, SIZE)), img: null };
+    queue.push(() => new Promise((done) => {
+      const im = new Image(); im.decoding = 'async';
+      im.onload = () => { T.img = im; T.text.image = cardCanvas(p, im, true, SIZE); T.text.needsUpdate = true; done(); };
+      im.onerror = done; im.src = src;
+    }));
     return T;
   });
+  const load = () => { const job = queue.shift(); if (job) job().then(load); };
+  for (let k = 0; k < 6; k++) load();
+  const sharp = (tile) => { // the picture without its caption, full size, made the first time a card is opened
+    const T = textures[tile];
+    if (!T.plain || (T.img && !T.full)) { T.plain = tex(cardCanvas(projects[tiles[tile].proj], T.img, false)); T.full = !!T.img; }
+    return T.plain;
+  };
 
   // ---- the grid: each card a curved patch, plus a flat twin (aFlat) used when it flies to the front
   const SEG_X = 14, SEG_Y = 9;
   const cards = [];
-  for (let r = 0; r < ROWS; r++) {
-    const lat0 = (r - (ROWS - 1) / 2) * LAT_STEP;
-    const cw = R * LON_SPAN * Math.cos(lat0), ch = R * LAT_SPAN;
-    for (let c = 0; c < COLS; c++) {
-      const lon0 = c * LON_STEP;
+  // rows from the equator outwards, so the covers (first in the list) are what greets the visitor
+  const rows = Array.from({ length: ROWS }, (_, r) => r - (ROWS - 1) / 2).sort((p, q) => Math.abs(p) - Math.abs(q) || p - q);
+  let next = 0;
+  for (const r of rows) {
+    const lat0 = r * LAT_STEP;
+    const cols = Math.max(3, Math.round(COLS * Math.cos(lat0))), step = (Math.PI * 2) / cols, span = step * (1 - GAP);
+    const cw = R * span * Math.cos(lat0), ch = R * LAT_SPAN;
+    for (let c = 0; c < cols; c++) {
+      const lon0 = c * step;
       const geo = new THREE.PlaneGeometry(1, 1, SEG_X, SEG_Y);
       const pos = geo.attributes.position, uv = geo.attributes.uv, flat = new Float32Array(pos.count * 3);
       for (let i = 0; i < pos.count; i++) {
         const u = uv.getX(i), v = uv.getY(i);
-        const lon = lon0 + (u - .5) * LON_SPAN, lat = lat0 + (v - .5) * LAT_SPAN;
+        const lon = lon0 + (u - .5) * span, lat = lat0 + (v - .5) * LAT_SPAN;
         pos.setXYZ(i, R * Math.cos(lat) * Math.sin(lon), R * Math.sin(lat), R * Math.cos(lat) * Math.cos(lon));
         flat[i * 3] = (u - .5) * cw; flat[i * 3 + 1] = (v - .5) * ch; flat[i * 3 + 2] = 0;
       }
       geo.setAttribute('aFlat', new THREE.BufferAttribute(flat, 3));
       geo.computeBoundingSphere();
-      const proj = (c + r * 7 + (r % 2) * 11) % projects.length; // searched: no project repeats within 4 cells in any direction
+      const tile = next++ % tiles.length, proj = tiles[tile].proj;
       const mat = new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, side: THREE.FrontSide,
-        uniforms: { uTex: { value: textures[proj].text }, uPlain: { value: textures[proj].plain }, uHover: { value: 0 }, uAlpha: { value: 1 },
+        uniforms: { uTex: { value: textures[tile].text }, uPlain: { value: textures[tile].text }, uHover: { value: 0 }, uAlpha: { value: 1 },
           uAspect: { value: cw / ch }, uCrop: { value: new THREE.Vector2(1, 1) }, uFocus: { value: 0 }, uDim: { value: 0 }, uLift: { value: 0 }, uFlat: { value: 0 }, uIn: { value: 0 },
           uFocusM: { value: new THREE.Matrix4() }, uTime: shared.uTime, uWave: shared.uWave, uRipple: shared.uRipple, uHitN: shared.uHitN },
         vertexShader: CARD_VERT, fragmentShader: CARD_FRAG });
       const m = new THREE.Mesh(geo, mat);
       const n = new THREE.Vector3(Math.cos(lat0) * Math.sin(lon0), Math.sin(lat0), Math.cos(lat0) * Math.cos(lon0));
       const q = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(new THREE.Vector3(), n.clone().negate(), new THREE.Vector3(0, 1, 0)));
-      m.userData = { proj, hover: 0, n, q, cw, ch, inDelay: 0, lon0, lat0 };
+      m.userData = { proj, tile, hover: 0, n, q, cw, ch, inDelay: 0, lon0, lat0 };
       globe.add(m); cards.push(m);
     }
   }
@@ -318,6 +339,7 @@ export function initSphereView({ projects, basePath }) {
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   let yaw = 0, pitch = 0, vYaw = .0009, pitchT = 0, drag = null, moved = 0, hovered = null, active = false;
   const mouse = { x: 0, y: 0, in: false };
+  let lastY = null;
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
   const pickHit = () => { ray.setFromCamera(ndc, camera); return ray.intersectObjects(cards, false)[0] || null; };
   const inv = new THREE.Matrix4();
@@ -325,6 +347,8 @@ export function initSphereView({ projects, basePath }) {
   canvas.addEventListener('pointermove', (e) => {
     ndc.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
     if (e.pointerType === 'mouse') { mouse.x = ndc.x; mouse.y = ndc.y; mouse.in = true; }
+    // up/down follows the pointer only while it moves, so a scroll or arrow key is not pulled straight back (Feshi, 2026-12-05)
+    if (!drag && fine && e.pointerType === 'mouse') { if (lastY != null) pitchT = clamp(pitchT + (mouse.y - lastY) * .6, -PITCH_MAX, PITCH_MAX); lastY = mouse.y; }
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; moved += Math.abs(dx) + Math.abs(dy);
       vYaw = dx * .0035; pitchT = clamp(pitchT + dy * .004, -PITCH_MAX, PITCH_MAX);
@@ -337,7 +361,7 @@ export function initSphereView({ projects, basePath }) {
     e.stopPropagation();
   };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', () => { drag = null; });
-  canvas.addEventListener('pointerleave', () => { ndc.set(9, 9); mouse.in = false; });
+  canvas.addEventListener('pointerleave', () => { ndc.set(9, 9); mouse.in = false; lastY = null; });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     if (focus) { if (focus.dir > 0) { if (e.deltaY > 6) setSheet(true); else if (e.deltaY < -6) setSheet(false); } return; }
@@ -383,7 +407,7 @@ export function initSphereView({ projects, basePath }) {
   function stopVideo(m) {
     if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); vid = null; }
     if (vtex) { vtex.dispose(); vtex = null; }
-    const U = m.material.uniforms; U.uPlain.value = textures[m.userData.proj].plain; U.uCrop.value.set(1, 1);
+    const U = m.material.uniforms; U.uPlain.value = sharp(m.userData.tile); U.uCrop.value.set(1, 1);
   }
   function setSheet(on) { sheet = on && !!focus; panel.classList.toggle('is-sheet', sheet); if (sheet) panel.classList.add('is-in'); }
   function openFocus(m) {
@@ -391,6 +415,7 @@ export function initSphereView({ projects, basePath }) {
     const u = m.userData, pr = projects[u.proj];
     focus = { m, t: 0, dir: 1, dur: 1.35, from: { yaw, pitch, z: camera.position.z }, to: { yaw: nearestAngle(-u.lon0, yaw), pitch: u.lat0, z: fillZ(m) } };
     m.renderOrder = 10;
+    m.material.uniforms.uPlain.value = sharp(u.tile);
     const href = `${basePath.replace(/\/$/, '')}/projects/${pr.slug}`;
     pTitle.textContent = pr.title; panel.setAttribute('aria-label', pr.title);
     const tags = (Array.isArray(pr.tags) ? pr.tags : []).map((t) => t && t.title).filter(Boolean).slice(0, 3);
@@ -401,7 +426,8 @@ export function initSphereView({ projects, basePath }) {
     pOpens.forEach((a) => { a.href = href; });
     panel.hidden = false; panel.classList.remove('is-in'); setSheet(false);
     document.documentElement.classList.add('orb-focused'); canvas.style.cursor = 'default';
-    startVideo(m, pr); sfx.open(); sfx.pad(true);
+    if (textures[u.tile].img && (textures[u.tile].img.getAttribute('src') === (pr.card || pr.src))) startVideo(m, pr); // the film belongs to the cover card
+    sfx.open(); sfx.pad(true);
   }
   function closeFocus() {
     if (!focus || focus.dir < 0) return;
@@ -495,7 +521,7 @@ export function initSphereView({ projects, basePath }) {
   }
 
   // ---- lifecycle: shown only for the Orb view on the gallery's home route
-  let fade = 0, dim = 0, baseZ = R + 8.6, everActive = false;
+  let fade = 0, dim = 0, baseZ = 36, everActive = false;
   function setActive(on) {
     active = on; canvas.classList.toggle('is-on', on); document.documentElement.classList.toggle('orb-active', on);
     if (!on && focus) { finishFocus(); dim = 0; }
@@ -504,7 +530,9 @@ export function initSphereView({ projects, basePath }) {
   function resize() {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
-    baseZ = R + (camera.aspect < .8 ? 19 : 8.6);
+    // far enough to see the ball's round outline; on a narrow screen it runs a little past the sides so cards stay tappable
+    const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    baseZ = R / Math.sin(Math.atan(t * Math.min(1.02, camera.aspect * 1.5)));
     camera.updateProjectionMatrix(); bgU.uAspect.value = camera.aspect;
     if (focus && focus.dir > 0) focus.to = frontPose(focus.m);
   }
@@ -535,7 +563,6 @@ export function initSphereView({ projects, basePath }) {
     if (!focus) { // steer: mouse position (desktop) + inertia from drags / wheel / keys
       const steerYaw = fine && mouse.in && !drag ? -mouse.x * Math.max(0, Math.abs(mouse.x) - .15) * .012 : 0;
       if (!drag) vYaw += (.0009 + steerYaw - vYaw) * (1 - Math.exp(-dt * 2.2));
-      if (fine && mouse.in && !drag) pitchT = clamp(mouse.y * PITCH_MAX * 1.05, -PITCH_MAX, PITCH_MAX);
       yaw += vYaw * dt * 60;
       pitch += (pitchT - pitch) * (1 - Math.exp(-dt * 3.2));
     } else { // the camera glides to the card / back out (one smooth in-out move, like the reference)

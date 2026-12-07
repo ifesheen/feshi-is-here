@@ -64,6 +64,20 @@ export const PROJECTS = [
     "label": "Mockup motion"
    }
   ],
+  "mockups": [
+   {
+    "src": "media/cloud-farm/cover.jpg",
+    "alt": "Cloud Farm mockup, overview"
+   },
+   {
+    "src": "media/cloud-farm/mock-B.jpg",
+    "alt": "Cloud Farm mockup, screens"
+   },
+   {
+    "src": "media/cloud-farm/mock-C.jpg",
+    "alt": "Cloud Farm mockup, details"
+   }
+  ],
   "media": [
    {
     "src": "media/cloud-farm/0.jpg",
@@ -90,7 +104,9 @@ export const PROJECTS = [
     "alt": "Phone view"
    }
   ],
-  "cover": "media/cloud-farm/cover.jpg"
+  "cover": "media/cloud-farm/cover.jpg",
+  "art": "media/cloud-farm/art.jpg",
+  "loop": "media/cloud-farm/loop.mp4"
  },
  {
   "slug": "pagard",
@@ -140,6 +156,20 @@ export const PROJECTS = [
     "label": "Promo"
    }
   ],
+  "mockups": [
+   {
+    "src": "media/pagard/cover.jpg",
+    "alt": "Pagard mockup, overview"
+   },
+   {
+    "src": "media/pagard/mock-B.jpg",
+    "alt": "Pagard mockup, screens"
+   },
+   {
+    "src": "media/pagard/mock-C.jpg",
+    "alt": "Pagard mockup, details"
+   }
+  ],
   "media": [
    {
     "src": "media/pagard/0.jpg",
@@ -154,7 +184,9 @@ export const PROJECTS = [
     "alt": "App screens"
    }
   ],
-  "cover": "media/pagard/cover.jpg"
+  "cover": "media/pagard/cover.jpg",
+  "art": "media/pagard/art.jpg",
+  "loop": "media/pagard/loop.mp4"
  },
  {
   "slug": "neshan",
@@ -195,11 +227,21 @@ export const PROJECTS = [
     "label": "Launch film"
    }
   ],
-  "media": [
+  "mockups": [
    {
-    "src": "media/neshan/0.jpg",
-    "alt": "Project cover"
+    "src": "media/neshan/cover.jpg",
+    "alt": "Neshan mockup, overview"
    },
+   {
+    "src": "media/neshan/mock-B.jpg",
+    "alt": "Neshan mockup, screens"
+   },
+   {
+    "src": "media/neshan/mock-C.jpg",
+    "alt": "Neshan mockup, details"
+   }
+  ],
+  "media": [
    {
     "src": "media/neshan/1.jpg",
     "alt": "Sound on"
@@ -221,7 +263,9 @@ export const PROJECTS = [
     "alt": "Alerts only"
    }
   ],
-  "cover": "media/neshan/cover.jpg"
+  "cover": "media/neshan/cover.jpg",
+  "art": "media/neshan/art.jpg",
+  "loop": "media/neshan/loop.mp4"
  },
  {
   "slug": "torob",
@@ -251,12 +295,21 @@ export const PROJECTS = [
   ],
   "links": [],
   "videos": [],
-  "media": [
+  "mockups": [
    {
-    "src": "media/torob/0.jpg",
-    "alt": "Torob Collections cover"
+    "src": "media/torob/cover.jpg",
+    "alt": "Torob Collections mockup, overview"
+   },
+   {
+    "src": "media/torob/mock-B.jpg",
+    "alt": "Torob Collections mockup, screens"
+   },
+   {
+    "src": "media/torob/mock-C.jpg",
+    "alt": "Torob Collections mockup, details"
    }
   ],
+  "media": [],
   "slides": [
    {
     "src": "media/torob/case-01.jpg",
@@ -311,7 +364,9 @@ export const PROJECTS = [
     "alt": "Torob Collections case study, page 13"
    }
   ],
-  "cover": "media/torob/cover.jpg"
+  "cover": "media/torob/cover.jpg",
+  "art": "media/torob/art.jpg",
+  "loop": "media/torob/loop.mp4"
  },
  {
   "slug": "royaboard",
@@ -356,6 +411,20 @@ export const PROJECTS = [
     "label": "Intro video"
    }
   ],
+  "mockups": [
+   {
+    "src": "media/royaboard/cover.jpg",
+    "alt": "RoyaBoard mockup, overview"
+   },
+   {
+    "src": "media/royaboard/mock-B.jpg",
+    "alt": "RoyaBoard mockup, screens"
+   },
+   {
+    "src": "media/royaboard/mock-C.jpg",
+    "alt": "RoyaBoard mockup, details"
+   }
+  ],
   "media": [
    {
     "src": "media/royaboard/0.jpg",
@@ -382,7 +451,9 @@ export const PROJECTS = [
     "alt": "Shelves"
    }
   ],
-  "cover": "media/royaboard/cover.jpg"
+  "cover": "media/royaboard/cover.jpg",
+  "art": "media/royaboard/art.jpg",
+  "loop": "media/royaboard/loop.mp4"
  },
  {
   "slug": "fitop",
@@ -417,6 +488,20 @@ export const PROJECTS = [
     "src": "media/fitop/motion.mp4",
     "poster": "media/fitop/motion.poster.jpg",
     "label": "Promo motion"
+   }
+  ],
+  "mockups": [
+   {
+    "src": "media/fitop/cover.jpg",
+    "alt": "Fitop mockup, overview"
+   },
+   {
+    "src": "media/fitop/mock-B.jpg",
+    "alt": "Fitop mockup, screens"
+   },
+   {
+    "src": "media/fitop/mock-C.jpg",
+    "alt": "Fitop mockup, details"
    }
   ],
   "media": [
@@ -503,7 +588,9 @@ export const PROJECTS = [
     "alt": "Fitop case study, page 16"
    }
   ],
-  "cover": "media/fitop/cover.jpg"
+  "cover": "media/fitop/cover.jpg",
+  "art": "media/fitop/art.jpg",
+  "loop": "media/fitop/loop.mp4"
  },
  {
   "slug": "dooreto",
@@ -535,6 +622,20 @@ export const PROJECTS = [
     "label": "Intro video"
    }
   ],
+  "mockups": [
+   {
+    "src": "media/dooreto/cover.jpg",
+    "alt": "Dooreto mockup, overview"
+   },
+   {
+    "src": "media/dooreto/mock-B.jpg",
+    "alt": "Dooreto mockup, screens"
+   },
+   {
+    "src": "media/dooreto/mock-C.jpg",
+    "alt": "Dooreto mockup, details"
+   }
+  ],
   "media": [
    {
     "src": "media/dooreto/0.jpg",
@@ -553,7 +654,9 @@ export const PROJECTS = [
     "alt": "Dooreto screen 4"
    }
   ],
-  "cover": "media/dooreto/cover.jpg"
+  "cover": "media/dooreto/cover.jpg",
+  "art": "media/dooreto/art.jpg",
+  "loop": "media/dooreto/loop.mp4"
  },
  {
   "slug": "visual-lab",
@@ -566,6 +669,12 @@ export const PROJECTS = [
   "steps": [],
   "links": [],
   "videos": [
+   {
+    "src": "media/visual/intro.mp4",
+    "poster": "media/visual/intro.poster.jpg",
+    "label": "Visual Lab intro · with sound",
+    "wide": true
+   },
    {
     "src": "media/visual/mushroom-world.mp4",
     "poster": "media/visual/mushroom-world.poster.jpg",
@@ -592,6 +701,11 @@ export const PROJECTS = [
     "label": "ASCII Snowman"
    }
   ],
+  "hero": {
+   "src": "media/visual/mushroom-world.mp4",
+   "poster": "media/visual/mushroom-world.poster.jpg",
+   "label": "Feshi in Mushroom World"
+  },
   "media": [
    {
     "src": "media/visual/mushroom-world.jpg",
@@ -662,7 +776,9 @@ export const PROJECTS = [
     "alt": "Glass Baubles"
    }
   ],
-  "cover": "media/visual/cover.jpg"
+  "cover": "media/visual/cover.jpg",
+  "art": "media/visual/art.jpg",
+  "loop": "media/visual/loop.mp4"
  }
 ];
 

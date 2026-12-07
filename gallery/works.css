@@ -214,3 +214,43 @@ html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events:
 }
 @media (max-width: 359px) { .orb-nav a { padding: 0 7px; font-size: 10px; } }
 @media (max-width: 359px) { .orb-brand { display: none; } .orb-head { grid-template-columns: 1fr; } .orb-nav { justify-self: center; } }
+
+/* ---------- Orb: an opened card (2026-12-07): whole picture in a glass frame, facts under it, the rest of the set below ---------- */
+.orb-viewer { position: fixed; inset: 0; z-index: 45; overflow-y: auto; overscroll-behavior: contain; background: rgba(5, 4, 6, .86); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  opacity: 0; transition: opacity .45s; font-family: 'Unbounded', system-ui, sans-serif; color: #f6f4f6; }
+.orb-viewer[hidden] { display: none; }
+.orb-viewer.is-in { opacity: 1; }
+.orb-viewer > .orb-close { position: fixed; z-index: 3; top: calc(16px + env(safe-area-inset-top)); right: 16px; min-height: 44px; }
+.ov-inner { width: min(1040px, 100%); margin: 0 auto; padding: calc(76px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom)); }
+.ov-stage { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
+.ov-frame { --tall: min(64vh, 640px); justify-self: center; margin: 0; padding: 10px; box-sizing: border-box; width: min(100%, calc(var(--tall) * var(--ar, 1.6) + 20px));
+  border: 1px solid rgba(255, 255, 255, .18); border-radius: 28px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 30px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(255, 79, 168, .14); }
+.ov-frame img, .ov-frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 1.6); object-fit: contain; border-radius: 20px; background: #0c090d; }
+.ov-nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: rgba(22, 20, 26, .7); color: #fff; font: 300 24px/1 system-ui, sans-serif; cursor: pointer; }
+.ov-nav:hover { border-color: rgba(255, 79, 168, .6); }
+.ov-info { max-width: 720px; margin: 24px auto 0; text-align: center; }
+.ov-info .orb-title { margin: 0 0 14px; font-size: clamp(24px, 4vw, 42px); line-height: 1.1; letter-spacing: -.03em; text-transform: none; }
+.ov-info .orb-tags { justify-content: center; margin: 0; padding: 0; }
+.ov-info .orb-desc { margin: 16px auto 0; font-size: 14px; font-weight: 300; line-height: 1.8; color: rgba(246, 244, 246, .84); }
+.ov-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.ov-actions a[hidden] { display: none; }
+.ov-count { margin: 44px 0 14px; font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: #ff8cc6; text-align: center; }
+.ov-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.ov-all button { position: relative; padding: 5px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .04); cursor: pointer; }
+.ov-all button[aria-pressed="true"] { border-color: #ff4fa8; box-shadow: 0 0 22px rgba(255, 79, 168, .35); }
+.ov-all img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 13px; }
+.ov-all i { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(5, 4, 6, .72); color: #fff; font: 10px system-ui; font-style: normal; }
+.orb-viewer button:focus-visible, .orb-viewer a:focus-visible { outline: 2px solid #ff4fa8; outline-offset: 2px; }
+@media (max-width: 640px) {
+  .ov-stage { grid-template-columns: 1fr 1fr; }
+  .ov-frame { grid-column: 1 / -1; grid-row: 1; --tall: 58vh; }
+  .ov-prev { justify-self: end; } .ov-next { justify-self: start; }
+  .ov-all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .orb-viewer { transition: none; } }
+html.orb-case-open .orb-viewer { visibility: hidden; }
+.orb-viewer > .orb-close { left: auto; right: 16px; width: auto; translate: none; transform: none; justify-content: center; }
+/* Calm: a Visual Lab piece and its name stay inside the screen */
+html.accessible .project-media figure { margin: 0 auto 28px; width: min(760px, calc(100% - 32px)); min-width: 0; }
+html.accessible .project-media figure img, html.accessible .project-media figure video { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 20px; }
+html.accessible .project-media figcaption { padding: 12px 4px 0; font-size: 13px; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; text-align: center; }

@@ -7,16 +7,18 @@ export function caseHTML({ p, i, total, next, ni, esc, pad2 }) {
   }, { words: [], k: 0 }).words.join(' ');
   const band = `<span>${esc(p.title)}</span><b>✦</b><span>${esc(p.kind)}</span><b>✦</b>`.repeat(6);
   const step = ([name, text], n) => `<section class="cs-step" data-in><span class="cs-num" aria-hidden="true">${pad2(n + 1)}</span><div><h2>${esc(name)}</h2><p>${esc(text)}</p></div></section>`;
-  const films = p.videos.map((v) => `<figure class="cs-film" data-in><video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video><figcaption class="mono">${esc(v.label)}</figcaption></figure>`).join('');
+  const hero = p.hero || p.videos[0]; // the moving background
+  const mocks = p.mockups || [];
+  const films = p.videos.map((v) => `<figure class="cs-film${v.wide ? ' is-wide' : ''}" data-in><video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video><figcaption class="mono">${esc(v.label)}</figcaption></figure>`).join('');
   const pics = (list, cls) => `<div class="${cls}">${list.map((m) => `<figure data-in><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy" decoding="async">${p.slug === 'visual-lab' ? `<figcaption class="mono">${esc(m.alt)}</figcaption>` : ''}</figure>`).join('')}</div>`;
   const links = p.links.map(([label, url], k) => `<a class="cs-link${k ? '' : ' is-key'}" href="${url}" target="_blank" rel="noopener" data-sfx>${esc(label)} <span aria-hidden="true">↗</span></a>`).join('');
   return `
   <article class="cs" style="--h:${Math.round(p.hue * 360)}">
     <i class="cs-progress" aria-hidden="true"></i>
     <header class="cs-hero">
-      <div class="cs-media">${p.videos[0]
-        ? `<video src="${p.videos[0].src}" poster="${p.videos[0].poster}" aria-label="${esc(p.title)}" muted loop playsinline preload="metadata"></video>`
-        : `<img src="${p.cover}" alt="${esc(p.title)}">`}</div>
+      <div class="cs-media">${hero
+        ? `<video src="${hero.src}" poster="${hero.poster}" aria-label="${esc(p.title)}" muted loop playsinline preload="metadata"></video>`
+        : `<img src="${p.art || p.cover}" alt="${esc(p.title)}">`}</div>
       <span class="cs-ghost" aria-hidden="true">${pad2(i + 1)}</span>
       <div class="cs-head">
         <p class="mono cs-kicker">Work ${pad2(i + 1)} / ${pad2(total)}</p>
@@ -31,12 +33,12 @@ export function caseHTML({ p, i, total, next, ni, esc, pad2 }) {
       ${links ? `<div class="cs-links" data-in>${links}</div>` : ''}
       ${p.steps.map(step).join('')}
       ${films ? `<h2 class="cs-h" data-in>Motion</h2><div class="cs-films">${films}</div>` : ''}
-      <h2 class="cs-h" data-in>${p.slug === 'visual-lab' ? 'Gallery' : 'Screens and mockups'}</h2>
-      ${pics(p.media, 'cs-grid')}
+      ${mocks.length ? `<h2 class="cs-h" data-in>Mockups</h2>${pics(mocks, 'cs-slides cs-mocks')}` : ''}
+      ${p.media.length ? `<h2 class="cs-h" data-in>${p.slug === 'visual-lab' ? 'Gallery' : 'Screens'}</h2>${pics(p.media, 'cs-grid')}` : ''}
       ${p.slides ? `<h2 class="cs-h" data-in>Case study</h2>${pics(p.slides, 'cs-slides')}` : ''}
     </div>
     <a class="cs-next" href="#/work/${next.slug}" data-sfx data-in>
-      <img src="${next.cover}" alt="" loading="lazy">
+      <img src="${next.art || next.cover}" alt="" loading="lazy">
       <span class="mono">Next project — ${pad2(ni + 1)}</span><b>${esc(next.title)}</b><i aria-hidden="true">→</i>
     </a>
     <div class="cs-end"><button type="button" class="cs-back" data-close data-sfx>← Back to the tunnel</button></div>

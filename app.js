@@ -3,6 +3,7 @@ import load from './preload.js';
 import { drawProjectArt } from './art.js';
 import { Sound } from './audio.js';
 import { caseHTML, bindCase } from './case.js';
+import { cardMotion } from './card-motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const body = document.body;
@@ -75,7 +76,7 @@ function measureTittle() {
 $('#sr-works').innerHTML = PROJECTS.map((p) => `<a href="#/work/${p.slug}">${esc(p.title)} — ${esc(p.kind)}</a>`).join('');
 
 // ---------------- Artwork ----------------
-let canvases = [];
+let canvases = [], playCard = null;
 const artCache = new Map();
 function art(i, v = 0) {
   const k = i + ':' + v;
@@ -124,7 +125,7 @@ let scene = null, moonscape = null;
 async function boot() {
   await Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1800))]);
   targetPct = 40;
-  await Promise.all(PROJECTS.map((p) => new Promise((done) => { const m = new Image(); m.onload = () => { p.image = m; done(); }; m.onerror = done; m.src = p.cover; })));
+  await Promise.all(PROJECTS.map((p) => new Promise((done) => { const m = new Image(); m.onload = () => { p.image = m; done(); }; m.onerror = done; m.src = p.art || p.cover; }))); // the card writes the title itself, so it takes the picture without text
   canvases = PROJECTS.map((p, i) => drawProjectArt(p, i, 0));
   targetPct = 70;
   if (!calm) {
@@ -134,6 +135,7 @@ async function boot() {
       // if the GPU drops the WebGL context, fall back to the Calm view instead of a frozen black screen
       $('#gl').addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); try { sessionStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ } location.reload(); }, { once: true });
       scene.progressFor = (i) => progressForZ(panelZ(i));
+      if (!reduce) playCard = cardMotion(PROJECTS, canvases, scene);
       if (new URLSearchParams(location.search).has('debug')) window.__fih = { scene, get prog() { return prog; } };
       scene.update(0, 0, .016, 0);
       // the moonlit hills of the intro (moonscape.js); scrolling into the tunnel dives into the moon
@@ -257,7 +259,7 @@ function touchPick() { const h = scene.update(prog, 0, 0.0001, performance.now()
 function goTunnel() {
   if (cross.state === 'idle' && moonscape && !reduce && prog < .03) { startCross(); return; }
   if (cross.state === 'running') { cross.speed = 2.6; return; } // a second click hurries it along
-  window.scrollTo({ top: scrollMax() * .13, behavior: reduce ? 'auto' : 'smooth' });
+  window.scrollTo({ top: scrollMax() * (scene ? scene.progressFor(0) : .16), behavior: reduce ? 'auto' : 'smooth' });
   sound.whoosh(true);
 }
 $('#cue-btn').addEventListener('click', goTunnel);
@@ -306,7 +308,7 @@ function portalClose(fade) {
   const p = portal; portal = null;
   if (fade) { p.classList.add('is-out'); setTimeout(() => p.remove(), 1000); } else p.remove();
 }
-const worksAhead = document.createElement('p'); worksAhead.className = 'works-ahead'; worksAhead.textContent = 'Keep holding · Works ahead'; document.body.appendChild(worksAhead);
+const worksAhead = document.createElement('p'); worksAhead.className = 'works-ahead'; worksAhead.textContent = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Scroll once more for all works ↓' : 'Swipe up once more for all works ↑'; document.body.appendChild(worksAhead);
 const capEl = document.createElement('p'); capEl.className = 'cross-caption'; capEl.setAttribute('aria-live', 'polite');
 capEl.hidden = true; // (the "Welcome to the upside down" line was removed — Feshi)
 // when the tunnel opens, a line in the middle says to scroll; it leaves as soon as they do
@@ -382,6 +384,7 @@ const labels = PROJECTS.map((p, i) => {
   d.addEventListener('click', () => { location.hash = '#/work/' + p.slug; }); // the name under a picture opens it too (Feshi)
   labelsEl.appendChild(d); return d;
 });
+const END_STOP = .96; // where the tunnel ends
 const scrollMax = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
 
 function frame(now) {
@@ -399,10 +402,9 @@ function frame(now) {
     }
     const W = scene.warp;
     body.classList.toggle('is-warping', W > .25);
-    if (hold.warping && !pageOpen && !introWaiting() && !intoWorks.on) window.scrollBy(0, dt * innerHeight * 1.05 * Math.max(.2, W));
-    // holding all the way to the end of the tunnel opens the Works gallery (Feshi: on purpose, not by accident)
-    worksAhead.classList.toggle('is-on', hold.warping && !pageOpen && prog > .74);
-    if (hold.warping && !pageOpen && prog > .94) intoWorks();
+    if (hold.warping && !pageOpen && !introWaiting() && !intoWorks.on && scrollY / scrollMax() < END_STOP) window.scrollBy(0, dt * innerHeight * 1.05 * Math.max(.2, W));
+    // the end of the tunnel is a stop; the next push opens the Works gallery
+    worksAhead.classList.toggle('is-on', !pageOpen && prog > END_STOP - .008);
     const h = scene.update(prog, vel, dt, now / 1000);
     let cs = null;
     if (cross.state === 'running') {
@@ -456,6 +458,9 @@ function frame(now) {
       if (s.dz < 3 && s.dz > -14) near = i;
     });
     if (near !== lastNear) { if (near >= 0) sound.tick(); lastNear = near; }
+    // resting on a project: its card starts to move
+    const still = !pageOpen && !document.hidden && cross.state !== 'running' && Math.abs(vel) < .05;
+    if (playCard) playCard(still ? PROJECTS.findIndex((p, i) => Math.abs(prog - scene.progressFor(i)) < .016) : -1, dt);
   }
 
   // cursor
@@ -706,25 +711,70 @@ function intoWorks() {
 }
 addEventListener('pageshow', (e) => { if (e.persisted) { intoWorks.on = false; document.querySelectorAll('.into-works').forEach((v) => v.remove()); window.scrollTo(0, 0); } });
 
-// ---------------- Scrolling comes to rest on a project, never in between (Feshi, 2026-12-03) ----------------
+// ---------------- The tunnel moves one stop at a time (Feshi, 2026-12-07) ----------------
+// One scroll / swipe / arrow = the next project. It never rests in between, it stops at the end of the tunnel, and
+// only another push from there opens the Works gallery.
 {
-  let timer = 0, dir = 1, lastY = scrollY, gliding = false, touching = false, goal = 0;
-  const stops = () => [...PROJECTS.map((p, i) => scene.progressFor(i)), .81, .96].filter((v) => v > .1 && v <= 1).sort((a, b) => a - b);
-  const rest = () => {
-    if (!scene || !scene.progressFor || touching || hold.on || pageOpen || cross.state === 'running' || intoWorks.on) return;
-    const max = scrollMax(), p = scrollY / max, list = stops();
-    if (p < .105 || p > .99) return;
-    const near = list.reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
-    // a little push goes on to the next one in the direction of travel; very close to one, settle on it
-    const ahead = dir > 0 ? list.find((v) => v > p) : [...list].reverse().find((v) => v < p);
-    const target = Math.abs(near - p) < .025 || ahead == null ? near : ahead;
-    if (Math.abs(target - p) * max < 3) return;
-    gliding = true; goal = target * max; window.scrollTo({ top: target * max, behavior: reduce ? 'auto' : 'smooth' });
+  const ENTRY = .1; // the tunnel mouth; above it the intro scrubs by hand as before
+  const stops = () => [ENTRY, ...PROJECTS.map((p, i) => scene.progressFor(i)), .81, END_STOP];
+  const active = () => scene && scene.progressFor && !pageOpen && cross.state !== 'running' && !intoWorks.on && !body.classList.contains('is-loading');
+  const at = () => scrollY / scrollMax();
+  let raf = 0, goal = null, arrived = 0, timer = 0, ty = null, swiped = false;
+  let lastWheel = 0, lastAbs = 0, locked = false, steppedAt = 0, acc = 0;
+  const glide = (p) => {
+    cancelAnimationFrame(raf); clearTimeout(timer); goal = p;
+    const from = scrollY, to = p * scrollMax(), t0 = performance.now(), dur = reduce ? 0 : Math.min(950, 560 + Math.abs(to - from) * .3);
+    const tick = (now) => {
+      const k = dur ? Math.min(1, Math.max(0, (now - t0) / dur)) : 1, e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+      if (k < 1) raf = requestAnimationFrame(tick); else { goal = null; arrived = now; }
+    };
+    raf = requestAnimationFrame(tick);
   };
-  const later = () => { clearTimeout(timer); timer = setTimeout(rest, 220); };
-  const user = () => { gliding = false; };
-  addEventListener('wheel', user, { passive: true }); addEventListener('keydown', user);
-  addEventListener('touchstart', () => { touching = true; gliding = false; clearTimeout(timer); }, { passive: true });
-  addEventListener('touchend', () => { touching = false; later(); }, { passive: true });
-  addEventListener('scroll', () => { const y = scrollY; if (!gliding && Math.abs(y - lastY) > 1) dir = y > lastY ? 1 : -1; lastY = y; if (gliding && Math.abs(y - goal) < 3) { gliding = false; return; } if (!gliding) later(); }, { passive: true });
+  const step = (dir) => {
+    const list = stops(), p = goal ?? at();
+    const next = dir > 0 ? list.find((v) => v > p + .012) : [...list].reverse().find((v) => v < p - .012);
+    if (next != null) glide(next);
+    else if (dir > 0 && performance.now() - arrived > 600) intoWorks();
+  };
+  // leave the intro (and the way back into it) to the browser
+  const free = (dir) => (dir < 0 ? (goal ?? at()) <= ENTRY + .012 : goal == null && at() < ENTRY - .012);
+  addEventListener('wheel', (e) => {
+    const now = performance.now(), abs = Math.abs(e.deltaY), dir = Math.sign(e.deltaY);
+    const quiet = now - lastWheel > 180, surge = now - steppedAt > 700 && abs > 40 && abs > lastAbs * 2; // a new swipe inside the old one's momentum
+    lastWheel = now; lastAbs = abs;
+    if (!active()) { locked = true; steppedAt = now; return; } // momentum left over from the crossing or a page must not step
+    if (!dir || e.ctrlKey || abs < Math.abs(e.deltaX) || free(dir)) return;
+    e.preventDefault();
+    if (quiet) acc = 0;
+    if (locked && ((quiet && now - steppedAt > 420) || surge)) locked = false;
+    if (locked) return;
+    acc += e.deltaY * (e.deltaMode === 1 ? 40 : 1);
+    if (Math.abs(acc) < 20) return;
+    locked = true; acc = 0; steppedAt = now;
+    step(dir);
+  }, { passive: false });
+  addEventListener('touchstart', (e) => { ty = e.touches[0].clientY; swiped = false; clearTimeout(timer); }, { passive: true });
+  addEventListener('touchmove', (e) => {
+    if (!active() || ty == null || e.touches.length > 1) return;
+    const dy = ty - e.touches[0].clientY, dir = Math.sign(dy);
+    if (!dir || free(dir)) return;
+    e.preventDefault();
+    if (!swiped && Math.abs(dy) > 36) { swiped = true; step(dir); }
+  }, { passive: false });
+  addEventListener('touchend', () => { ty = null; }, { passive: true });
+  addEventListener('keydown', (e) => {
+    const dir = ['ArrowDown', 'PageDown'].includes(e.key) ? 1 : ['ArrowUp', 'PageUp'].includes(e.key) ? -1 : 0;
+    if (!dir || !active() || free(dir) || /input|textarea|select/i.test(e.target.tagName)) return;
+    e.preventDefault(); if (!e.repeat) step(dir);
+  });
+  // anything else that moves the page (scrollbar, a held warp, the intro button) still ends on a stop
+  const settle = () => {
+    if (!active() || goal != null || ty != null) return;
+    if (hold.on) { timer = setTimeout(settle, 250); return; }
+    const p = at(); if (p < ENTRY + .012) return;
+    const near = stops().reduce((a, b) => (Math.abs(b - p) < Math.abs(a - p) ? b : a));
+    if (Math.abs(near - p) * scrollMax() > 3) glide(near);
+  };
+  addEventListener('scroll', () => { if (goal != null) return; clearTimeout(timer); timer = setTimeout(settle, 260); }, { passive: true });
 }

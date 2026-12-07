@@ -9,7 +9,7 @@
 // • Click (studiomirage.io-style): the camera glides to the card and moves in until it fills the screen, the
 //   neighbours sink into the dark, the project's video plays on it (always muted), then the chrome: Close (top
 //   centre), name + tags (bottom left), "View case study" + "Scroll to see more" (bottom right); scrolling opens a
-//   glass sheet with the description, images and the full case-study link (the bundle's own page + transition).
+//   framed view of that picture or film with its facts, and the rest of its set underneath.
 // Own canvas between the original WebGL layer (z 10) and the site's menus (z 40). No new libraries.
 import * as THREE from './vendor/three.module.js';
 
@@ -247,16 +247,18 @@ export function initSphereView({ projects, basePath }) {
   const globe = new THREE.Group(); scene.add(globe);
   // Every cover, mockup, screen and film still appears once (projects take turns, so neighbours differ);
   // the rest of the ball is filled by going round again.
-  const lists = projects.map((p, proj) => {
-    const srcs = [p.card || p.src, ...(Array.isArray(p.images) ? p.images : []).map((m) => m && (m.thumb || m.src))];
-    return [...new Set(srcs.filter(Boolean))].map((src) => ({ proj, src }));
+  const lists = projects.flatMap((p, proj) => {
+    const imgs = (Array.isArray(p.images) ? p.images : []).filter(Boolean);
+    const srcs = [p.card || p.src, ...imgs.map((m) => m.thumb || m.src)];
+    const list = [...new Set(srcs.filter(Boolean))].map((src) => ({ proj, src, piece: imgs.find((m) => m.title && (m.thumb || m.src) === src) }));
+    return list.some((x) => x.piece) ? [0, 1, 2].map((n) => list.filter((_, k) => k % 3 === n)) : [list];
   });
   const seen = new Set(), tiles = [];
   for (let k = 0; k < Math.max(...lists.map((l) => l.length)); k++) for (const l of lists) if (l[k] && !seen.has(l[k].src)) { seen.add(l[k].src); tiles.push(l[k]); }
   const SIZE = matchMedia('(max-width: 760px)').matches ? .34 : .5; // many cards: smaller textures (the focused one is redrawn sharp)
   const queue = [];
-  const textures = tiles.map(({ proj, src }) => {
-    const p = projects[proj], T = { text: tex(cardCanvas(p, null, true, SIZE)), img: null };
+  const textures = tiles.map(({ proj, src, piece }) => {
+    const p = piece ? { title: piece.title, description: piece.desc } : projects[proj], T = { text: tex(cardCanvas(p, null, true, SIZE)), img: null };
     queue.push(() => new Promise((done) => {
       const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; // the cards before the older engine's files
       im.onload = () => { T.img = im; T.text.image = cardCanvas(p, im, true, SIZE); T.text.needsUpdate = true; done(); };
@@ -267,16 +269,6 @@ export function initSphereView({ projects, basePath }) {
   });
   const load = () => { const job = queue.shift(); if (job) job().then(load); };
   for (let k = 0; k < 16; k++) load();
-  const sharp = (tile) => { // the picture without its caption, full size, made the first time a card is opened
-    const T = textures[tile];
-    if (!T.plain || (T.img && !T.drawn)) { T.plain = tex(cardCanvas(projects[tiles[tile].proj], T.img, false)); T.drawn = !!T.img; }
-    if (!T.full) { // now fetch the full picture and swap it in
-      T.full = new Image();
-      T.full.onload = () => { T.plain.image = cardCanvas(projects[tiles[tile].proj], T.full, false); T.plain.needsUpdate = true; T.drawn = true; };
-      T.full.src = tiles[tile].src;
-    }
-    return T.plain;
-  };
 
   // ---- the grid: each card a curved patch, plus a flat twin (aFlat) used when it flies to the front
   const SEG_X = 14, SEG_Y = 9;
@@ -327,18 +319,20 @@ export function initSphereView({ projects, basePath }) {
   }
 
   // ---- focus chrome (DOM), laid out like the reference: Close top centre, name + tags bottom left, actions
-  // bottom right; a details sheet slides up on scroll.
+  // bottom right; the view itself is built below.
   const panel = document.createElement('div'); panel.className = 'orb-focus'; panel.hidden = true;
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true');
   panel.innerHTML = `<button class="orb-close" type="button">Close <span aria-hidden="true">×</span></button>
-    <div class="orb-caption"><h2 class="orb-title"></h2><ul class="orb-tags"></ul></div>
-    <div class="orb-actions"><a class="orb-open" href="#">View case study <span aria-hidden="true">↗</span></a>
-      <button class="orb-more" type="button">Scroll to see more <span aria-hidden="true">↓</span></button></div>
-    <section class="orb-sheet" aria-label="Project details"><p class="orb-desc"></p><div class="orb-shots"></div>
-      <a class="orb-open orb-open-big" href="#">View full case study <span aria-hidden="true">↗</span></a></section>`;
+    <div class="ov-inner">
+      <div class="ov-stage"><button class="ov-nav ov-prev" type="button" aria-label="Previous">‹</button><figure class="ov-frame"></figure><button class="ov-nav ov-next" type="button" aria-label="Next">›</button></div>
+      <div class="ov-info"><h2 class="orb-title"></h2><ul class="orb-tags"></ul><p class="orb-desc"></p>
+        <div class="ov-actions"><a class="orb-open" href="#">View case study <span aria-hidden="true">↗</span></a><a class="orb-open ov-live" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a></div></div>
+      <h3 class="ov-count"></h3><div class="ov-all"></div>
+    </div>`;
+  panel.classList.add('orb-viewer'); panel.classList.remove('orb-focus');
   document.body.appendChild(panel);
-  const pTitle = panel.querySelector('.orb-title'), pTags = panel.querySelector('.orb-tags'), pDesc = panel.querySelector('.orb-desc'),
-    pShots = panel.querySelector('.orb-shots'), pOpens = panel.querySelectorAll('.orb-open');
+  const $p = (s) => panel.querySelector(s);
+  const pTitle = $p('.orb-title'), pTags = $p('.orb-tags'), pDesc = $p('.orb-desc'), pFrame = $p('.ov-frame'), pAll = $p('.ov-all'), pOpen = $p('.orb-open'), pLive = $p('.ov-live');
   const escHtml = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---- interaction
@@ -370,7 +364,7 @@ export function initSphereView({ projects, basePath }) {
   canvas.addEventListener('pointerleave', () => { ndc.set(9, 9); mouse.in = false; lastY = null; });
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
-    if (focus) { if (focus.dir > 0) { if (e.deltaY > 6) setSheet(true); else if (e.deltaY < -6) setSheet(false); } return; }
+    if (focus) return;
     vYaw += e.deltaX * -.00012; pitchT = clamp(pitchT + e.deltaY * -.0012, -PITCH_MAX, PITCH_MAX);
     e.stopPropagation();
   }, { passive: false });
@@ -382,7 +376,7 @@ export function initSphereView({ projects, basePath }) {
   });
 
   // ---- click → focus: the camera glides to the card and moves in until it fills the screen (studiomirage.io)
-  let focus = null, sheet = false;
+  let focus = null;
   const goTo = (slug) => {
     const link = document.querySelector(`#__nuxt a[href$="/projects/${slug}"]`);
     if (link) link.click(); else location.href = `${basePath.replace(/\/$/, '')}/projects/${slug}`;
@@ -393,70 +387,80 @@ export function initSphereView({ projects, basePath }) {
     const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), { cw, ch } = m.userData;
     return R + Math.max(cw / (2 * t * camera.aspect * 1.04), ch / (2 * t * 1.14));
   }
-  // the project's own video on the card — always muted; skipped if the host does not allow WebGL use (CORS)
-  let vid = null, vtex = null;
-  function cover(m, va) { const ca = m.userData.cw / m.userData.ch, c = m.material.uniforms.uCrop.value; if (va > ca) c.set(ca / va, 1); else c.set(1, va / ca); }
-  function startVideo(m, pr) {
-    if (!pr.video) return;
-    const v = document.createElement('video'); vid = v;
-    Object.assign(v, { muted: true, defaultMuted: true, loop: true, playsInline: true, crossOrigin: 'anonymous', preload: 'auto', src: pr.video });
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.volume = 0;
-    v.addEventListener('loadeddata', () => {
-      if (vid !== v || !focus || focus.m !== m) return;
-      try { const c = document.createElement('canvas'); c.width = c.height = 2; const g = c.getContext('2d'); g.drawImage(v, 0, 0, 2, 2); g.getImageData(0, 0, 1, 1); }
-      catch (e) { return; } // tainted (no CORS): keep the still image
-      vtex = new THREE.VideoTexture(v); vtex.colorSpace = THREE.SRGBColorSpace;
-      m.material.uniforms.uPlain.value = vtex; cover(m, v.videoWidth / v.videoHeight || 1.6);
-    }, { once: true });
-    v.play().catch(() => {});
+  // ---- the opened view: one framed picture or film, what it is, and everything else from the same set
+  let items = [], at = 0, shownPr = null;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const itemsOf = (pr) => {
+    const imgs = (Array.isArray(pr.images) ? pr.images : []).filter((x) => x && x.src);
+    if (imgs.some((x) => x.title)) return imgs; // Visual Lab: its pieces
+    const films = imgs.filter((x) => x.video), cover = { src: pr.card || pr.src, width: pr.width, height: pr.height, alt: pr.title, video: pr.video };
+    return [cover, ...films.filter((x) => x.video !== pr.video), ...imgs.filter((x) => !x.video && x.src !== cover.src)];
+  };
+  function show(k, from) {
+    at = (k + items.length) % items.length;
+    const it = items[at], pr = shownPr, own = it.title;
+    const ar = (it.width || 16) / (it.height || 10);
+    pFrame.style.setProperty('--ar', ar);
+    pFrame.innerHTML = it.video
+      ? `<video src="${escHtml(it.video)}" poster="${escHtml(it.src)}" muted loop autoplay playsinline controls></video>`
+      : `<img src="${escHtml(it.src)}" alt="${escHtml(it.alt || pr.title)}" decoding="async">`;
+    const v = pFrame.querySelector('video'); if (v) { v.muted = true; v.play().catch(() => {}); }
+    pTitle.textContent = own || pr.title; panel.setAttribute('aria-label', own || pr.title);
+    const tags = own ? [it.kind, 'Visual Lab', 'Feshi Shahrabi'] : (Array.isArray(pr.tags) ? pr.tags : []).map((x) => x && x.title).filter(Boolean).slice(0, 3);
+    pTags.innerHTML = tags.map((x, i) => `<li${i === 0 ? ' class="is-key"' : ''}>${escHtml(x)}</li>`).join('');
+    pDesc.textContent = ((own ? it.desc : pr.description) || '').replace(/\s+/g, ' ').trim();
+    [...pAll.children].forEach((b, i) => b.setAttribute('aria-pressed', i === at));
+    if (!still.matches) {
+      const r = pFrame.getBoundingClientRect();
+      pFrame.animate(from
+        ? [{ transform: `translate(${from.x - r.left - r.width / 2}px, ${from.y - r.top - r.height / 2}px) scale(.28)`, opacity: .2 }, { transform: 'none', opacity: 1 }]
+        : [{ transform: 'scale(.96)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: from ? 720 : 380, easing: 'cubic-bezier(.16, 1, .3, 1)' });
+    }
   }
-  function stopVideo(m) {
-    if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); vid = null; }
-    if (vtex) { vtex.dispose(); vtex = null; }
-    const U = m.material.uniforms; U.uPlain.value = sharp(m.userData.tile); U.uCrop.value.set(1, 1);
+  function fill(pr, src, from) {
+    shownPr = pr; items = itemsOf(pr);
+    const lab = items.some((x) => x.title);
+    $p('.ov-count').textContent = lab ? `All of Visual Lab · ${items.length}` : `More from ${pr.title} · ${items.length}`;
+    pAll.innerHTML = items.map((x, i) => `<button type="button" data-k="${i}" aria-label="${escHtml(x.title || x.alt || pr.title)}"><img src="${escHtml(x.src.replace(/\.jpg$/, '.tile.jpg'))}" alt="" loading="lazy" decoding="async">${x.video ? '<i aria-hidden="true">▶</i>' : ''}</button>`).join('');
+    pOpen.hidden = lab; pLive.hidden = !pr.link; if (pr.link) pLive.href = pr.link;
+    pOpen.href = `${basePath.replace(/\/$/, '')}/projects/${pr.slug}`;
+    panel.scrollTop = 0;
+    const k = items.findIndex((x) => (x.thumb || x.src) === src || x.src === src);
+    show(Math.max(0, k), from);
   }
-  function setSheet(on) { sheet = on && !!focus; panel.classList.toggle('is-sheet', sheet); if (sheet) panel.classList.add('is-in'); }
+  const hush = () => { const v = pFrame.querySelector('video'); if (v) v.pause(); };
+  let lastPoint = null;
+  canvas.addEventListener('pointerup', (e) => { lastPoint = { x: e.clientX, y: e.clientY }; }, true);
   function openFocus(m) {
     if (focus || intro < .7) return;
     const u = m.userData, pr = projects[u.proj];
     focus = { m, t: 0, dir: 1, dur: 1.35, from: { yaw, pitch, z: camera.position.z }, to: { yaw: nearestAngle(-u.lon0, yaw), pitch: u.lat0, z: fillZ(m) } };
     m.renderOrder = 10;
-    m.material.uniforms.uPlain.value = sharp(u.tile);
-    const href = `${basePath.replace(/\/$/, '')}/projects/${pr.slug}`;
-    pTitle.textContent = pr.title; panel.setAttribute('aria-label', pr.title);
-    const tags = (Array.isArray(pr.tags) ? pr.tags : []).map((t) => t && t.title).filter(Boolean).slice(0, 3);
-    if (+pr.awards > 0) tags.push(`${pr.awards} award${+pr.awards > 1 ? 's' : ''}`);
-    pTags.innerHTML = tags.map((t, i) => `<li${i === 0 ? ' class="is-key"' : ''}>${escHtml(t)}</li>`).join('');
-    pDesc.textContent = (pr.description || '').replace(/\s+/g, ' ').trim();
-    pShots.innerHTML = (Array.isArray(pr.images) ? pr.images : []).slice(0, 4).map((im) => `<img src="${escHtml(im.thumb || im.src)}" alt="" loading="lazy" decoding="async">`).join('');
-    pOpens.forEach((a) => { a.href = href; });
-    panel.hidden = false; panel.classList.remove('is-in'); setSheet(false);
+    panel.hidden = false;
     document.documentElement.classList.add('orb-focused'); canvas.style.cursor = 'default';
-    if (textures[u.tile].img && tiles[u.tile].src === (pr.card || pr.src)) startVideo(m, pr); // the film belongs to the cover card
+    fill(pr, tiles[u.tile].src, lastPoint || { x: innerWidth / 2, y: innerHeight / 2 });
+    requestAnimationFrame(() => panel.classList.add('is-in'));
+    $p('.orb-close').focus({ preventScroll: true });
     sfx.open(); sfx.pad(true);
   }
   function closeFocus() {
     if (!focus || focus.dir < 0) return;
-    setSheet(false); panel.classList.remove('is-in'); document.documentElement.classList.remove('orb-focused'); sfx.close(); sfx.pad(false);
+    hush(); panel.classList.remove('is-in'); document.documentElement.classList.remove('orb-focused'); sfx.close(); sfx.pad(false);
     focus = { m: focus.m, t: 0, dir: -1, dur: 1.05, from: { yaw, pitch, z: camera.position.z }, to: { yaw, pitch: clamp(pitch, -PITCH_MAX, PITCH_MAX) * .6, z: baseZ } };
     pitchT = focus.to.pitch;
     setTimeout(() => { if (!focus) panel.hidden = true; }, 450);
   }
   panel.querySelector('.orb-close').addEventListener('click', closeFocus);
-  panel.querySelector('.orb-more').addEventListener('click', () => setSheet(!sheet));
-  panel.addEventListener('click', (e) => { if (e.target === panel) { if (sheet) setSheet(false); else closeFocus(); } });
-  panel.addEventListener('wheel', (e) => { // the chrome sits above the canvas, so it takes the wheel here
-    if (!focus || focus.dir < 0 || (sheet && e.target.closest('.orb-sheet') && e.deltaY > 0)) return;
-    e.preventDefault(); if (e.deltaY > 6) setSheet(true); else if (e.deltaY < -6) setSheet(false);
-  }, { passive: false });
-  let touchY = null;
-  panel.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
-  panel.addEventListener('touchmove', (e) => { if (touchY == null) return; const dy = e.touches[0].clientY - touchY;
-    if (dy < -40) { setSheet(true); touchY = null; } else if (dy > 40) { setSheet(false); touchY = null; } }, { passive: true });
-  pOpens.forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault(); if (!focus) return;
-    openCase(focus.m.userData.proj);
-  }));
+  $p('.ov-prev').addEventListener('click', () => show(at - 1));
+  $p('.ov-next').addEventListener('click', () => show(at + 1));
+  pAll.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; show(+b.dataset.k); panel.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' }); });
+  panel.addEventListener('click', (e) => { if (e.target === panel || e.target.classList.contains('ov-inner') || e.target.classList.contains('ov-stage')) closeFocus(); });
+  addEventListener('keydown', (e) => { if (panel.hidden || !focus || document.documentElement.classList.contains('orb-case-open')) return;
+    if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  let touch = null; // phones: swipe the picture sideways
+  pFrame.addEventListener('touchstart', (e) => { touch = e.touches[0].clientX; }, { passive: true });
+  pFrame.addEventListener('touchend', (e) => { if (touch == null) return; const dx = e.changedTouches[0].clientX - touch; touch = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
+  pOpen.addEventListener('click', (e) => { e.preventDefault(); if (!focus) return; hush(); openCase(focus.m.userData.proj); });
 
   // ---- full case study (our own dark page; the bundle's original white page stays reachable as a small link)
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -511,9 +515,9 @@ export function initSphereView({ projects, basePath }) {
   function finishFocus() {
     if (!focus) return;
     const m = focus.m, U = m.material.uniforms;
-    stopVideo(m); sfx.pad(false);
+    sfx.pad(false);
     m.renderOrder = 0; U.uFocus.value = 0;
-    focus = null; setSheet(false); panel.classList.remove('is-in'); panel.hidden = true; document.documentElement.classList.remove('orb-focused');
+    focus = null; hush(); panel.classList.remove('is-in'); panel.hidden = true; document.documentElement.classList.remove('orb-focused');
   }
 
   // ---- opening (reference-style): camera flies in, globe spins into place, cards assemble with a stagger

@@ -497,12 +497,12 @@ html.is-upside .haze { background:
 .cursor-ring .charge { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--charge, 0) * 100); transform: rotate(-90deg); transform-origin: 50% 50%; filter: none; }
 .cursor-dot { width: 6px; height: 6px; left: -3px; top: -3px; background: #fff; box-shadow: 0 0 10px rgba(255, 79, 168, .8); transition: transform .3s var(--ease), opacity .3s; }
 .cursor-label { position: static; opacity: 0; transform: none; color: #050406; font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; white-space: nowrap; transition: opacity .25s; }
-.cursor.is-link .cursor-ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; transform: none; border-color: rgba(255, 79, 168, .7); background: rgba(255, 79, 168, .08); }
+.cursor.is-link .cursor-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; transform: none; border-color: rgba(255, 79, 168, .7); background: rgba(255, 79, 168, .08); }
 .cursor.is-hover .cursor-ring { width: 88px; height: 38px; margin: -19px 0 0 -44px; transform: none; border-color: transparent; background: #f6f4f6; stroke: none; }
 .cursor.is-hover .cursor-label { opacity: 1; }
 .cursor.is-hover .cursor-dot { opacity: 0; }
 .cursor.is-down .cursor-ring { transform: scale(.8); }
-body.is-warping .cursor-ring { transform: scale(1.6); border-color: #fff; }
+body.is-warping .cursor-ring { transform: scale(1.25); border-color: #fff; }
 
 /* ---- The crossing (app.js): header and footer turn over with the world (around the screen's centre line, so the
    header lands at the bottom and the footer at the top), then right themselves during the dive (360° = upright). */
@@ -570,9 +570,9 @@ html.is-crossing #moon { translate: var(--shx, 0) var(--shy, 0); }
 .label-txt b { font-size: clamp(13px, 1.2vw, 17px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .label-txt small { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .label-go { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); color: var(--ink); font-size: 12px; }
-.cursor.is-panel .cursor-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; border: 1px solid rgba(255, 140, 198, .7); background: rgba(255, 79, 168, .14);
-  backdrop-filter: blur(6px) saturate(1.6); -webkit-backdrop-filter: blur(6px) saturate(1.6); box-shadow: 0 0 34px rgba(255, 79, 168, .45), inset 0 0 20px rgba(255, 255, 255, .08); }
-.cursor.is-panel .cursor-label { color: #fff; font-size: 12px; font-weight: 500; letter-spacing: .02em; }
+.cursor.is-panel .cursor-ring { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 1px solid rgba(255, 140, 198, .7); background: rgba(255, 79, 168, .14);
+  backdrop-filter: blur(6px) saturate(1.6); -webkit-backdrop-filter: blur(6px) saturate(1.6); box-shadow: 0 0 18px rgba(255, 79, 168, .4), inset 0 0 10px rgba(255, 255, 255, .08); }
+.cursor.is-panel .cursor-label { color: #fff; font-size: 9px; font-weight: 500; letter-spacing: .02em; }
 .cursor-ring, .cursor-label { font-style: normal; }
 
 /* ---- Opening gate: "Enter (with sound)" on the white wall, before Feshi starts pushing (2026-11-30) ---- */
@@ -729,6 +729,7 @@ a.ct-link:hover, a.ct-link:focus-visible { border-color: #ff4fa8; box-shadow: 0 
 /* held warp: notice near the end, then the veil that carries you into Works */
 .works-ahead { position: fixed; z-index: 7; left: 50%; bottom: 18vh; translate: -50% 0; margin: 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #fff; text-shadow: 0 0 18px rgba(255, 79, 168, .9); white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .works-ahead.is-on { opacity: 1; }
+@media (max-width: 520px) { .works-ahead { font-size: 10px; letter-spacing: .1em; white-space: nowrap; } }
 .into-works { position: fixed; z-index: 200; inset: 0; display: grid; place-items: center; background: transparent; pointer-events: none; }
 .into-works i { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, #050406 55%, #ff4fa8 68%, #fff 74%, transparent 78%); transform: scale(0); transition: transform 1.2s cubic-bezier(.7, 0, .3, 1); }
 .into-works.is-on i { transform: scale(220); }
@@ -818,6 +819,9 @@ body:has(.page.is-case:not([hidden])) .site-foot { opacity: 0; pointer-events: n
 .cs-grid img, .cs-slides img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
 .cs-grid figcaption { padding: 10px 4px 0; }
 .cs-slides { display: grid; gap: 20px; } .cs-slides figure { margin: 0; }
+.cs-mocks { margin-bottom: 60px; }
+.cs-film.is-wide { flex-basis: 100%; }
+.cs-film.is-wide video { width: 100%; height: auto; }
 /* nine capabilities have to fit one screen */
 .services li { padding: clamp(9px, 1.7vh, 18px) 0; font-size: clamp(16px, min(2.2vw, 3.6vh), 32px); }
 @media (max-width: 760px) { .services li { padding: min(1.1vh, 10px) 0; font-size: clamp(14px, 2.3vh, 19px); } .services { margin-bottom: 16px; } }

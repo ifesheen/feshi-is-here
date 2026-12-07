@@ -260,7 +260,8 @@ export function initSphereView({ projects, basePath }) {
     queue.push(() => new Promise((done) => {
       const im = new Image(); im.decoding = 'async';
       im.onload = () => { T.img = im; T.text.image = cardCanvas(p, im, true, SIZE); T.text.needsUpdate = true; done(); };
-      im.onerror = done; im.src = src;
+      const small = src.replace(/\.jpg$/, '.tile.jpg'); // a light copy for the card; the full picture loads when it is opened
+      im.onerror = () => { if (im.getAttribute('src') === small && small !== src) im.src = src; else done(); }; im.src = small;
     }));
     return T;
   });
@@ -268,7 +269,12 @@ export function initSphereView({ projects, basePath }) {
   for (let k = 0; k < 6; k++) load();
   const sharp = (tile) => { // the picture without its caption, full size, made the first time a card is opened
     const T = textures[tile];
-    if (!T.plain || (T.img && !T.full)) { T.plain = tex(cardCanvas(projects[tiles[tile].proj], T.img, false)); T.full = !!T.img; }
+    if (!T.plain || (T.img && !T.drawn)) { T.plain = tex(cardCanvas(projects[tiles[tile].proj], T.img, false)); T.drawn = !!T.img; }
+    if (!T.full) { // now fetch the full picture and swap it in
+      T.full = new Image();
+      T.full.onload = () => { T.plain.image = cardCanvas(projects[tiles[tile].proj], T.full, false); T.plain.needsUpdate = true; T.drawn = true; };
+      T.full.src = tiles[tile].src;
+    }
     return T.plain;
   };
 
@@ -426,7 +432,7 @@ export function initSphereView({ projects, basePath }) {
     pOpens.forEach((a) => { a.href = href; });
     panel.hidden = false; panel.classList.remove('is-in'); setSheet(false);
     document.documentElement.classList.add('orb-focused'); canvas.style.cursor = 'default';
-    if (textures[u.tile].img && (textures[u.tile].img.getAttribute('src') === (pr.card || pr.src))) startVideo(m, pr); // the film belongs to the cover card
+    if (textures[u.tile].img && tiles[u.tile].src === (pr.card || pr.src)) startVideo(m, pr); // the film belongs to the cover card
     sfx.open(); sfx.pad(true);
   }
   function closeFocus() {

@@ -202,3 +202,7 @@ html.orb-focused .works-sound { opacity: 0; pointer-events: none; }
 .motion-switcher button { padding: 0 16px; }
 .orb-brand span { white-space: nowrap; }
 @media (max-width: 640px) { .orb-brand span { display: none; } }
+/* Orb shows as soon as its own light cards arrive; the older engine keeps loading behind it, without covering it */
+html.orb-ready.orb-active #__nuxt .z-40.inset-0.items-center.justify-center,
+html.orb-ready.orb-active #__nuxt .z-99.inset-0.bg-black,
+html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events: none !important; }

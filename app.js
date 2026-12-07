@@ -76,7 +76,7 @@ function measureTittle() {
 $('#sr-works').innerHTML = PROJECTS.map((p) => `<a href="#/work/${p.slug}">${esc(p.title)} — ${esc(p.kind)}</a>`).join('');
 
 // ---------------- Artwork ----------------
-let canvases = [], playCard = null;
+let canvases = [], playCard = null, cardWant = -1, cardSince = 0;
 const artCache = new Map();
 function art(i, v = 0) {
   const k = i + ':' + v;
@@ -403,7 +403,8 @@ function frame(now) {
     const W = scene.warp;
     body.classList.toggle('is-warping', W > .25);
     if (hold.warping && !pageOpen && !introWaiting() && !intoWorks.on && scrollY / scrollMax() < END_STOP) window.scrollBy(0, dt * innerHeight * 1.05 * Math.max(.2, W));
-    // the end of the tunnel is a stop; the next push opens the Works gallery
+    // a held click (or Space) runs straight on into the Works gallery; scrolling stops at the end and needs one more push
+    if (hold.warping && !pageOpen && !introWaiting() && scrollY / scrollMax() >= END_STOP - .004 && prog > END_STOP - .025) intoWorks();
     worksAhead.classList.toggle('is-on', !pageOpen && prog > END_STOP - .008);
     const h = scene.update(prog, vel, dt, now / 1000);
     let cs = null;
@@ -458,9 +459,14 @@ function frame(now) {
       if (s.dz < 3 && s.dz > -14) near = i;
     });
     if (near !== lastNear) { if (near >= 0) sound.tick(); lastNear = near; }
-    // resting on a project: its card starts to move
-    const still = !pageOpen && !document.hidden && cross.state !== 'running' && Math.abs(vel) < .05;
-    if (playCard) playCard(still ? PROJECTS.findIndex((p, i) => Math.abs(prog - scene.progressFor(i)) < .016) : -1, dt);
+    // the mouse on a project plays its short film on the card, and the picture returns when the mouse moves away
+    // (Feshi, 2026-12-07). Touch screens have no hover, so there the card the tunnel rests on plays.
+    if (playCard) {
+      const still = !pageOpen && !document.hidden && cross.state !== 'running' && !hold.warping && Math.abs(vel) < .05;
+      const want = !still ? -1 : fine ? hoveredPanel ?? -1 : PROJECTS.findIndex((p, i) => Math.abs(prog - scene.progressFor(i)) < .016);
+      if (want !== cardWant) { cardWant = want; cardSince = now; }
+      playCard(now - cardSince > 120 ? want : -1, dt); // cards only passing under the mouse load nothing
+    }
   }
 
   // cursor

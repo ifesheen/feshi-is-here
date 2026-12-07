@@ -127,7 +127,17 @@ export async function runPushVideo(push, onDone, { start = Promise.resolve(), so
     setTimeout(() => { if (done) return; done = true; cleanup(); onDone(); }, 700);
   }
 
+  // how much of the clip has arrived, for the loading progress. If the browser stops buffering (phones do), count it as
+  // arrived after a few still seconds, so she never waits for it forever.
+  let have = 0, haveAt = 0;
+  function arrived(now) {
+    const b = video.buffered, f = video.readyState >= 4 ? 1 : b.length && video.duration ? b.end(b.length - 1) / video.duration : 0;
+    if (!haveAt || f > have) { have = Math.max(have, f); haveAt = now; }
+    return have >= .99 || now - haveAt > 6000 ? 1 : have;
+  }
+
   function frame(now) {
+    if (load && load.video) load.video(arrived(now));
     const dt = Math.min(.1, (now - (last || now)) / 1000); last = now;
     if (video.readyState >= 2) {
       gl.bindTexture(gl.TEXTURE_2D, tex);

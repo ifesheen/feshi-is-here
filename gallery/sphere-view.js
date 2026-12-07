@@ -258,7 +258,7 @@ export function initSphereView({ projects, basePath }) {
   const textures = tiles.map(({ proj, src }) => {
     const p = projects[proj], T = { text: tex(cardCanvas(p, null, true, SIZE)), img: null };
     queue.push(() => new Promise((done) => {
-      const im = new Image(); im.decoding = 'async';
+      const im = new Image(); im.decoding = 'async'; im.fetchPriority = 'high'; // the cards before the older engine's files
       im.onload = () => { T.img = im; T.text.image = cardCanvas(p, im, true, SIZE); T.text.needsUpdate = true; done(); };
       const small = src.replace(/\.jpg$/, '.tile.jpg'); // a light copy for the card; the full picture loads when it is opened
       im.onerror = () => { if (im.getAttribute('src') === small && small !== src) im.src = src; else done(); }; im.src = small;
@@ -266,7 +266,7 @@ export function initSphereView({ projects, basePath }) {
     return T;
   });
   const load = () => { const job = queue.shift(); if (job) job().then(load); };
-  for (let k = 0; k < 6; k++) load();
+  for (let k = 0; k < 16; k++) load();
   const sharp = (tile) => { // the picture without its caption, full size, made the first time a card is opened
     const T = textures[tile];
     if (!T.plain || (T.img && !T.drawn)) { T.plain = tex(cardCanvas(projects[tiles[tile].proj], T.img, false)); T.drawn = !!T.img; }

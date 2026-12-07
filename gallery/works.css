@@ -206,3 +206,11 @@ html.orb-focused .works-sound { opacity: 0; pointer-events: none; }
 html.orb-ready.orb-active #__nuxt .z-40.inset-0.items-center.justify-center,
 html.orb-ready.orb-active #__nuxt .z-99.inset-0.bg-black,
 html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events: none !important; }
+/* small phones: all four menu links stay on screen, thumb sized (as on the tunnel pages) */
+@media (max-width: 520px) {
+  .orb-head { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .orb-nav { gap: 0; padding: 2px; }
+  .orb-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; font-size: 11px; }
+}
+@media (max-width: 359px) { .orb-nav a { padding: 0 7px; font-size: 10px; } }
+@media (max-width: 359px) { .orb-brand { display: none; } .orb-head { grid-template-columns: 1fr; } .orb-nav { justify-self: center; } }

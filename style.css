@@ -876,3 +876,12 @@ body.is-calm .site-foot { background: linear-gradient(transparent, rgba(5, 4, 6,
 }
 @media (max-width: 359px) { .brand { display: none; } .nav a { padding: 0 5px; font-size: 10px; } .site-header { grid-template-columns: 1fr auto; } }
 .calm-grid span span { padding: 0; margin-top: 4px; } /* the project kind lines up with its title */
+/* phones: a project's name pill never runs past the screen; a long kind line is shortened */
+@media (max-width: 600px) {
+  .label { max-width: calc(100vw - 24px); gap: 8px; padding-right: 10px; }
+  .label-num, .label-go { flex: none; }
+  .label-num { width: 30px; height: 30px; }
+  .label-txt { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  .label-txt b, .label-txt small { overflow: hidden; text-overflow: ellipsis; }
+  .label-txt small { letter-spacing: .08em; }
+}

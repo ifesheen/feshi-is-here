@@ -125,7 +125,7 @@ let scene = null, moonscape = null;
 async function boot() {
   await Promise.race([document.fonts ? document.fonts.ready : null, new Promise((r) => setTimeout(r, 1800))]);
   targetPct = 40;
-  await Promise.all(PROJECTS.map((p) => new Promise((done) => { const m = new Image(); m.onload = () => { p.image = m; done(); }; m.onerror = done; m.src = p.art || p.cover; }))); // the card writes the title itself, so it takes the picture without text
+  await Promise.all(PROJECTS.map((p) => new Promise((done) => { const m = new Image(); m.onload = () => { p.image = m; done(); }; m.onerror = done; m.src = p.card || p.art || p.cover; }))); // the card writes the title itself, so it takes the picture without text
   canvases = PROJECTS.map((p, i) => drawProjectArt(p, i, 0));
   targetPct = 70;
   if (!calm) {

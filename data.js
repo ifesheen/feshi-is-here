@@ -106,6 +106,7 @@ export const PROJECTS = [
   ],
   "cover": "media/cloud-farm/cover.jpg",
   "art": "media/cloud-farm/art.jpg",
+  "card": "media/cloud-farm/card.jpg",
   "loop": "media/cloud-farm/loop.mp4"
  },
  {
@@ -186,6 +187,7 @@ export const PROJECTS = [
   ],
   "cover": "media/pagard/cover.jpg",
   "art": "media/pagard/art.jpg",
+  "card": "media/pagard/card.jpg",
   "loop": "media/pagard/loop.mp4"
  },
  {
@@ -265,6 +267,7 @@ export const PROJECTS = [
   ],
   "cover": "media/neshan/cover.jpg",
   "art": "media/neshan/art.jpg",
+  "card": "media/neshan/card.jpg",
   "loop": "media/neshan/loop.mp4"
  },
  {
@@ -366,6 +369,7 @@ export const PROJECTS = [
   ],
   "cover": "media/torob/cover.jpg",
   "art": "media/torob/art.jpg",
+  "card": "media/torob/card.jpg",
   "loop": "media/torob/loop.mp4"
  },
  {
@@ -453,6 +457,7 @@ export const PROJECTS = [
   ],
   "cover": "media/royaboard/cover.jpg",
   "art": "media/royaboard/art.jpg",
+  "card": "media/royaboard/card.jpg",
   "loop": "media/royaboard/loop.mp4"
  },
  {
@@ -590,6 +595,7 @@ export const PROJECTS = [
   ],
   "cover": "media/fitop/cover.jpg",
   "art": "media/fitop/art.jpg",
+  "card": "media/fitop/card.jpg",
   "loop": "media/fitop/loop.mp4"
  },
  {
@@ -656,6 +662,7 @@ export const PROJECTS = [
   ],
   "cover": "media/dooreto/cover.jpg",
   "art": "media/dooreto/art.jpg",
+  "card": "media/dooreto/card.jpg",
   "loop": "media/dooreto/loop.mp4"
  },
  {
@@ -778,6 +785,7 @@ export const PROJECTS = [
   ],
   "cover": "media/visual/cover.jpg",
   "art": "media/visual/art.jpg",
+  "card": "media/visual/card.jpg",
   "loop": "media/visual/loop.mp4"
  }
 ];

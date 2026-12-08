@@ -89,6 +89,7 @@ html.accessible .works-back { position: static; display: inline-block; margin: 2
 @media (prefers-reduced-motion: reduce) { .orb-focus *, .orb-focus::before { transition: none !important; animation: none !important; } }
 html.orb-focused .motion-switcher, html.orb-focused .works-back { opacity: 0; pointer-events: none; transition: opacity .3s; }
 .motion-switcher, .works-back { transition: opacity .4s, background .3s, color .3s; }
+html.off-gallery .motion-switcher { opacity: 0; visibility: hidden; pointer-events: none; }
 
 /* ---- Orb view header (sphere-view.js): same language as the tunnel site's header ---- */
 html.orb-active #__nuxt .z-40 { visibility: hidden !important; } /* the bundle's own menu text is drawn under the orb canvas */
@@ -223,7 +224,7 @@ html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events:
 .orb-viewer > .orb-close { position: fixed; z-index: 3; top: calc(16px + env(safe-area-inset-top)); right: 16px; min-height: 44px; }
 .ov-inner { width: min(1040px, 100%); margin: 0 auto; padding: calc(76px + env(safe-area-inset-top)) 16px calc(48px + env(safe-area-inset-bottom)); }
 .ov-stage { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 12px; }
-.ov-frame { --tall: min(64vh, 640px); justify-self: center; margin: 0; padding: 10px; box-sizing: border-box; width: min(100%, calc(var(--tall) * var(--ar, 1.6) + 20px));
+.ov-frame { --tall: min(54vh, 640px); justify-self: center; margin: 0; padding: 10px; box-sizing: border-box; width: min(100%, calc(var(--tall) * var(--ar, 1.6) + 20px));
   border: 1px solid rgba(255, 255, 255, .18); border-radius: 28px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 30px 80px rgba(0, 0, 0, .55), 0 0 60px rgba(255, 79, 168, .14); }
 .ov-frame img, .ov-frame video { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 1.6); object-fit: contain; border-radius: 20px; background: #0c090d; }
 .ov-nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); background: rgba(22, 20, 26, .7); color: #fff; font: 300 24px/1 system-ui, sans-serif; cursor: pointer; }
@@ -232,7 +233,7 @@ html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events:
 .ov-info .orb-title { margin: 0 0 14px; font-size: clamp(24px, 4vw, 42px); line-height: 1.1; letter-spacing: -.03em; text-transform: none; }
 .ov-info .orb-tags { justify-content: center; margin: 0; padding: 0; }
 .ov-info .orb-desc { margin: 16px auto 0; font-size: 14px; font-weight: 300; line-height: 1.8; color: rgba(246, 244, 246, .84); }
-.ov-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
+.ov-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 18px; }
 .ov-actions a[hidden] { display: none; }
 .ov-count { margin: 44px 0 14px; font-size: 11px; font-weight: 400; letter-spacing: .16em; text-transform: uppercase; color: #ff8cc6; text-align: center; }
 .ov-all { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }

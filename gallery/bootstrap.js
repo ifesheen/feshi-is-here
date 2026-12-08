@@ -43,6 +43,13 @@ const projectActions = () => {
   title.nextElementSibling ? title.nextElementSibling.after(row) : title.after(row);
 };
 new MutationObserver(projectActions).observe(document.getElementById('__nuxt'), {childList:true, subtree:true});
+// the Dust / Orb / Stretch / Calm chooser belongs to the gallery itself, not on top of an opened project,
+// the index or the profile (Feshi, 2026-12-08)
+const trim = (path) => path.replace(/\/+$/, '');
+const placeChooser = () => document.documentElement.classList.toggle('off-gallery', trim(location.pathname) !== trim(site.basePath));
+new MutationObserver(placeChooser).observe(document.body, {childList:true, subtree:true});
+addEventListener('popstate', placeChooser);
+placeChooser();
 Object.assign(window.REFERENCE_DATA.site.seo, {
   siteName: site.name,
   titleSuffix: ' — '+site.name,

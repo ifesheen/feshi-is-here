@@ -7,7 +7,7 @@ export const SITE = {
   role: 'Product designer',
   tagline: 'Product Designer from the FUTURE',
   about: // Feshi's approved bio (Version B, 2026-11-30)
-    'Experience is my passion. I’m a creative product designer who loves learning, trying things, and building experiences people can feel. My core strength is making experiences that are close and human, always centred on the user. With full command of AI, I can design across any digital medium, from products and interfaces to video and photography, backed by solid UI/UX skills end to end.',
+    'Experience is my passion. I’m a creative product designer who loves learning, trying things, and building experiences people can feel. My core strength is making experiences that are close and human, always centred on the user. I can design across any digital medium, from products and interfaces to video and photography, backed by solid UI/UX skills end to end.',
   email: 'ifesheen@gmail.com',
   // Contact options, in this order. An empty url shows as a small, inactive option.
   links: [
@@ -39,7 +39,7 @@ export const PROJECTS = [
    ],
    [
     "Built for both",
-    "Works with a keyboard on desktop and by touch on a phone, in English and Persian. Code written with Claude Code."
+    "Works with a keyboard on desktop and by touch on a phone, in English and Persian. Made with vibe coding."
    ]
   ],
   "links": [
@@ -293,7 +293,7 @@ export const PROJECTS = [
    ],
    [
     "What is still to test",
-    "Reviewed as an expert walkthrough with AI support. No user testing, A/B test or measured impact is claimed."
+    "Reviewed as an expert walkthrough. No user testing, A/B test or measured impact is claimed."
    ]
   ],
   "links": [
@@ -476,7 +476,7 @@ export const PROJECTS = [
   "year": "",
   "role": "Product design",
   "hue": 0.72,
-  "summary": "A home workout app that uses AI and gamification to make exercise personal and motivating, for people short on time, motivation or know-how.",
+  "summary": "A home workout app that uses tailored plans and gamification to make exercise personal and motivating, for people short on time, motivation or know-how.",
   "steps": [
    [
     "Problem",
@@ -697,9 +697,9 @@ export const PROJECTS = [
   "title": "Magical Keyboard",
   "kind": "Interactive 3D web toy",
   "year": "2026",
-  "role": "AI Designer · Vibe coding",
+  "role": "Design · Vibe coding",
   "hue": 0.4,
-  "summary": "A magical keyboard that changes the season, and your mood, for a few seconds, and lets you make something new. Vibe coded and designed by an AI designer.",
+  "summary": "A magical keyboard that changes the season, and your mood, for a few seconds, and lets you make something new.",
   "steps": [],
   "links": [
    [
@@ -762,9 +762,9 @@ export const PROJECTS = [
   "title": "Visual Lab",
   "kind": "Images and motion",
   "year": "2026",
-  "role": "AI-generated art direction",
+  "role": "Art direction",
   "hue": 0.9,
-  "summary": "Pictures and short motion pieces I generated and directed with AI: characters, posters, product studies, still lifes and code art.",
+  "summary": "Pictures and short motion pieces I created and directed: characters, posters, product studies, still lifes and code art.",
   "steps": [],
   "links": [],
   "videos": [
@@ -882,4 +882,4 @@ export const PROJECTS = [
  }
 ];
 
-export const SERVICES = ['Experience design', 'Creative product designer', 'Creative content creator', 'UX research', 'Visual analysis', 'Interface design', 'Interaction & motion design', 'AI-assisted workflows', 'Teamwork', 'Problem solving']; // Feshi, 2026-12-05
+export const SERVICES = ['Experience design', 'Creative product designer', 'Creative content creator', 'UX research', 'Visual analysis', 'Interface design', 'Interaction & motion design', 'Teamwork', 'Problem solving']; // Feshi, 2026-12-05

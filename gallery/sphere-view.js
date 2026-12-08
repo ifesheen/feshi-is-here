@@ -325,8 +325,8 @@ export function initSphereView({ projects, basePath }) {
   panel.innerHTML = `<button class="orb-close" type="button">Close <span aria-hidden="true">×</span></button>
     <div class="ov-inner">
       <div class="ov-stage"><button class="ov-nav ov-prev" type="button" aria-label="Previous">‹</button><figure class="ov-frame"></figure><button class="ov-nav ov-next" type="button" aria-label="Next">›</button></div>
-      <div class="ov-info"><h2 class="orb-title"></h2><ul class="orb-tags"></ul><p class="orb-desc"></p>
-        <div class="ov-actions"><a class="orb-open orb-open-big ov-try" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="orb-open ov-case" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a></div></div>
+      <div class="ov-info"><h2 class="orb-title"></h2>
+        <div class="ov-actions"><a class="orb-open orb-open-big ov-try" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="orb-open ov-case" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a></div><ul class="orb-tags"></ul><p class="orb-desc"></p></div>
       <h3 class="ov-count"></h3><div class="ov-all"></div>
     </div>`;
   panel.classList.add('orb-viewer'); panel.classList.remove('orb-focus');

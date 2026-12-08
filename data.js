@@ -758,6 +758,92 @@ export const PROJECTS = [
   "loop": "media/magical-keyboard/loop.mp4"
  },
  {
+  "slug": "little-tree",
+  "title": "My Little Tree",
+  "kind": "Christmas web app",
+  "year": "2026",
+  "role": "Product, UX and visual design",
+  "hue": 0.97,
+  "summary": "A Christmas tree you decorate yourself, one day at a time.",
+  "steps": [
+   [
+    "The idea",
+    "December goes by fast. My little tree turns it into a small daily ritual: answer one question, hang an ornament, and watch your answers become a picture of the year you want in 2027."
+   ],
+   [
+    "A tree that feels like yours",
+    "12 art styles, from pixel art and clay to watercolour and neon, with ornaments to match. Hang an ornament with or without words: every choice is optional."
+   ],
+   [
+    "A reason to come back, something to keep",
+    "31 daily questions, a daily gift, stars to collect and 17 places to explore. Save the tree with your name on it, and gather your answers into a 2027 vision board."
+   ],
+   [
+    "Design choices",
+    "A white winter sky keeps the interface quiet so the tree stays at the centre, deep Christmas crimson marks the main actions, and the layout adapts from phone to desktop. A working prototype with no sign-up."
+   ]
+  ],
+  "links": [
+   [
+    "Try it",
+    "try/little-tree/"
+   ]
+  ],
+  "videos": [
+   {
+    "src": "media/little-tree/film.mp4",
+    "poster": "media/little-tree/film.poster.jpg",
+    "label": "Intro film · with sound",
+    "wide": true
+   }
+  ],
+  "hero": {
+   "src": "media/little-tree/hero.mp4",
+   "poster": "media/little-tree/art.jpg",
+   "label": "Tree styles"
+  },
+  "mockups": [
+   {
+    "src": "media/little-tree/scene.jpg",
+    "alt": "My Little Tree in a winter scene"
+   },
+   {
+    "src": "media/little-tree/poster.jpg",
+    "alt": "My Little Tree concept poster"
+   },
+   {
+    "src": "media/little-tree/cover.jpg",
+    "alt": "My Little Tree mockup, overview"
+   },
+   {
+    "src": "media/little-tree/mock-B.jpg",
+    "alt": "My Little Tree mockup, screens"
+   },
+   {
+    "src": "media/little-tree/mock-C.jpg",
+    "alt": "My Little Tree mockup, details"
+   }
+  ],
+  "media": [
+   {
+    "src": "media/little-tree/0.jpg",
+    "alt": "Desktop"
+   },
+   {
+    "src": "media/little-tree/1.jpg",
+    "alt": "Phone"
+   },
+   {
+    "src": "media/little-tree/2.jpg",
+    "alt": "Christmas journey"
+   }
+  ],
+  "cover": "media/little-tree/cover.jpg",
+  "art": "media/little-tree/art.jpg",
+  "card": "media/little-tree/card.jpg",
+  "loop": "media/little-tree/loop.mp4"
+ },
+ {
   "slug": "visual-lab",
   "title": "Visual Lab",
   "kind": "Images and motion",

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>my little tree</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:wght@600&family=Nunito:wght@500;700;800&family=Dancing+Script:wght@700&family=Vazirmatn:wght@500;700&family=Playfair+Display:ital@1&family=DM+Serif+Display&family=Pacifico&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="journey.css">
+</head>
+<body>
+<main id="app">
+
+  <div id="sky" aria-hidden="true"><i class="clouds"></i><i class="mist"></i></div>
+
+  <section id="home" class="screen">
+    <header class="top">
+      <div>
+        <p class="date"><span id="calMonth"></span> <b id="calDay"></b></p>
+        <h1 id="title" dir="auto">My little tree</h1>
+        <div class="themes" id="themes" role="group" aria-label="App style"></div>
+      </div>
+      <div class="tools">
+      <button id="homeStars" class="stars" data-stars aria-label="My stars, open the journey"></button>
+      <button id="music" class="round" aria-pressed="false" aria-label="Turn music on">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path class="slash" d="M4 4l16 16"/></svg>
+      </button>
+      </div>
+    </header>
+    <button id="gift" aria-label="Open the daily gift" hidden><span>Daily gift</span></button>
+    <div class="stage" id="homeStage"></div>
+    <footer class="today" id="today"></footer>
+    <nav class="nav">
+      <button id="openBoard" aria-label="My days and vision board">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+        <span>My days</span>
+        <em id="countText"></em>
+      </button>
+      <button id="openJourney">
+        <svg viewBox="0 0 24 24"><path d="M12 21s6-5.6 6-11a6 6 0 10-12 0c0 5.4 6 11 6 11z"/><circle cx="12" cy="10" r="2.200"/></svg>
+        <span>Journey</span>
+      </button>
+      <button id="openDecor">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.200 6.8L21 12l-6.8 2.200L12 21l-2.200-6.8L3 12l6.8-2.200z"/></svg>
+        <span>Decorate</span>
+      </button>
+      <button id="openExport" aria-label="Save a picture of my tree">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.500L12 15l4.500-4.500M5 20h14"/></svg>
+        <span>Picture</span>
+      </button>
+      <button id="openMenu">
+        <svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+  </section>
+
+  <section id="decor" class="screen" hidden>
+    <header class="bar">
+      <button id="decorCancel" class="text">Cancel</button>
+      <h1>Decorate</h1>
+      <button id="decorSave" class="pill">Save</button>
+    </header>
+    <div class="stage" id="decorStage"></div>
+    <p class="hint" id="decorHint" hidden>Tap to add, drag to move. Tap one on the tree to remove it.</p>
+    <div class="chips glows" id="glows" hidden></div>
+    <div class="drawer">
+      <div role="tablist" id="decorTabs">
+        <button data-tab="tree">Tree</button>
+        <button data-tab="color">Color</button>
+        <button data-tab="lights">Lights</button>
+        <button data-tab="topper">Topper</button>
+        <button data-tab="garland">Garland</button>
+        <button data-tab="base">Base</button>
+        <button data-tab="ornaments">Ornaments</button>
+        <button data-tab="paper">Window</button>
+      </div>
+      <div class="picker" id="picker"></div>
+    </div>
+  </section>
+
+  <section id="board" class="screen" hidden>
+    <header class="bar">
+      <button id="boardClose" class="round" aria-label="Close">✕</button>
+      <div id="boardTabs" role="tablist">
+        <button data-view="days" class="on">Days</button>
+        <button data-view="vision">Vision board</button>
+      </div>
+      <span class="round ghost"></span>
+    </header>
+    <div id="daysView" class="view">
+      <img class="banner" src="assets/baubles.jpg" alt="A cloud holding Christmas ornaments">
+      <h2 id="myYear"></h2>
+      <p class="sub" id="onBoard"></p>
+      <div id="daysGrid"></div>
+    </div>
+    <div id="visionView" class="view" hidden>
+      <div class="seg" id="formatSeg">
+        <button data-f="phone">Phone</button><button data-f="desktop">Desktop</button>
+      </div>
+      <div id="canvasWrap"><div id="collage"></div></div>
+      <p class="hint">Tap a photo to change it, drag to swap, tap text to edit.</p>
+      <div class="row">
+        <div class="stepper"><button id="less" aria-label="Fewer tiles">−</button><span id="tiles"></span><button id="more" aria-label="More tiles">+</button></div>
+        <input type="range" id="gap" min="0" max="30" aria-label="Spacing">
+      </div>
+      <div class="row">
+        <button id="addText" class="pill line">Add text</button>
+        <button id="saveBoard" class="pill">Save to photos</button>
+        <button id="shareBoard" class="round" aria-label="Share">⇪</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="screen" hidden>
+    <header class="bar">
+      <button id="journeyClose" class="round" aria-label="Close">✕</button>
+      <h1>Christmas journey</h1>
+      <span class="stars" data-stars></span>
+    </header>
+    <div id="journeyScroll"></div>
+  </section>
+
+  <section id="world" class="screen" hidden>
+    <header class="bar">
+      <button id="worldClose" class="round" aria-label="Back to the map">←</button>
+      <h1 id="worldName"></h1>
+      <span class="stars" data-stars></span>
+    </header>
+    <div id="worldStage"></div>
+    <p id="panHint" hidden>Swipe the picture to look around</p>
+    <div id="worldPanel"></div>
+  </section>
+
+  <div id="scrim" hidden></div>
+  <div id="sheet" class="sheet" hidden></div>
+  <div id="card" class="card" hidden></div>
+  <div id="toast" role="status" hidden></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+</main>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="art.js"></script>
+<script src="music.js"></script>
+<script src="sky.js"></script>
+<script src="journey.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

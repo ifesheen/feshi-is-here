@@ -6,8 +6,8 @@ const site = window.PORTFOLIO_SITE;
 const localLink = route => site.basePath+route.replace(/^\//,'')+'?motion=off';
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link = p => localLink('/projects/'+encodeURIComponent(p.slug));
-const route = location.pathname.startsWith(site.basePath)
-  ? '/'+location.pathname.slice(site.basePath.length) : location.pathname;
+const route = (location.pathname.startsWith(site.basePath)
+  ? '/'+location.pathname.slice(site.basePath.length) : location.pathname).replace(/(.)\/+$/,'$1'); // GitHub Pages adds a closing slash
 const current = projects.find(p=>route==='/projects/'+p.slug);
 document.title = (current ? current.title+' — ' : route==='/profile' ? 'Profile — ' : route==='/full' ? 'Full index — ' : route==='/newsletter' ? 'Newsletter — ' : '')+site.name;
 let content;

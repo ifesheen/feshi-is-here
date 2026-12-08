@@ -254,3 +254,13 @@ html.orb-case-open .orb-viewer { visibility: hidden; }
 html.accessible .project-media figure { margin: 0 auto 28px; width: min(760px, calc(100% - 32px)); min-width: 0; }
 html.accessible .project-media figure img, html.accessible .project-media figure video { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 20px; }
 html.accessible .project-media figcaption { padding: 12px 4px 0; font-size: 13px; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+
+/* Try it / View case study on a Dust / Stretch project page (white card) */
+.work-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; pointer-events: auto; }
+.work-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid #0b0a0e; color: #0b0a0e; background: #fff; font-size: 14px; line-height: 1; text-decoration: none; }
+.work-actions a:first-child { background: #0b0a0e; color: #fff; }
+.work-actions a:hover, .work-actions a:focus-visible { border-color: #ff4fa8; outline: 2px solid #ff4fa8; outline-offset: 2px; }
+body:has(#loading-note) .work-actions { visibility: hidden; }
+.work-actions { animation: work-actions-in .4s ease .6s both; }
+@keyframes work-actions-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .work-actions { animation: none; } }

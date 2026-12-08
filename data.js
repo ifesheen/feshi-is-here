@@ -44,11 +44,11 @@ export const PROJECTS = [
   ],
   "links": [
    [
-    "Play the game",
-    "https://cloud-farm.ifesheen-zic6q.arvanedge.ir/"
+    "Try it",
+    "https://ifesheen.github.io/cloud-farm/"
    ],
    [
-    "Full case study",
+    "View case study",
     "https://ifesheen.github.io/cloud-farm/case-study/"
    ]
   ],
@@ -133,11 +133,11 @@ export const PROJECTS = [
   ],
   "links": [
    [
-    "Use the app",
+    "Try it",
     "https://ifesheen.github.io/pagard/"
    ],
    [
-    "Case study",
+    "View case study",
     "https://ifesheen.github.io/pagard/case-study/"
    ],
    [
@@ -214,12 +214,12 @@ export const PROJECTS = [
   ],
   "links": [
    [
-    "Try the prototype",
+    "Try it",
     "https://ifesheen.github.io/works/neshan-one-tap-sound/"
    ],
    [
-    "Case study (PDF)",
-    "https://github.com/ifesheen/works/blob/main/neshan-one-tap-sound/case-study/case-study-en.pdf"
+    "View case study",
+    "https://ifesheen.github.io/works/neshan-one-tap-sound/case-study/case-study-en.pdf"
    ]
   ],
   "videos": [
@@ -296,7 +296,16 @@ export const PROJECTS = [
     "Reviewed as an expert walkthrough with AI support. No user testing, A/B test or measured impact is claimed."
    ]
   ],
-  "links": [],
+  "links": [
+   [
+    "Try it",
+    "try/torob/"
+   ],
+   [
+    "View case study",
+    "case-study/torob/"
+   ]
+  ],
   "videos": [],
   "mockups": [
    {
@@ -396,16 +405,16 @@ export const PROJECTS = [
   ],
   "links": [
    [
-    "Open the app",
+    "Try it",
     "https://ifesheen.github.io/royaboard-app/"
+   ],
+   [
+    "View case study",
+    "https://ifesheen.github.io/royaboard/"
    ],
    [
     "Simple version",
     "https://ifesheen.github.io/royaboard-app/simple/"
-   ],
-   [
-    "Case study",
-    "https://ifesheen.github.io/royaboard/"
    ]
   ],
   "videos": [
@@ -482,7 +491,16 @@ export const PROJECTS = [
     "Personal challenges, short sessions, streaks and XP, group challenges and visual guidance."
    ]
   ],
-  "links": [],
+  "links": [
+   [
+    "Try it",
+    "try/fitop/"
+   ],
+   [
+    "View case study",
+    "case-study/fitop/"
+   ]
+  ],
   "videos": [
    {
     "src": "media/fitop/film.mp4",
@@ -620,7 +638,16 @@ export const PROJECTS = [
     "Step-by-step guidance in Persian, saved routes, share links and GPX export."
    ]
   ],
-  "links": [],
+  "links": [
+   [
+    "Try it",
+    "try/dooreto/"
+   ],
+   [
+    "View case study",
+    "case-study/dooreto/"
+   ]
+  ],
   "videos": [
    {
     "src": "media/dooreto/intro.mp4",

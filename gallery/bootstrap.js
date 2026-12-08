@@ -17,6 +17,31 @@ const loadJSON = async path => {
 ]);
 const site = window.PORTFOLIO_SITE;
 site.basePath = (location.pathname.match(/^(.*\/gallery\/)/) || [0, location.pathname.replace(/[^/]*$/, '')])[1]; // the gallery's own folder, under any address
+// "Try it" / "View case study" pages that live in the tunnel site are written relative to it (Feshi, 2026-12-08)
+const home = '../';
+window.PORTFOLIO_GO = (url) => new URL(url, new URL(home, document.baseURI)).href;
+// full addresses from the start; every project is featured (it has its own page), so `link` (the bundle's
+// unlabelled arrow pill) is dropped and the two named buttons below take its place
+for (const p of [...window.REFERENCE_DATA.projects, ...window.REFERENCE_DATA.featured]) {
+  for (const k of ['link', 'tryUrl', 'caseUrl']) if (p[k]) p[k] = window.PORTFOLIO_GO(p[k]);
+  if (p.featured) p.link = null;
+}
+// "Try it" / "View case study" under the text of a Dust / Stretch project page
+const projectActions = () => {
+  const slug = location.pathname.match(/\/projects\/([\w-]+)/)?.[1];
+  const project = window.REFERENCE_DATA.projects.find(p => p.slug === slug);
+  const title = project && [...document.querySelectorAll('#__nuxt h1')].find(h => h.textContent.trim() === project.title);
+  for (const old of document.querySelectorAll('.work-actions')) if (!title || old.dataset.slug !== slug || old.parentElement !== title.parentElement) old.remove();
+  if (!title || title.parentElement.querySelector(':scope > .work-actions')) return;
+  const links = [['Try it', project.tryUrl], ['View case study', project.caseUrl]].filter(([, url]) => url);
+  if (!links.length) return;
+  const row = document.createElement('div'); row.className = 'work-actions'; row.dataset.slug = slug;
+  for (const [text, url] of links) {
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; row.append(a);
+  }
+  title.nextElementSibling ? title.nextElementSibling.after(row) : title.after(row);
+};
+new MutationObserver(projectActions).observe(document.getElementById('__nuxt'), {childList:true, subtree:true});
 Object.assign(window.REFERENCE_DATA.site.seo, {
   siteName: site.name,
   titleSuffix: ' — '+site.name,

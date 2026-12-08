@@ -326,13 +326,13 @@ export function initSphereView({ projects, basePath }) {
     <div class="ov-inner">
       <div class="ov-stage"><button class="ov-nav ov-prev" type="button" aria-label="Previous">‹</button><figure class="ov-frame"></figure><button class="ov-nav ov-next" type="button" aria-label="Next">›</button></div>
       <div class="ov-info"><h2 class="orb-title"></h2><ul class="orb-tags"></ul><p class="orb-desc"></p>
-        <div class="ov-actions"><a class="orb-open" href="#">View case study <span aria-hidden="true">↗</span></a><a class="orb-open ov-live" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a></div></div>
+        <div class="ov-actions"><a class="orb-open orb-open-big ov-try" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a><a class="orb-open ov-case" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a></div></div>
       <h3 class="ov-count"></h3><div class="ov-all"></div>
     </div>`;
   panel.classList.add('orb-viewer'); panel.classList.remove('orb-focus');
   document.body.appendChild(panel);
   const $p = (s) => panel.querySelector(s);
-  const pTitle = $p('.orb-title'), pTags = $p('.orb-tags'), pDesc = $p('.orb-desc'), pFrame = $p('.ov-frame'), pAll = $p('.ov-all'), pOpen = $p('.orb-open'), pLive = $p('.ov-live');
+  const pTitle = $p('.orb-title'), pTags = $p('.orb-tags'), pDesc = $p('.orb-desc'), pFrame = $p('.ov-frame'), pAll = $p('.ov-all'), pTry = $p('.ov-try'), pCase = $p('.ov-case');
   const escHtml = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   // ---- interaction
@@ -422,8 +422,7 @@ export function initSphereView({ projects, basePath }) {
     const lab = items.some((x) => x.title);
     $p('.ov-count').textContent = lab ? `All of Visual Lab · ${items.length}` : `More from ${pr.title} · ${items.length}`;
     pAll.innerHTML = items.map((x, i) => `<button type="button" data-k="${i}" aria-label="${escHtml(x.title || x.alt || pr.title)}"><img src="${escHtml(x.src.replace(/\.jpg$/, '.tile.jpg'))}" alt="" loading="lazy" decoding="async">${x.video ? '<i aria-hidden="true">▶</i>' : ''}</button>`).join('');
-    pOpen.hidden = lab; pLive.hidden = !pr.link; if (pr.link) pLive.href = pr.link;
-    pOpen.href = `${basePath.replace(/\/$/, '')}/projects/${pr.slug}`;
+    for (const [a, url] of [[pTry, pr.tryUrl], [pCase, pr.caseUrl]]) { a.hidden = !url; if (url) a.href = window.PORTFOLIO_GO(url); }
     panel.scrollTop = 0;
     const k = items.findIndex((x) => (x.thumb || x.src) === src || x.src === src);
     show(Math.max(0, k), from);
@@ -460,7 +459,7 @@ export function initSphereView({ projects, basePath }) {
   let touch = null; // phones: swipe the picture sideways
   pFrame.addEventListener('touchstart', (e) => { touch = e.touches[0].clientX; }, { passive: true });
   pFrame.addEventListener('touchend', (e) => { if (touch == null) return; const dx = e.changedTouches[0].clientX - touch; touch = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); }, { passive: true });
-  pOpen.addEventListener('click', (e) => { e.preventDefault(); if (!focus) return; hush(); openCase(focus.m.userData.proj); });
+  [pTry, pCase].forEach((a) => a.addEventListener('click', () => hush())); // the film stops when the new tab opens
 
   // ---- full case study (our own dark page; the bundle's original white page stays reachable as a small link)
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -480,13 +479,14 @@ export function initSphereView({ projects, basePath }) {
     caseEl.setAttribute('aria-label', pr.title);
     caseEl.innerHTML = `<div class="case-inner">
       <button class="orb-close case-close" type="button">Close <span aria-hidden="true">×</span></button>
-      <p class="case-kicker">Case study · ${String(caseIdx + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}</p>
+      <p class="case-kicker">Project · ${String(caseIdx + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}</p>
       <h2 class="case-title">${esc(pr.title)}</h2>
       <ul class="orb-tags case-tags">${tags.map((t, k) => `<li${k ? '' : ' class="is-key"'}>${esc(t)}</li>`).join('')}${+pr.awards > 0 ? `<li>${esc(pr.awards)} award${+pr.awards > 1 ? 's' : ''}</li>` : ''}</ul>
       <div class="case-media">${media}</div>
       <p class="case-desc">${esc((pr.description || '').replace(/\s+/g, ' ').trim())}</p>
       <div class="case-actions">
-        ${pr.link ? `<a class="orb-open orb-open-big" href="${esc(pr.link)}" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a>` : ''}
+        ${pr.tryUrl ? `<a class="orb-open orb-open-big" href="${esc(window.PORTFOLIO_GO(pr.tryUrl))}" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a>` : ''}
+        ${pr.caseUrl ? `<a class="orb-open" href="${esc(window.PORTFOLIO_GO(pr.caseUrl))}" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a>` : ''}
         <a class="orb-open case-classic" href="${basePath.replace(/\/$/, '')}/projects/${esc(pr.slug)}">Original layout</a>
       </div>
       <div class="case-gallery">${imgs.map((im) => `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || pr.title)}" loading="lazy" decoding="async"${im.width ? ` width="${esc(im.width)}" height="${esc(im.height)}"` : ''}></figure>`).join('')}</div>

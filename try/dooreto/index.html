@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>دورتو | اطراف تو</title>
+  <meta name="description" content="بر اساس حال‌وهوا، تعداد نفرات و علایقت، مسیر پیاده‌روی و قدم‌زنی دور و بر خودت در تهران رو پیدا کن.">
+  <meta name="theme-color" content="#f3f3f1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preload" href="assets/fonts/Vazirmatn-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Vazirmatn-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="map" dir="ltr" aria-label="نقشه"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand glass"><img src="assets/brand/logo-wordmark.svg" alt="دورتو" height="22"></div>
+    <div class="topbar-end">
+      <span class="chip-static glass" id="weather" hidden></span>
+      <button class="round-btn glass" id="btn-locate" aria-label="موقعیت من" title="موقعیت من"></button>
+    </div>
+  </header>
+  <div class="legend" id="legend" role="group" aria-label="دسته‌بندی مکان‌ها روی نقشه"></div>
+
+  <section class="panel" id="panel" aria-label="پنل برنامه‌ریزی">
+    <button class="panel-handle" id="handle" aria-label="تغییر اندازه‌ی پنل"><span></span></button>
+    <div class="panel-body" id="content"></div>
+    <nav class="tabbar" id="tabbar" aria-label="بخش‌های برنامه"></nav>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script src="assets/vendor/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <noscript><p style="padding:24px">برای استفاده از دورتو باید جاوااسکریپت فعال باشد.</p></noscript>
+</body>
+</html>

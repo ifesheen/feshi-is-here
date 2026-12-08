@@ -670,9 +670,9 @@ export const PROJECTS = [
   "title": "Magical Keyboard",
   "kind": "Interactive 3D web toy",
   "year": "2026",
-  "role": "Creative direction · interaction design",
+  "role": "AI Designer · Vibe coding",
   "hue": 0.4,
-  "summary": "A tiny keyboard you can play. Nine keys, four seasons, a miniature world inside the space key and a new song every time you press play.",
+  "summary": "A magical keyboard that changes the season, and your mood, for a few seconds, and lets you make something new. Vibe coded and designed by an AI designer.",
   "steps": [],
   "links": [
    [

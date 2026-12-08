@@ -676,8 +676,8 @@ export const PROJECTS = [
   "steps": [],
   "links": [
    [
-    "View the code",
-    "https://github.com/ifesheen/magical-keyboard"
+    "Try it",
+    "https://ifesheen.github.io/magical-keyboard/"
    ]
   ],
   "videos": [
@@ -689,7 +689,7 @@ export const PROJECTS = [
    }
   ],
   "hero": {
-   "src": "media/magical-keyboard/loop.mp4",
+   "src": "media/magical-keyboard/hero.mp4",
    "poster": "media/magical-keyboard/art.jpg",
    "label": "Seasons"
   },

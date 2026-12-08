@@ -666,6 +666,88 @@ export const PROJECTS = [
   "loop": "media/dooreto/loop.mp4"
  },
  {
+  "slug": "magical-keyboard",
+  "title": "Magical Keyboard",
+  "kind": "Interactive 3D web toy",
+  "year": "2026",
+  "role": "Creative direction · interaction design",
+  "hue": 0.4,
+  "summary": "A tiny keyboard you can play. Nine keys, four seasons, a miniature world inside the space key and a new song every time you press play.",
+  "steps": [
+   [
+    "The idea",
+    "It started from a reference video of a playable keyboard and grew into a place of its own: no goal and no instructions, just the joy of pressing a key to see what happens."
+   ],
+   [
+    "One key, one surprise",
+    "Each key has a single job and the whole scene answers it: keyboard, sky, colours and sound. Winter and snow bring a full Christmas mood."
+   ],
+   [
+    "What changed along the way",
+    "A fur keyboard was tried and dropped, the background was blurred and simplified, the miniature worlds were rebuilt and every tune is now composed on the spot."
+   ],
+   [
+    "Built for any screen",
+    "three.js in the browser, objects made in code and sound synthesised live. Works with mouse, touch and number keys. Code written with Claude Code."
+   ]
+  ],
+  "links": [
+   [
+    "View the code",
+    "https://github.com/ifesheen/magical-keyboard"
+   ]
+  ],
+  "videos": [
+   {
+    "src": "media/magical-keyboard/film.mp4",
+    "poster": "media/magical-keyboard/film.poster.jpg",
+    "label": "Motion · with sound",
+    "wide": true
+   }
+  ],
+  "hero": {
+   "src": "media/magical-keyboard/loop.mp4",
+   "poster": "media/magical-keyboard/art.jpg",
+   "label": "Seasons"
+  },
+  "mockups": [
+   {
+    "src": "media/magical-keyboard/cover.jpg",
+    "alt": "Magical Keyboard mockup, overview"
+   },
+   {
+    "src": "media/magical-keyboard/mock-B.jpg",
+    "alt": "Magical Keyboard mockup, screens"
+   },
+   {
+    "src": "media/magical-keyboard/mock-C.jpg",
+    "alt": "Magical Keyboard mockup, details"
+   }
+  ],
+  "media": [
+   {
+    "src": "media/magical-keyboard/0.jpg",
+    "alt": "Winter"
+   },
+   {
+    "src": "media/magical-keyboard/1.jpg",
+    "alt": "Spring"
+   },
+   {
+    "src": "media/magical-keyboard/2.jpg",
+    "alt": "Summer"
+   },
+   {
+    "src": "media/magical-keyboard/3.jpg",
+    "alt": "Autumn"
+   }
+  ],
+  "cover": "media/magical-keyboard/cover.jpg",
+  "art": "media/magical-keyboard/art.jpg",
+  "card": "media/magical-keyboard/card.jpg",
+  "loop": "media/magical-keyboard/loop.mp4"
+ },
+ {
   "slug": "visual-lab",
   "title": "Visual Lab",
   "kind": "Images and motion",

@@ -889,3 +889,6 @@ body.is-calm .site-foot { background: linear-gradient(transparent, rgba(5, 4, 6,
   .label-txt b, .label-txt small { overflow: hidden; text-overflow: ellipsis; }
   .label-txt small { letter-spacing: .08em; }
 }
+
+/* "Keyboard" is a long word for the smallest phones (2026-12-08) */
+@media (max-width: 360px) { .cs-title { font-size: 40px; } }

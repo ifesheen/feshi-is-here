@@ -673,24 +673,7 @@ export const PROJECTS = [
   "role": "Creative direction · interaction design",
   "hue": 0.4,
   "summary": "A tiny keyboard you can play. Nine keys, four seasons, a miniature world inside the space key and a new song every time you press play.",
-  "steps": [
-   [
-    "The idea",
-    "It started from a reference video of a playable keyboard and grew into a place of its own: no goal and no instructions, just the joy of pressing a key to see what happens."
-   ],
-   [
-    "One key, one surprise",
-    "Each key has a single job and the whole scene answers it: keyboard, sky, colours and sound. Winter and snow bring a full Christmas mood."
-   ],
-   [
-    "What changed along the way",
-    "A fur keyboard was tried and dropped, the background was blurred and simplified, the miniature worlds were rebuilt and every tune is now composed on the spot."
-   ],
-   [
-    "Built for any screen",
-    "three.js in the browser, objects made in code and sound synthesised live. Works with mouse, touch and number keys. Code written with Claude Code."
-   ]
-  ],
+  "steps": [],
   "links": [
    [
     "View the code",

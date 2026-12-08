@@ -28,6 +28,7 @@ for (const p of [...window.REFERENCE_DATA.projects, ...window.REFERENCE_DATA.fea
 }
 // "Try it" / "View case study" under the text of a Dust / Stretch project page
 const projectActions = () => {
+  if (document.documentElement.dataset.galleryMotion === 'calm') return; // Calm prints its own two links
   const slug = location.pathname.match(/\/projects\/([\w-]+)/)?.[1];
   const project = window.REFERENCE_DATA.projects.find(p => p.slug === slug);
   const title = project && [...document.querySelectorAll('#__nuxt h1')].find(h => h.textContent.trim() === project.title);

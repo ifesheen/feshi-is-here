@@ -764,7 +764,7 @@ export const PROJECTS = [
   "year": "2026",
   "role": "Art direction",
   "hue": 0.9,
-  "summary": "Pictures and short motion pieces I created and directed: characters, posters, product studies, still lifes and code art.",
+  "summary": "I can turn your ideas, thoughts and needs into pictures. Tell me what is in your head and I will make it visible, as a still image or in motion: characters, posters, products, still lifes and code art.",
   "steps": [],
   "links": [],
   "videos": [
@@ -773,6 +773,16 @@ export const PROJECTS = [
     "poster": "media/visual/intro.poster.jpg",
     "label": "Visual Lab intro · with sound",
     "wide": true
+   },
+   {
+    "src": "media/visual/sun.mp4",
+    "poster": "media/visual/sun.poster.jpg",
+    "label": "Good Morning, Little Sun · with sound"
+   },
+   {
+    "src": "media/visual/moon.mp4",
+    "poster": "media/visual/moon.poster.jpg",
+    "label": "Sleepy Christmas Moon · with sound"
    },
    {
     "src": "media/visual/mushroom-world.mp4",
@@ -806,6 +816,14 @@ export const PROJECTS = [
    "label": "Feshi in Mushroom World"
   },
   "media": [
+   {
+    "src": "media/visual/sun.jpg",
+    "alt": "Good Morning, Little Sun"
+   },
+   {
+    "src": "media/visual/moon.jpg",
+    "alt": "Sleepy Christmas Moon"
+   },
    {
     "src": "media/visual/mushroom-world.jpg",
     "alt": "Feshi in Mushroom World"

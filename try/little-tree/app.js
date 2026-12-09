@@ -332,7 +332,7 @@ function renderDecor() {
   const scroll = $('#picker').scrollLeft;
   $('#picker').innerHTML = Object.entries(SETS[tab]).map(([k, v]) => {
     const on = draft[tab] === k;
-    const shut = v.place && !state.game.done[v.place] && !state.game.all;
+    const shut = v.place && !state.game.done[v.place];
     return `<button data-k="${k}" class="${on ? 'on' : ''} ${shut ? 'shut' : ''}" aria-label="${v.name || k}${shut ? ', locked' : ''}">${thumb(k, v)}${cap(tab === 'ornaments' ? k : v.name)}</button>`;
   }).join('');
   $('#picker').scrollLeft = scroll;
@@ -718,8 +718,7 @@ addEventListener('resize', () => !$('#visionView').hidden && !$('#board').hidden
 $('#openMenu').onclick = () => {
   openSheet(`<p class="label-row">Font</p>
     <div class="chips words" id="fontSets">${Object.entries(FONT_SETS).map(([k, f]) => `<button data-f="${k}" class="${k === state.font ? 'on' : ''}" style="font-family:${esc(f.display)};font-weight:${f.weight}">${f.name}</button>`).join('')}</div>
-    <div class="menu"><button id="mImg">Save a picture of my tree</button><button id="mMusic">${Music.playing ? 'Turn music off' : 'Turn music on'}</button><button id="mSnow">${localStorage.snow === 'off' ? 'Turn snow on' : 'Turn snow off'}</button><button id="mAll">${state.game.all ? 'Lock the places again' : 'Open all places (preview)'}</button><button id="mReset">Start over…</button></div>`);
-  $('#mAll').onclick = () => { state.game.all = !state.game.all; save(); closeOverlays(); toast(state.game.all ? 'Every place is open' : 'Places open with stars again'); };
+    <div class="menu"><button id="mImg">Save a picture of my tree</button><button id="mMusic">${Music.playing ? 'Turn music off' : 'Turn music on'}</button><button id="mSnow">${localStorage.snow === 'off' ? 'Turn snow on' : 'Turn snow off'}</button><button id="mReset">Start over…</button></div>`);
   $$('#fontSets button').forEach(b => b.onclick = () => {
     state.font = b.dataset.f; save(); applyFont();
     $$('#fontSets button').forEach(o => o.classList.toggle('on', o === b));

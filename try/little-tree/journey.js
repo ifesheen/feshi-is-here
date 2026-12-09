@@ -66,7 +66,7 @@ const Game = (() => {
     return state.game;
   }
   const titleFor = n => TITLES.filter(([at]) => n >= at).at(-1)[1];
-  const isOpen = i => state.game.all || state.game.stars >= i * COST;
+  const isOpen = i => state.game.stars >= i * COST;
 
   function add(n) {
     const before = titleFor(state.game.stars);

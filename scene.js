@@ -2,7 +2,7 @@ import * as THREE from './vendor/three.module.js';
 
 // tunnel length: long enough that all ten works are behind the camera before Capabilities (progress .74),
 // otherwise the last card sits under that list (Feshi, 2026-12-08). Add length when a work is added.
-const L = 186;
+const L = 202;
 const R = 6;             // tunnel radius
 const CAM_START = 8;
 const CAM_END = -L + 14;

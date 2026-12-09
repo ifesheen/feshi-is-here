@@ -844,6 +844,72 @@ export const PROJECTS = [
   "loop": "media/little-tree/loop.mp4"
  },
  {
+  "slug": "advent-house",
+  "title": "Advent House",
+  "kind": "Interactive advent calendar",
+  "year": "2026",
+  "role": "Design · Vibe coding",
+  "hue": 0.92,
+  "summary": "A pink and black advent house floating on clouds. Open a door for each day from 12 to 24 December and find a photo card, a sweet box, a flower house, a pancake to cook and fireworks.",
+  "steps": [],
+  "links": [
+   [
+    "Try it",
+    "https://ifesheen.github.io/advent-house/"
+   ]
+  ],
+  "videos": [],
+  "hero": {
+   "src": "media/advent-house/hero.mp4",
+   "poster": "media/advent-house/art.jpg",
+   "label": "The street"
+  },
+  "mockups": [
+   {
+    "src": "media/advent-house/cover.jpg",
+    "alt": "Advent House mockup, overview"
+   },
+   {
+    "src": "media/advent-house/mock-B.jpg",
+    "alt": "Advent House mockup, screens"
+   },
+   {
+    "src": "media/advent-house/mock-C.jpg",
+    "alt": "Advent House mockup, details"
+   }
+  ],
+  "media": [
+   {
+    "src": "media/advent-house/0.jpg",
+    "alt": "The house"
+   },
+   {
+    "src": "media/advent-house/1.jpg",
+    "alt": "A photo card"
+   },
+   {
+    "src": "media/advent-house/2.jpg",
+    "alt": "The sweet box"
+   },
+   {
+    "src": "media/advent-house/3.jpg",
+    "alt": "The flower house"
+   },
+   {
+    "src": "media/advent-house/4.jpg",
+    "alt": "The pancake"
+   },
+   {
+    "src": "media/advent-house/5.jpg",
+    "alt": "Fireworks night"
+   }
+  ],
+  "cover": "media/advent-house/cover.jpg",
+  "art": "media/advent-house/art.jpg",
+  "card": "media/advent-house/card.jpg",
+  "loop": "media/advent-house/loop.mp4"
+ },
+ {
   "slug": "visual-lab",
   "title": "Visual Lab",
   "kind": "Images and motion",

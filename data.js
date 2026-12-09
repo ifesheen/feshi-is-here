@@ -932,6 +932,11 @@ export const PROJECTS = [
     "label": "Good Morning, Little Sun · with sound"
    },
    {
+    "src": "media/visual/dlight.mp4",
+    "poster": "media/visual/dlight.poster.jpg",
+    "label": "D'Light Brochure Motion"
+   },
+   {
     "src": "media/visual/moon.mp4",
     "poster": "media/visual/moon.poster.jpg",
     "label": "Sleepy Christmas Moon · with sound"
@@ -971,6 +976,10 @@ export const PROJECTS = [
    {
     "src": "media/visual/sun.jpg",
     "alt": "Good Morning, Little Sun"
+   },
+   {
+    "src": "media/visual/dlight.jpg",
+    "alt": "D'Light Brochure Motion"
    },
    {
     "src": "media/visual/moon.jpg",

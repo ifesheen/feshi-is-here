@@ -135,10 +135,7 @@ html.orb-focused body::before, html.orb-focused body::after { opacity: 0; }
 .case-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .case-actions .orb-open { position: static; }
 .case-classic { opacity: .75; }
-.case-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 60px; }
-.case-gallery figure { margin: 0; border-radius: 20px; overflow: hidden; background: #0c0b0e; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
-.case-gallery figure:first-child { grid-column: 1 / -1; }
-.case-gallery img { display: block; width: 100%; height: auto; }
+.case-gallery { margin-top: 48px; }
 .case-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 80px; padding-top: 30px; border-top: 1px solid rgba(230, 214, 226, .16); }
 .case-step { display: grid; gap: 8px; padding: 26px; border-radius: 22px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(22, 20, 26, .6); color: #f6f4f6; text-align: left;
   font: 600 clamp(18px, 2.4vw, 30px)/1.1 'Unbounded', system-ui, sans-serif; letter-spacing: -.02em; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
@@ -146,7 +143,7 @@ html.orb-focused body::before, html.orb-focused body::after { opacity: 0; }
 .case-step small { color: #ff4fa8; font-size: 10px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; }
 .case-step:hover, .case-step:focus-visible { border-color: rgba(255, 79, 168, .6); box-shadow: 0 0 30px rgba(255, 79, 168, .25); }
 html.orb-case-open .orb-focus, html.orb-case-open .orb-head { visibility: hidden; }
-@media (max-width: 700px) { .case-gallery, .case-nav { grid-template-columns: 1fr; } .case-step:last-child { text-align: left; } }
+@media (max-width: 700px) { .case-nav { grid-template-columns: 1fr; } .case-step:last-child { text-align: left; } }
 
 /* ---- Calm view in the site's look (calm-skin.js): dark, Unbounded, pink/silver, glass cards — still no motion/WebGL ---- */
 html.accessible.calm-skin, html.accessible.calm-skin body { background: #050406; color: #f6f4f6; font-family: 'Unbounded', system-ui, sans-serif; }
@@ -252,9 +249,17 @@ html.orb-ready.orb-active #loading-note { opacity: 0 !important; pointer-events:
 html.orb-case-open .orb-viewer { visibility: hidden; }
 .orb-viewer > .orb-close { left: auto; right: 16px; width: auto; translate: none; transform: none; justify-content: center; }
 /* Calm: a Visual Lab piece and its name stay inside the screen */
-html.accessible .project-media figure { margin: 0 auto 28px; width: min(760px, calc(100% - 32px)); min-width: 0; }
-html.accessible .project-media figure img, html.accessible .project-media figure video { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 20px; }
-html.accessible .project-media figcaption { padding: 12px 4px 0; font-size: 13px; line-height: 1.7; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+/* Equal media cards in the gallery's project pages, matching the main site. */
+.case-gallery, html.accessible .project-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: none; }
+.case-gallery figure, html.accessible .project-media figure { display: grid; grid-template-rows: auto 36px; gap: 10px; align-content: start; width: 100%; min-width: 0; margin: 0; padding: 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 24px; background: linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+.gallery-image-button, html.accessible .project-media figure > video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; min-width: 0; min-height: 0; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #08070a; object-fit: contain; cursor: zoom-in; }
+html.accessible .project-media figure > video { cursor: auto; }
+.gallery-image-button img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; margin: 0; border: 0; border-radius: 0; object-fit: contain; }
+.gallery-image-button > span { position: absolute; right: 8px; bottom: 8px; padding: 6px 9px; border-radius: 8px; background: rgba(5,4,6,.86); color: #f6f4f6; font: 400 10px/1.5 'JetBrains Mono',monospace; }
+.gallery-image-button:focus-visible { outline: 2px solid #ff4fa8; outline-offset: 3px; }
+.case-gallery figcaption, html.accessible .project-media figcaption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; margin: 0; padding: 0 2px; font-size: 11px; line-height: 1.5; color: rgba(246,244,246,.7); text-align: left; }
+@media (max-width: 1024px) { .case-gallery, html.accessible .project-media { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 640px) { .case-gallery, html.accessible .project-media { grid-template-columns: minmax(0,1fr); } }
 
 /* Try it / View case study on a Dust / Stretch project page (white card) */
 .work-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; pointer-events: auto; }

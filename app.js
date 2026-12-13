@@ -2,7 +2,7 @@ import { SITE, PROJECTS, SERVICES } from './data.js';
 import load from './preload.js';
 import { drawProjectArt } from './art.js';
 import { Sound } from './audio.js';
-import { caseHTML, bindCase } from './case.js?v=20261213-compact-cards-2';
+import { caseHTML, bindCase } from './case.js?v=20261213-media-grid-3';
 import { cardMotion } from './card-motion.js';
 
 const $ = (s, r = document) => r.querySelector(s);

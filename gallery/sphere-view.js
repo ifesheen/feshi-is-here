@@ -1,3 +1,4 @@
+import { bindImageViewer } from './vendor/image-viewer.js?v=20261213-media-grid-3';
 // "Orb" view for the Works gallery — modelled on the allanleone.com case-study sphere.
 // • A REGULAR grid: every card is a curved patch of the sphere (equal longitude/latitude spans, aligned rows and
 //   columns), so rows near the top/bottom read slightly narrower, exactly like a real globe of screens.
@@ -491,7 +492,7 @@ export function initSphereView({ projects, basePath }) {
         ${pr.caseUrl ? `<a class="orb-open" href="${esc(window.PORTFOLIO_GO(pr.caseUrl))}" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a>` : ''}
         <a class="orb-open case-classic" href="${basePath.replace(/\/$/, '')}/projects/${esc(pr.slug)}">Original layout</a>
       </div>
-      <div class="case-gallery">${imgs.map((im) => `<figure><img src="${esc(im.src)}" alt="${esc(im.alt || pr.title)}" loading="lazy" decoding="async"${im.width ? ` width="${esc(im.width)}" height="${esc(im.height)}"` : ''}></figure>`).join('')}</div>
+      <div class="case-gallery">${imgs.map((im) => `<figure><button type="button" class="gallery-image-button" data-full-image="${esc(im.src)}" data-image-caption="${esc(im.alt || pr.title)}" aria-label="View ${esc(im.alt || pr.title)} full size"><img src="${esc(im.src)}" alt="${esc(im.alt || pr.title)}" loading="lazy" decoding="async"><span>View full size ↗</span></button><figcaption>${esc(im.alt || pr.title)}</figcaption></figure>`).join('')}</div>
       <nav class="case-nav" aria-label="More projects">
         <button type="button" class="case-step" data-step="-1"><small>Previous</small>${esc(prev.title)}</button>
         <button type="button" class="case-step" data-step="1"><small>Next</small>${esc(next.title)}</button>
@@ -499,6 +500,7 @@ export function initSphereView({ projects, basePath }) {
     </div>`;
     caseEl.hidden = false; caseEl.scrollTop = 0; sfx.caseOpen();
     requestAnimationFrame(() => caseEl.classList.add('is-in'));
+    bindImageViewer(caseEl, caseEl);
     document.documentElement.classList.add('orb-case-open');
     caseEl.querySelector('.case-close').addEventListener('click', closeCase);
     caseEl.querySelectorAll('.case-step').forEach((b) => b.addEventListener('click', () => openCase(caseIdx + +b.dataset.step)));

@@ -79,7 +79,7 @@ if (false) { // works gallery: no intro or story here (the Sparkle Tunnel has it
   }
 }
 if (!motion.accessible) {
-  const { initSphereView } = await import('./sphere-view.js');
+  const { initSphereView } = await import('./sphere-view.js?v=20261213-media-grid-3');
   initSphereView({ projects: window.REFERENCE_DATA.projects, basePath: site.basePath });
   // a way back into the tunnel
   const back = document.createElement('a'); back.className = 'works-back'; back.href = '../'; // local two ports, or one public address
@@ -87,7 +87,7 @@ if (!motion.accessible) {
   document.body.appendChild(back);
 }
 if (motion.accessible) {
-  await import('./accessible.js');
+  await import('./accessible.js?v=20261213-media-grid-3');
   await import('./calm-skin.js'); // the Calm view keeps the site's look (header, font, colours)
 } else {
   window.__NUXT__ = {config: {
@@ -97,7 +97,7 @@ if (motion.accessible) {
   try { await import('./_nuxt/DZyj3ghP.js'); }
   catch (error) {
     console.error('WebGL view unavailable; showing the accessible portfolio.',error);
-    await import('./accessible.js');
+    await import('./accessible.js?v=20261213-media-grid-3');
   }
 }
 reduced.addEventListener('change',()=>location.reload());

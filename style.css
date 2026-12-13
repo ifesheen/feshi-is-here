@@ -814,28 +814,25 @@ body:has(.page.is-case:not([hidden])) .site-foot { opacity: 0; pointer-events: n
 .cs-link.is-fun { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 64px; padding: 20px 32px; font-size: 16px; line-height: 1.5; text-align: center; }
 .cs-link:hover { background: #fff; color: #12040b; }
 .cs-h { font-size: clamp(22px, 3vw, 40px); margin: 40px 0 28px; }
-.cs-films { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-bottom: 60px; }
-.cs-film { margin: 0; flex: 1 1 260px; display: grid; justify-items: center; align-content: start; gap: 10px; }
-.cs-film video { max-width: 100%; max-height: 72vh; border-radius: 22px; background: #000; border: 1px solid var(--line); }
-.cs-film figcaption, .cs-grid figcaption { color: var(--dim); }
-.cs-grid { columns: 3 300px; column-gap: 20px; margin-bottom: 60px; }
-.cs-grid figure { break-inside: avoid; margin: 0 0 20px; }
-.cs-grid img, .cs-slides img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
-.cs-grid figcaption { padding: 10px 4px 0; }
-.cs-slides { display: grid; gap: 20px; } .cs-slides figure { margin: 0; }
-.cs-mocks { margin-bottom: 60px; }
-.cs-film.is-wide { flex-basis: 100%; }
-.cs-film.is-wide video { width: 100%; height: auto; }
+/* One media-card system for films, mockups, screens and case-study previews. */
+.cs-media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 48px; }
+.cs-media-card { display: grid; grid-template-rows: auto 36px; align-content: start; gap: 10px; min-width: 0; width: 100%; margin: 0; padding: 10px; border-radius: 24px; border: 1px solid rgba(255,255,255,.18);
+  background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 24px 60px -24px rgba(0,0,0,.8);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+.cs-media-card > video, .cs-image-button { display: block; position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3; min-width: 0; min-height: 0; max-height: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #08070a; object-fit: contain; }
+.cs-image-button { cursor: zoom-in; color: var(--ink); }
+.cs-image-button img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+.cs-media-card figcaption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; margin: 0; padding: 0 2px; color: var(--dim); font-size: 11px; line-height: 1.5; }
+.cs-image-hint { position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 9px; border-radius: 8px; background: rgba(5,4,6,.86); color: #f6f4f6; font: 400 10px/1.5 var(--mono); }
+.cs-image-hint svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cs-image-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 1024px) { .cs-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cs-media-grid { grid-template-columns: minmax(0, 1fr); } }
 /* nine capabilities have to fit one screen */
 .services li { padding: clamp(9px, 1.7vh, 18px) 0; font-size: clamp(16px, min(2.2vw, 3.6vh), 32px); }
 @media (max-width: 760px) { .services li { padding: min(1.1vh, 10px) 0; font-size: clamp(14px, 2.3vh, 19px); } .services { margin-bottom: 16px; } }
 
 /* glass and rounded corners across the sections (Feshi, 2026-12-05) */
-.cs-grid figure, .cs-slides figure, .cs-film { padding: 10px; border-radius: 28px; border: 1px solid rgba(255, 255, 255, .18);
-  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 24px 60px -24px rgba(0, 0, 0, .8);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
-.cs-grid img, .cs-slides img, .cs-film video { border-radius: 20px; border: 0; }
-.cs-film figcaption { padding-bottom: 4px; }
 .cs-summary, .cs-step, .services li, .cs-next { border: 1px solid rgba(255, 255, 255, .16); border-radius: 28px;
   background: linear-gradient(160deg, rgba(255, 255, 255, .11), rgba(255, 255, 255, .03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
   -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); }
@@ -844,17 +841,7 @@ body:has(.page.is-case:not([hidden])) .site-foot { opacity: 0; pointer-events: n
 .services { column-gap: 14px; row-gap: 10px; }
 .services li { padding-left: 18px; padding-right: 14px; border-radius: 18px; }
 @media (max-width: 760px) { .services { row-gap: 6px; } .services li { padding-left: 12px; border-radius: 14px; } }
-.cs-films { align-items: flex-start; }
-
-/* Visual Lab: equal presentation frames, with the original artwork kept fully visible. */
-.cs-visual .cs-films, .cs-visual .cs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; columns: auto; }
-.cs-visual .cs-film:not(.is-wide), .cs-visual .cs-grid figure { display: grid; grid-template-rows: minmax(0, 1fr) 3.2em; gap: 10px; aspect-ratio: 3 / 4; width: 100%; min-width: 0; margin: 0; }
-.cs-visual .cs-film:not(.is-wide) video, .cs-visual .cs-grid img { display: block; width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: contain; background: #08070a; }
-.cs-visual figcaption { width: 100%; margin: 0; padding: 0 2px; line-height: 1.5; }
-.cs-visual .cs-film.is-wide { grid-column: 1 / -1; width: 100%; }
-@media (max-width: 1000px) { .cs-visual .cs-films, .cs-visual .cs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .cs-visual .cs-films, .cs-visual .cs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
-@media (max-width: 520px) { .cs-visual .cs-films, .cs-visual .cs-grid { grid-template-columns: minmax(0, 1fr); } .cs-link.is-fun { width: 100%; padding-inline: 20px; } }
+@media (max-width: 520px) { .cs-link.is-fun { width: 100%; padding-inline: 20px; } }
 
 /* Motion off (calm view): the same rounded glass as the rest (Feshi, 2026-12-05) */
 .calm-grid a, body.is-calm #calm .about-text { border: 1px solid rgba(255, 255, 255, .18); border-radius: 28px;

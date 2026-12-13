@@ -303,7 +303,7 @@ export const PROJECTS = [
    ],
    [
     "View case study",
-    "case-study/torob/"
+    "https://www.behance.net/gallery/256725997/Torob-collections"
    ]
   ],
   "videos": [],
@@ -322,60 +322,6 @@ export const PROJECTS = [
    }
   ],
   "media": [],
-  "slides": [
-   {
-    "src": "media/torob/case-01.jpg",
-    "alt": "Torob Collections case study, page 1"
-   },
-   {
-    "src": "media/torob/case-02.jpg",
-    "alt": "Torob Collections case study, page 2"
-   },
-   {
-    "src": "media/torob/case-03.jpg",
-    "alt": "Torob Collections case study, page 3"
-   },
-   {
-    "src": "media/torob/case-04.jpg",
-    "alt": "Torob Collections case study, page 4"
-   },
-   {
-    "src": "media/torob/case-05.jpg",
-    "alt": "Torob Collections case study, page 5"
-   },
-   {
-    "src": "media/torob/case-06.jpg",
-    "alt": "Torob Collections case study, page 6"
-   },
-   {
-    "src": "media/torob/case-07.jpg",
-    "alt": "Torob Collections case study, page 7"
-   },
-   {
-    "src": "media/torob/case-08.jpg",
-    "alt": "Torob Collections case study, page 8"
-   },
-   {
-    "src": "media/torob/case-09.jpg",
-    "alt": "Torob Collections case study, page 9"
-   },
-   {
-    "src": "media/torob/case-10.jpg",
-    "alt": "Torob Collections case study, page 10"
-   },
-   {
-    "src": "media/torob/case-11.jpg",
-    "alt": "Torob Collections case study, page 11"
-   },
-   {
-    "src": "media/torob/case-12.jpg",
-    "alt": "Torob Collections case study, page 12"
-   },
-   {
-    "src": "media/torob/case-13.jpg",
-    "alt": "Torob Collections case study, page 13"
-   }
-  ],
   "cover": "media/torob/cover.jpg",
   "art": "media/torob/art.jpg",
   "card": "media/torob/card.jpg",
@@ -498,7 +444,7 @@ export const PROJECTS = [
    ],
    [
     "View case study",
-    "case-study/fitop/"
+    "https://www.behance.net/gallery/257262257/Fitop-Casestudy"
    ]
   ],
   "videos": [
@@ -703,7 +649,7 @@ export const PROJECTS = [
   "steps": [],
   "links": [
    [
-    "Try it",
+    "Let's try something fun",
     "https://ifesheen.github.io/magical-keyboard/"
    ]
   ],
@@ -1020,10 +966,6 @@ export const PROJECTS = [
    {
     "src": "media/visual/ascii-snowman.jpg",
     "alt": "ASCII Snowman"
-   },
-   {
-    "src": "media/visual/mug.jpg",
-    "alt": "Tea Mug Set"
    },
    {
     "src": "media/visual/gifts.jpg",

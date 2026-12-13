@@ -34,11 +34,11 @@ const projectActions = () => {
   const title = project && [...document.querySelectorAll('#__nuxt h1')].find(h => h.textContent.trim() === project.title);
   for (const old of document.querySelectorAll('.work-actions')) if (!title || old.dataset.slug !== slug || old.parentElement !== title.parentElement) old.remove();
   if (!title || title.parentElement.querySelector(':scope > .work-actions')) return;
-  const links = [['Try it', project.tryUrl], ['View case study', project.caseUrl]].filter(([, url]) => url);
+  const links = [[project.tryLabel || 'Try it', project.tryUrl], ['View case study', project.caseUrl]].filter(([, url]) => url);
   if (!links.length) return;
   const row = document.createElement('div'); row.className = 'work-actions'; row.dataset.slug = slug;
   for (const [text, url] of links) {
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; row.append(a);
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text; if (project.tryLabel && url === project.tryUrl) a.classList.add('is-fun'); row.append(a);
   }
   title.nextElementSibling ? title.nextElementSibling.after(row) : title.after(row);
 };

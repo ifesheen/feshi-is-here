@@ -423,6 +423,8 @@ export function initSphereView({ projects, basePath }) {
     $p('.ov-count').textContent = lab ? `All of Visual Lab · ${items.length}` : `More from ${pr.title} · ${items.length}`;
     pAll.innerHTML = items.map((x, i) => `<button type="button" data-k="${i}" aria-label="${escHtml(x.title || x.alt || pr.title)}"><img src="${escHtml(x.src.replace(/\.jpg$/, '.tile.jpg'))}" alt="" loading="lazy" decoding="async">${x.video ? '<i aria-hidden="true">▶</i>' : ''}</button>`).join('');
     for (const [a, url] of [[pTry, pr.tryUrl], [pCase, pr.caseUrl]]) { a.hidden = !url; if (url) a.href = window.PORTFOLIO_GO(url); }
+    pTry.innerHTML = `${escHtml(pr.tryLabel || 'Try it')} <span aria-hidden="true">↗</span>`;
+    pTry.classList.toggle('is-fun', !!pr.tryLabel);
     panel.scrollTop = 0;
     const k = items.findIndex((x) => (x.thumb || x.src) === src || x.src === src);
     show(Math.max(0, k), from);
@@ -485,7 +487,7 @@ export function initSphereView({ projects, basePath }) {
       <div class="case-media">${media}</div>
       <p class="case-desc">${esc((pr.description || '').replace(/\s+/g, ' ').trim())}</p>
       <div class="case-actions">
-        ${pr.tryUrl ? `<a class="orb-open orb-open-big" href="${esc(window.PORTFOLIO_GO(pr.tryUrl))}" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a>` : ''}
+        ${pr.tryUrl ? `<a class="orb-open orb-open-big${pr.tryLabel ? ' is-fun' : ''}" href="${esc(window.PORTFOLIO_GO(pr.tryUrl))}" target="_blank" rel="noopener noreferrer">${esc(pr.tryLabel || 'Try it')} <span aria-hidden="true">↗</span></a>` : ''}
         ${pr.caseUrl ? `<a class="orb-open" href="${esc(window.PORTFOLIO_GO(pr.caseUrl))}" target="_blank" rel="noopener noreferrer">View case study <span aria-hidden="true">↗</span></a>` : ''}
         <a class="orb-open case-classic" href="${basePath.replace(/\/$/, '')}/projects/${esc(pr.slug)}">Original layout</a>
       </div>

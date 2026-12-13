@@ -94,7 +94,8 @@ addEventListener('pageshow', (e) => { if (e.persisted) window.scrollTo(0, 0); })
 let sceneReady = false, pushDone = false, entered = false;
 {
   const push = $('#push');
-  if (calm) { push.remove(); pushDone = true; }
+  // Deep links (especially About from Works) open their page without replaying the home intro.
+  if (calm || (location.hash && !['#', '#/'].includes(location.hash))) { push.remove(); pushDone = true; load.video(1); }
   else {
     const out = () => { if (pushDone) return; pushDone = true; tryEnter(); }; // the loader (with the push scene) fades as one
     // No gate (Feshi): she starts pushing at once and sound is ON by default. Browsers may still hold audio until the
@@ -555,13 +556,13 @@ function openPage(html, label) {
     inner.innerHTML = html; page.scrollTop = 0; bindPage();
     const h1 = inner.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
   };
-  const isCase = html.includes('class="cs"'); // a project opens as an iris from the click, without the wipe
-  wipe.classList.remove('is-run'); void wipe.offsetWidth; $('#wipe-label').textContent = label; if (!isCase) wipe.classList.add('is-run');
+  const isCase = html.includes('<article class="cs'); // a project opens as an iris from the click, without the wipe
+  wipe.classList.remove('is-run'); void wipe.offsetWidth; $('#wipe-label').textContent = label; if (!isCase && label !== 'About') wipe.classList.add('is-run');
   if (isCase && press) { page.style.setProperty('--ox', press.x + 'px'); page.style.setProperty('--oy', press.y + 'px'); }
   if (!pageOpen) {
     pageOpen = true; body.classList.add('page-open'); document.documentElement.style.overflow = 'hidden';
     page.hidden = false; swap(); requestAnimationFrame(() => requestAnimationFrame(() => page.classList.add('is-open')));
-  } else setTimeout(swap, 320);
+  } else if (label === 'About') swap(); else setTimeout(swap, 320);
 }
 function closePage() {
   if (!pageOpen) return;
@@ -662,8 +663,8 @@ document.addEventListener('click', (e) => {
   if (!a || location.hash !== '#/about') return;
   const frame = inner.querySelector('.about-frame'); if (!frame) return;
   e.preventDefault();
-  wipe.classList.remove('is-run'); void wipe.offsetWidth; $('#wipe-label').textContent = 'About'; wipe.classList.add('is-run');
-  setTimeout(() => { frame.src = 'about/index.html?r=' + Date.now(); }, 320);
+  wipe.classList.remove('is-run');
+  frame.src = 'about/index.html?r=' + Date.now();
 });
 // messages from the About studio (same origin only)
 addEventListener('message', (e) => {

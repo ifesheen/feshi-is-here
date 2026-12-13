@@ -265,3 +265,7 @@ body:has(#loading-note) .work-actions { visibility: hidden; }
 .work-actions { animation: work-actions-in .4s ease .6s both; }
 @keyframes work-actions-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .work-actions { animation: none; } }
+
+/* Magical Keyboard invitation, shared by Orb, Stretch, Dust and Calm. */
+.orb-open.is-fun, .work-actions a.is-fun, html.calm-skin .tags a.is-fun { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 18px 28px; font-size: 15px; line-height: 1.5; text-align: center; }
+@media (max-width: 520px) { .ov-actions .is-fun, .case-actions .is-fun, .work-actions .is-fun { width: 100%; } }

@@ -11,9 +11,9 @@ export function caseHTML({ p, i, total, next, ni, esc, pad2 }) {
   const mocks = p.mockups || [];
   const films = p.videos.map((v) => `<figure class="cs-film${v.wide ? ' is-wide' : ''}" data-in><video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video><figcaption class="mono">${esc(v.label)}</figcaption></figure>`).join('');
   const pics = (list, cls) => `<div class="${cls}">${list.map((m) => `<figure data-in><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy" decoding="async">${p.slug === 'visual-lab' ? `<figcaption class="mono">${esc(m.alt)}</figcaption>` : ''}</figure>`).join('')}</div>`;
-  const links = p.links.map(([label, url], k) => `<a class="cs-link${k ? '' : ' is-key'}" href="${url}" target="_blank" rel="noopener" data-sfx>${esc(label)} <span aria-hidden="true">↗</span></a>`).join('');
+  const links = p.links.map(([label, url], k) => `<a class="cs-link${k ? '' : ' is-key'}${p.slug === 'magical-keyboard' && k === 0 ? ' is-fun' : ''}" href="${url}" target="_blank" rel="noopener" data-sfx>${esc(label)} <span aria-hidden="true">↗</span></a>`).join('');
   return `
-  <article class="cs" style="--h:${Math.round(p.hue * 360)}">
+  <article class="cs${p.slug === 'visual-lab' ? ' cs-visual' : ''}" style="--h:${Math.round(p.hue * 360)}">
     <i class="cs-progress" aria-hidden="true"></i>
     <header class="cs-hero">
       <div class="cs-media">${hero

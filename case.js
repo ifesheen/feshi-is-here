@@ -6,7 +6,7 @@ export function caseHTML({ p, i, total, next, ni, esc, pad2 }) {
     out.words.push(`<span class="cs-word">${spans}</span>`); return out;
   }, { words: [], k: 0 }).words.join(' ');
   const band = `<span>${esc(p.title)}</span><b>✦</b><span>${esc(p.kind)}</span><b>✦</b>`.repeat(6);
-  const step = ([name, text], n) => `<section class="cs-step" data-in><span class="cs-num" aria-hidden="true">${pad2(n + 1)}</span><div><h2>${esc(name)}</h2><p>${esc(text)}</p></div></section>`;
+  const step = ([name, text], n) => `<section class="cs-step" data-in><h2><span class="cs-num" aria-hidden="true">${pad2(n + 1)}</span>${esc(name)}</h2><p>${esc(text)}</p></section>`;
   const hero = p.hero || p.videos[0]; // the moving background
   const mocks = p.mockups || [];
   const films = p.videos.map((v) => `<figure class="cs-film${v.wide ? ' is-wide' : ''}" data-in><video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video><figcaption class="mono">${esc(v.label)}</figcaption></figure>`).join('');
@@ -31,7 +31,7 @@ export function caseHTML({ p, i, total, next, ni, esc, pad2 }) {
     <div class="cs-wrap">
       <p class="cs-summary" data-in>${esc(p.summary)}</p>
       ${links ? `<div class="cs-links" data-in>${links}</div>` : ''}
-      ${p.steps.map(step).join('')}
+      ${p.steps.length ? `<div class="cs-steps">${p.steps.map(step).join('')}</div>` : ''}
       ${films ? `<h2 class="cs-h" data-in>Motion</h2><div class="cs-films">${films}</div>` : ''}
       ${mocks.length ? `<h2 class="cs-h" data-in>Mockups</h2>${pics(mocks, 'cs-slides cs-mocks')}` : ''}
       ${p.media.length ? `<h2 class="cs-h" data-in>${p.slug === 'visual-lab' ? 'Gallery' : 'Screens'}</h2>${pics(p.media, 'cs-grid')}` : ''}

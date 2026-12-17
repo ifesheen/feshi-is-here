@@ -1,15 +1,15 @@
 import * as THREE from './vendor/three.module.js';
 
-// tunnel length: long enough that all ten works are behind the camera before Capabilities (progress .74),
+// tunnel length: long enough that all project panels are behind the camera before Capabilities (progress .74),
 // otherwise the last card sits under that list (Feshi, 2026-12-08). Add length when a work is added.
-const L = 202;
+const L = 220;
 const R = 6;             // tunnel radius
 const CAM_START = 8;
 const CAM_END = -L + 14;
 export const GATE_P = [0.12, 0.74, 0.88]; // the Signal chapter was removed (Feshi, 2026-11-30)
 const GATE_NAMES = ['Works', 'Capabilities', 'Exit portal'];
 
-export function panelZ(i) { return -24 - i * 10.8; } // works start right after the crossing
+export function panelZ(i) { return -26.4 - i * 10.8; } // works start right after the crossing
 export function progressForZ(z) { return (CAM_START - (z + 9)) / (CAM_START - CAM_END); }
 const zForProgress = (p) => CAM_START + (CAM_END - CAM_START) * p;
 

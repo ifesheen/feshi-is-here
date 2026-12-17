@@ -6,7 +6,7 @@ function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 +
 // the title along the bottom of a card (also drawn over the card's moving loop)
 export function titleOver(g, w, h, project) {
   const fade = g.createLinearGradient(0, h * .6, 0, h); fade.addColorStop(0, 'rgba(6,4,8,0)'); fade.addColorStop(1, 'rgba(6,4,8,.88)'); g.fillStyle = fade; g.fillRect(0, h * .6, w, h * .4);
-  g.fillStyle = '#fff'; g.font = `800 ${Math.round(h * .085)}px Unbounded, Arial Black, sans-serif`; g.fillText(project.title.split(' · ')[0].toUpperCase(), w * .05, h * .92);
+  g.fillStyle = '#fff'; g.font = `800 ${Math.round(h * .085)}px Unbounded, Arial Black, sans-serif`; g.fillText((project.cardTitle || project.title).split(' · ')[0].toUpperCase(), w * .05, h * .92);
 }
 export function drawProjectArt(project, index, variant = 0, w = 1024, h = 640, clean = false) {
   if (project.image) { // Feshi's own cover, with the title set along the bottom

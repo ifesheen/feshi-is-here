@@ -1,9 +1,9 @@
-import { SITE, PROJECTS, SERVICES } from './data.js';
+import { SITE, PROJECTS, SERVICES } from './data.js?v=20261217-yalda';
 import load from './preload.js';
-import { drawProjectArt } from './art.js';
+import { drawProjectArt } from './art.js?v=20261217-yalda';
 import { Sound } from './audio.js';
 import { caseHTML, bindCase } from './case.js?v=20261213-media-grid-3';
-import { cardMotion } from './card-motion.js';
+import { cardMotion } from './card-motion.js?v=20261217-yalda';
 
 const $ = (s, r = document) => r.querySelector(s);
 const body = document.body;
@@ -131,7 +131,7 @@ async function boot() {
   targetPct = 70;
   if (!calm) {
     try {
-      const { createScene, progressForZ, panelZ } = await import('./scene.js');
+      const { createScene, progressForZ, panelZ } = await import('./scene.js?v=20261217-yalda');
       scene = createScene($('#gl'), PROJECTS, canvases, { onGate: gateFlash });
       // if the GPU drops the WebGL context, fall back to the Calm view instead of a frozen black screen
       $('#gl').addEventListener('webglcontextlost', (ev) => { ev.preventDefault(); try { sessionStorage.setItem('fih.motion', 'off'); } catch (err) { /* ignore */ } location.reload(); }, { once: true });

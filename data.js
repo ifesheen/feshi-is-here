@@ -21,6 +21,72 @@ export const SITE = {
 // PROJECTS (generated)
 export const PROJECTS = [
  {
+  "slug": "december-magazine",
+  "title": "From Yalda to Christmas in Tehran",
+  "cardTitle": "Yalda to Christmas",
+  "kind": "Interactive web magazine",
+  "year": "2026",
+  "role": "Editorial & interaction design",
+  "hue": 0.027,
+  "summary": "A Persian-language winter issue that imagines Yalda Night and Christmas meeting in a snow-covered Tehran. Turn the pages, open the Advent calendar, read a poem by Hafez, and make a postcard to send to someone you miss.",
+  "steps": [
+   [
+    "The premise",
+    "What if Yalda Night and Christmas took place in the same snow-covered Tehran? The illustrated cover sets the two celebrations against Azadi Tower and the city skyline."
+   ],
+   [
+    "A magazine you can take part in",
+    "Paper-inspired page turns and foldouts guide the reader from a Yalda spread around the korsi to a 24-door Advent calendar. The postcard maker lets readers take a piece of the issue with them."
+   ],
+   [
+    "Made for the web",
+    "A wide spread on desktop becomes a compact reading layout on mobile. Readers can switch between illustrated and pixel-art themes and choose whether to turn on sound."
+   ]
+  ],
+  "links": [
+   [
+    "Try it",
+    "https://ifesheen.github.io/december-magazine/"
+   ]
+  ],
+  "videos": [
+   {
+    "src": "media/december-magazine/trailer.mp4",
+    "poster": "media/december-magazine/trailer.poster.jpg",
+    "label": "Launch film · with sound"
+   }
+  ],
+  "hero": {
+   "src": "media/december-magazine/loop.mp4",
+   "poster": "media/december-magazine/art.jpg",
+   "label": "A winter night in Tehran"
+  },
+  "mockups": [
+   {
+    "src": "media/december-magazine/cover.jpg",
+    "alt": "The magazine on laptop and phone"
+   }
+  ],
+  "media": [
+   {
+    "src": "media/december-magazine/events.jpg",
+    "alt": "Foldout cards for Yalda and Christmas"
+   },
+   {
+    "src": "media/december-magazine/korsi.jpg",
+    "alt": "The interactive Yalda spread around the korsi"
+   },
+   {
+    "src": "media/december-magazine/postcard.jpg",
+    "alt": "The postcard maker with a snowy village design"
+   }
+  ],
+  "cover": "media/december-magazine/cover.jpg",
+  "art": "media/december-magazine/art.jpg",
+  "card": "media/december-magazine/card.jpg",
+  "loop": "media/december-magazine/loop.mp4"
+ },
+ {
   "slug": "cloud-farm",
   "title": "Cloud Farm",
   "kind": "Pixel-art game",

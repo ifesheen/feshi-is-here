@@ -1,7 +1,7 @@
 // A project card plays that project's short silent loop under its title while the mouse is on it (touch: while the
 // tunnel rests on it) (Feshi, 2026-12-07). One video element, painted into the card's own canvas texture at the
 // film's own 24 frames a second, not on every screen refresh; the still comes back on leaving.
-import { titleOver } from './art.js';
+import { titleOver } from './art.js?v=20261217-yalda';
 
 export function cardMotion(projects, canvases, scene) {
   const video = document.createElement('video');
